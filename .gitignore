@@ -18,3 +18,6 @@ staticfiles/
 
 # Baza nusxalari
 backups/
+
+# Yuklangan rasmlar
+backend/media/

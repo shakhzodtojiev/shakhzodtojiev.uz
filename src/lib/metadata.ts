@@ -1,18 +1,29 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { getSite } from "./api";
-import { PATHS, SITE_URL, type Lang } from "./copy";
+import { copy, PATHS, SITE_URL, type Lang, type Section } from "./copy";
 
-export async function siteMetadata(lang: Lang): Promise<Metadata> {
+export async function siteMetadata(lang: Lang, section: Section = "home"): Promise<Metadata> {
+  // Build paytida Django ishlamaydi.
+  await connection();
   const { profile } = await getSite(lang);
-  const title = `${profile.name}, ${profile.title}`;
+  const title =
+    section === "home" ? `${profile.name}, ${profile.title}` : `${copy[lang].sections[section]}, ${profile.name}`;
   return {
     metadataBase: new URL(SITE_URL),
     title,
     description: profile.intro,
     alternates: {
-      canonical: PATHS[lang],
-      languages: { uz: PATHS.uz, en: PATHS.en, "x-default": PATHS.uz },
+      canonical: PATHS[lang][section],
+      languages: { uz: PATHS.uz[section], en: PATHS.en[section], "x-default": PATHS.uz[section] },
+      types: { "application/rss+xml": "/feed.xml" },
     },
-    openGraph: { title, description: profile.intro, url: PATHS[lang], type: "profile", images: ["/shakhzod.jpg"] },
+    openGraph: {
+      title,
+      description: profile.intro,
+      url: PATHS[lang][section],
+      type: section === "home" ? "profile" : "website",
+      images: [profile.photo?.url ?? "/shakhzod.jpg"],
+    },
   };
 }

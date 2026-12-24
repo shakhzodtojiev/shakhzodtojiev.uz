@@ -37,7 +37,10 @@ services:
       DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-}
       DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-}
       DJANGO_SECURE_COOKIES: ${DJANGO_SECURE_COOKIES:-1}
+      SITE_URL: ${SITE_URL:-}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env faylida POSTGRES_PASSWORD yo'q}
+    volumes:
+      - media:/app/media
     ports:
       - "127.0.0.1:${DJANGO_PORT:-8100}:8000"
     depends_on:
@@ -62,7 +65,7 @@ services:
       timeout: 5s
       retries: 10
 
-  # Bazaning kunlik nusxasi. Serverda /var/www/shakhzodtojiev.uz/backups ichida turadi.
+  # Baza va rasmlarning kunlik nusxasi. Serverda /var/www/shakhzodtojiev.uz/backups ichida turadi.
   backup:
     image: postgres:18
     logging: *logging
@@ -80,6 +83,8 @@ services:
       PGPASSWORD: ${POSTGRES_PASSWORD:?.env faylida POSTGRES_PASSWORD yo'q}
     volumes:
       - ./ops/backup.sh:/backup.sh:ro
+      # nocopy bo'lmasa, Docker bo'sh papkani postgres obrazidagi egalik bilan ochadi va Django unga yozolmaydi.
+      - media:/media:ro,nocopy
       - ${BACKUP_DIR:-./backups}:/backups
     healthcheck:
       # 26 soatdan yangi nusxa bo'lmasa, konteyner "unhealthy" bo'ladi.
@@ -99,4 +104,5 @@ networks:
     internal: true
 
 volumes:
+  media:
   postgres_data:

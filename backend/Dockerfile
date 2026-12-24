@@ -16,7 +16,8 @@ COPY . .
 # Admin panelning CSS va JS fayllari. Baza kerak emas, kalit faqat shu buyruq uchun.
 RUN DJANGO_SECRET_KEY=build python manage.py collectstatic --noinput
 
-RUN useradd --uid 10001 --no-create-home django
+# Rasmlar papkasi: Docker volume birinchi safar shu egalik bilan ochiladi.
+RUN useradd --uid 10001 --no-create-home django && mkdir media && chown django: media
 USER django
 
 EXPOSE 8000

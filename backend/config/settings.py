@@ -10,6 +10,9 @@ def env_list(name, default=""):
     return [item.strip() for item in os.environ.get(name, default).split(",") if item.strip()]
 
 
+# Admin paneldagi "ko'rib chiqish" havolasi. Serverda sayt va admin bitta manzilda, bo'sh qoladi.
+SITE_URL = os.environ.get("SITE_URL", "")
+
 DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 
@@ -94,6 +97,7 @@ USE_TZ = True
 
 STATIC_URL = "/django-static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+MEDIA_ROOT = BASE_DIR / "media"
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {

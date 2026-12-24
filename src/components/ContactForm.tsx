@@ -43,7 +43,6 @@ export function ContactForm({ lang }: { lang: Lang }) {
 
   return (
     <form className="form" ref={form} action={action} noValidate>
-      <span className="port" aria-hidden="true" />
       <div className="field-row">
         {field("name", 80, t.nameMissing, "name")}
         {field("contact", 120, t.contactMissing)}

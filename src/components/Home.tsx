@@ -1,84 +1,111 @@
 import Image from "next/image";
+import Link from "next/link";
 import { connection } from "next/server";
-import { getSite } from "@/lib/api";
-import { copy, PATHS, SITE_URL, type Lang } from "@/lib/copy";
+import { getSite, type Post } from "@/lib/api";
+import { copy, PATHS, SITE_URL, type Kind, type Lang } from "@/lib/copy";
 import { ContactForm } from "./ContactForm";
-import { Rack } from "./Rack";
-import { getTheme } from "./Shell";
-import { ThemeSwitch } from "./ThemeSwitch";
+import { Footer } from "./Footer";
+import { Header } from "./Header";
+import { JsonLd } from "./JsonLd";
+import { PostList } from "./PostList";
+import { Projects } from "./Projects";
+import { TopicFilter } from "./TopicFilter";
 
-export async function Home({ lang }: { lang: Lang }) {
+function Latest({ kind, posts, lang, topic }: { kind: Kind; posts: Post[]; lang: Lang; topic?: string }) {
+  const t = copy[lang];
+  // Yo'nalish tanlanganda bo'sh bo'lim chiqmaydi.
+  if (posts.length === 0 && topic) return null;
+  return (
+    <section aria-labelledby={kind}>
+      <h2 id={kind}>{t.sections[kind]}</h2>
+      {posts.length > 0 ? <PostList posts={posts} lang={lang} lead={kind === "article"} /> : <p className="empty">{t.empty[kind]}</p>}
+      {posts.length === 5 && (
+        <Link className="all" href={topic ? `${PATHS[lang][kind]}?topic=${topic}` : PATHS[lang][kind]}>
+          {t.all[kind]}
+        </Link>
+      )}
+    </section>
+  );
+}
+
+export async function Home({ lang, searchParams }: { lang: Lang; searchParams: Promise<{ topic?: string }> }) {
   // Build paytida Django ishlamaydi, sahifa birinchi so'rovda yig'iladi.
   await connection();
-  const { profile, links, projects } = await getSite(lang);
+  const asked = (await searchParams).topic;
+  let site = await getSite(lang);
+  const topic = site.topics.find(({ slug }) => slug === asked)?.slug;
+  if (topic) site = await getSite(lang, topic);
+  const { profile, links, fields, topics, articles, news, projects } = site;
   const t = copy[lang];
-  const photo = (
-    <Image src="/shakhzod.jpg" alt={t.photo} width={400} height={400} sizes="(max-width: 860px) 160px, 400px" />
-  );
-  const other: Lang = lang === "uz" ? "en" : "uz";
-
-  const person = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: profile.name,
-    jobTitle: profile.title,
-    url: SITE_URL,
-    sameAs: links.map((link) => link.url),
-  };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}
+      <JsonLd
+        data={{
+          "@type": "Person",
+          name: profile.name,
+          jobTitle: profile.title,
+          url: SITE_URL,
+          sameAs: links.map((link) => link.url),
+        }}
       />
-      <header className="top">
-        <ThemeSwitch lang={lang} initial={await getTheme()} />
-        <a href={PATHS[other]} hrefLang={other} lang={other}>
-          {t.otherLang}
-        </a>
-      </header>
+      <Header lang={lang} section="home" />
       <main id="main">
-        <div className="intro">
-          <div className="intro-text">
-            <h1>{profile.name}</h1>
-            <p className="title">{profile.title}</p>
-            <p className="lead">{profile.intro}</p>
+        <div className="hero">
+          <div>
+            <h1>{profile.headline || profile.name}</h1>
+            <p className="hero-title">{profile.title}</p>
+            <p className="hero-lead">{profile.intro}</p>
             <a className="cta" href="#write">
               {t.write}
             </a>
-            <ul className="links">
-              {links.map((link) => (
-                <li key={link.url}>
-                  <a href={link.url} rel="me">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
-          {projects.length > 0 ? <Rack projects={projects} lang={lang} /> : <div className="intro-photo">{photo}</div>}
+          {profile.photo ? (
+            <img src={profile.photo.url} width={profile.photo.width} height={profile.photo.height} alt={profile.name} />
+          ) : (
+            <Image src="/shakhzod.jpg" alt={t.photo} width={400} height={400} priority />
+          )}
         </div>
-        <section className={projects.length > 0 ? "contact" : "contact uncabled"} id="write" aria-labelledby="contact-title">
-          <div className="contact-text">
-            <h2 id="contact-title">{t.write}</h2>
-            <p>{t.contactText}</p>
-          </div>
-          <div className="contact-form">
-            {projects.length > 0 && <span className="cable" aria-hidden="true" />}
-            <ContactForm lang={lang} />
-          </div>
-        </section>
+
+        {topics.length > 0 ? (
+          <TopicFilter lang={lang} path={PATHS[lang].home} topics={topics} current={topic} />
+        ) : (
+          <ul className="fields" aria-label={t.topics}>
+            {fields.map(({ slug, name }) => (
+              <li key={slug}>{name}</li>
+            ))}
+          </ul>
+        )}
+
+        <div className="latest">
+          <Latest kind="article" posts={articles} lang={lang} topic={topic} />
+          <Latest kind="news" posts={news} lang={lang} topic={topic} />
+        </div>
+
+        {projects.length > 0 && (
+          <section className="block" aria-labelledby="projects">
+            <h2 id="projects">{t.sections.projects}</h2>
+            <Projects projects={projects} lang={lang} />
+          </section>
+        )}
+
         {profile.about && (
-          <section className="about" aria-labelledby="about-title">
-            {projects.length > 0 && photo}
-            <div>
-              <h2 id="about-title">{t.about}</h2>
-              <p>{profile.about}</p>
-            </div>
+          <section className="block about" id="about" aria-labelledby="about-title">
+            <h2 id="about-title">{t.about}</h2>
+            <p>{profile.about}</p>
           </section>
         )}
       </main>
+      <div className="band">
+        <section className="contact" id="write" aria-labelledby="contact-title">
+          <div>
+            <h2 id="contact-title">{t.write}</h2>
+            <p>{t.contactText}</p>
+          </div>
+          <ContactForm lang={lang} />
+        </section>
+        <Footer lang={lang} />
+      </div>
     </>
   );
 }

@@ -1,12 +1,48 @@
+from math import ceil
+
 from django.contrib.postgres.fields import ArrayField
-from django.core.validators import MaxValueValidator, MinValueValidator
+from django.core import signing
 from django.db import models
+from django.urls import reverse
+from django.utils import timezone
+from django.utils.text import slugify
+
+from .images import check_size, prepare, upload_to
+
+WORDS_A_MINUTE = 180
+PREVIEW_SECONDS = 7 * 24 * 3600
 
 
-class Profile(models.Model):
+class ImageSize(models.Model):
+    """Rasm o'lchami oldindan ma'lum bo'lsa, sahifa yuklanayotganda sakramaydi."""
+
+    cover = models.ImageField(
+        "rasm",
+        upload_to=upload_to,
+        validators=[check_size],
+        blank=True,
+        help_text="JPG, PNG yoki WebP, 10 MB gacha. O'zi kichraytiriladi.",
+    )
+    cover_width = models.PositiveIntegerField(null=True, editable=False)
+    cover_height = models.PositiveIntegerField(null=True, editable=False)
+
+    class Meta:
+        abstract = True
+
+    def save(self, *args, **kwargs):
+        if not self.cover:
+            self.cover_width = self.cover_height = None
+        elif size := prepare(self.cover):
+            self.cover_width, self.cover_height = size
+        super().save(*args, **kwargs)
+
+
+class Profile(ImageSize):
     """Sahifaning asosiy matni. Bitta yozuv bo'ladi."""
 
     name = models.CharField("ism", max_length=80)
+    headline_uz = models.CharField("bosh sahifadagi katta gap", max_length=120, blank=True)
+    headline_en = models.CharField("katta gap (inglizcha)", max_length=120, blank=True)
     title_uz = models.CharField("kasb", max_length=120)
     title_en = models.CharField("kasb (inglizcha)", max_length=120, blank=True)
     intro_uz = models.TextField("qisqa tanishtiruv", max_length=400)
@@ -43,7 +79,22 @@ class Link(models.Model):
         return self.label
 
 
-class Project(models.Model):
+class Topic(models.Model):
+    name_uz = models.CharField("nomi", max_length=40)
+    name_en = models.CharField("nomi (inglizcha)", max_length=40, blank=True)
+    slug = models.SlugField("manzildagi nomi", unique=True, help_text="Masalan: cloud")
+    position = models.PositiveSmallIntegerField("tartib", default=0)
+
+    class Meta:
+        verbose_name = "yo'nalish"
+        verbose_name_plural = "yo'nalishlar"
+        ordering = ["position", "id"]
+
+    def __str__(self):
+        return self.name_uz
+
+
+class Project(ImageSize):
     class Status(models.TextChoices):
         LIVE = "live", "Ishlab turibdi"
         OPEN = "open", "Ochiq kod"
@@ -61,17 +112,16 @@ class Project(models.Model):
         blank=True,
         help_text="Vergul bilan ajrating: Python, Django",
     )
+    topics = models.ManyToManyField(Topic, verbose_name="yo'nalishlar", blank=True)
     status = models.CharField("holati", max_length=10, choices=Status, default=Status.OPEN)
-    units = models.PositiveSmallIntegerField(
-        "balandligi",
-        default=2,
-        validators=[MinValueValidator(1), MaxValueValidator(3)],
-        help_text="Shkafda nechta joy egallaydi, 1 dan 3 gacha. Kattasi ko'proq ko'zga tashlanadi.",
-    )
     repo_url = models.URLField("kod manzili", blank=True)
     live_url = models.URLField("sayt manzili", blank=True)
     position = models.PositiveSmallIntegerField("tartib", default=0)
-    published = models.BooleanField("saytda ko'rinsin", default=True)
+    published = models.BooleanField(
+        "saytda ko'rinsin",
+        default=False,
+        help_text="Belgi olinsa, loyiha saytdan yashiriladi, lekin shu yerda qoladi.",
+    )
 
     class Meta:
         verbose_name = "loyiha"
@@ -80,6 +130,92 @@ class Project(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class PostQuerySet(models.QuerySet):
+    def visible(self):
+        return self.filter(published=True, published_at__lte=timezone.now())
+
+
+class Post(ImageSize):
+    class Kind(models.TextChoices):
+        ARTICLE = "article", "Maqola"
+        NEWS = "news", "Yangilik"
+
+    kind = models.CharField("turi", max_length=10, choices=Kind, default=Kind.ARTICLE)
+    title_uz = models.CharField("sarlavha", max_length=140)
+    title_en = models.CharField("sarlavha (inglizcha)", max_length=140, blank=True)
+    slug = models.SlugField(
+        "manzildagi nomi",
+        max_length=150,
+        unique=True,
+        blank=True,
+        help_text="Bo'sh qoldirsangiz, sarlavhadan yasaladi. Chiqqandan keyin o'zgartirmang, havolalar buziladi.",
+    )
+    summary_uz = models.TextField("qisqacha", max_length=300, blank=True, help_text="Ro'yxatda sarlavha ostida turadi.")
+    summary_en = models.TextField("qisqacha (inglizcha)", max_length=300, blank=True)
+    body_uz = models.TextField("matn", help_text="Markdown: ## sarlavha, **qalin**, [havola](https://...), ``` kod ```")
+    body_en = models.TextField("matn (inglizcha)", blank=True)
+    topics = models.ManyToManyField(Topic, verbose_name="yo'nalishlar", blank=True)
+    published = models.BooleanField(
+        "saytda ko'rinsin",
+        default=False,
+        help_text="Belgi yo'q bo'lsa, bu qoralama: uni faqat siz ko'rasiz.",
+    )
+    published_at = models.DateTimeField(
+        "chiqish vaqti", default=timezone.now, help_text="Kelajakdagi vaqt qo'ysangiz, o'sha paytda o'zi chiqadi."
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    objects = PostQuerySet.as_manager()
+
+    class Meta:
+        verbose_name = "maqola yoki yangilik"
+        verbose_name_plural = "maqola va yangiliklar"
+        ordering = ["-published_at", "-id"]
+
+    def __str__(self):
+        return self.title_uz
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base = slugify(self.title_uz)[:140] or self.kind
+            self.slug, number = base, 2
+            while Post.objects.filter(slug=self.slug).exclude(pk=self.pk).exists():
+                self.slug, number = f"{base}-{number}", number + 1
+        super().save(*args, **kwargs)
+
+    def minutes(self, lang):
+        body = getattr(self, f"body_{lang}") or self.body_uz
+        return max(1, ceil(len(body.split()) / WORDS_A_MINUTE))
+
+    def preview_token(self):
+        return signing.dumps(self.pk, salt="preview")
+
+    def opens_with(self, token):
+        try:
+            return signing.loads(token, salt="preview", max_age=PREVIEW_SECONDS) == self.pk
+        except signing.BadSignature:
+            return False
+
+
+class Image(ImageSize):
+    """Maqola ichiga qo'yiladigan rasmlar."""
+
+    title = models.CharField("rasmda nima bor", max_length=140, help_text="Rasmni ko'rmaydiganlar uchun o'qiladi.")
+    created_at = models.DateTimeField("yuklangan", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "rasm"
+        verbose_name_plural = "rasmlar"
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return self.title
+
+    @property
+    def markdown(self):
+        return f"![{self.title}]({reverse('media', args=[self.cover.name])})" if self.cover else ""
 
 
 class Message(models.Model):

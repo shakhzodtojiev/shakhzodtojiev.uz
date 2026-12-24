@@ -1,22 +1,44 @@
 export type Lang = "uz" | "en";
+export type Kind = "article" | "news";
+export type Section = "home" | Kind | "projects";
 
 export const SITE_URL = "https://shakhzodtojiev.uz";
-export const PATHS: Record<Lang, string> = { uz: "/", en: "/en" };
+
+export const PATHS: Record<Lang, Record<Section, string>> = {
+  uz: { home: "/", article: "/maqolalar", news: "/yangiliklar", projects: "/loyihalar" },
+  en: { home: "/en", article: "/en/articles", news: "/en/news", projects: "/en/projects" },
+};
+
+export const otherLang = (lang: Lang): Lang => (lang === "uz" ? "en" : "uz");
 
 const uz = {
   skip: "Asosiy matnga o‘tish",
-  otherLang: "English",
+  menu: "Bo‘limlar",
+  language: "English",
   theme: "Ko‘rinish",
-  themes: { system: "Tizim", light: "Yorug‘", dark: "Qorong‘i" },
-  projects: "Loyihalar",
+  themes: { system: "Tizim bo‘yicha", light: "Yorug‘", dark: "Qorong‘i" },
+  sections: { article: "Maqolalar", news: "Yangiliklar", projects: "Loyihalar" },
+  empty: {
+    article: "Birinchi maqola hali chiqmagan.",
+    news: "Birinchi yangilik hali chiqmagan.",
+    projects: "Loyihalar hali qo‘shilmagan.",
+  },
+  all: { article: "Hamma maqolalar", news: "Hamma yangiliklar" },
+  more: { article: "Boshqa maqolalar", news: "Boshqa yangiliklar" },
+  topics: "Yo‘nalishlar",
+  allTopics: "Hammasi",
+  minutes: (n: number) => `${n} daqiqa`,
+  draft: "Qoralama. Bu sahifani faqat havolasi bor odam ko‘radi.",
+  onlyUzbek: "",
+  newer: "Yangiroqlari",
+  older: "Oldingilari",
+  page: (n: number, of: number) => `${n}-sahifa, jami ${of} ta`,
   about: "Men haqimda",
   photo: "Shakhzod Tojiev tog‘lar oldida",
   write: "Loyihangizni yozing",
   code: "Kodini ko‘rish",
   site: "Saytni ochish",
   status: { live: "Ishlab turibdi", open: "Ochiq kod", building: "Ishlanmoqda" },
-  freeSlot: "Bu joy bo‘sh",
-  freeSlotText: "Keyingi loyiha sizniki bo‘lishi mumkin.",
   contactText:
     "Nima qurmoqchi ekaningizni ikki-uch gapda yozing. Javobni Telegram yoki email orqali yuboraman.",
   name: "Ismingiz",
@@ -30,6 +52,9 @@ const uz = {
   textMissing: "Xabar matnini yozing.",
   tooMany: "Bir soatda 5 tagacha xabar yuborish mumkin. Keyinroq yana yuboring.",
   failed: "Xabar yuborilmadi. Birozdan keyin yana yuboring.",
+  missing: "Bunday sahifa yo‘q",
+  missingText: "Havola eskirgan yoki manzil xato yozilgan.",
+  goHome: "Bosh sahifani ochish",
   down: "Sahifa mazmuni yuklanmadi",
   downText: "Birozdan keyin sahifani yangilang.",
   reload: "Qayta yuklash",
@@ -37,18 +62,32 @@ const uz = {
 
 const en: typeof uz = {
   skip: "Skip to content",
-  otherLang: "O‘zbekcha",
+  menu: "Sections",
+  language: "O‘zbekcha",
   theme: "Appearance",
-  themes: { system: "System", light: "Light", dark: "Dark" },
-  projects: "Projects",
+  themes: { system: "Same as system", light: "Light", dark: "Dark" },
+  sections: { article: "Articles", news: "News", projects: "Projects" },
+  empty: {
+    article: "The first article isn’t out yet.",
+    news: "No news yet.",
+    projects: "No projects here yet.",
+  },
+  all: { article: "All articles", news: "All news" },
+  more: { article: "More articles", news: "More news" },
+  topics: "Topics",
+  allTopics: "Everything",
+  minutes: (n: number) => `${n} min read`,
+  draft: "Draft. Only people with this link can see the page.",
+  onlyUzbek: "This one is only in Uzbek so far.",
+  newer: "Newer",
+  older: "Older",
+  page: (n: number, of: number) => `Page ${n} of ${of}`,
   about: "About me",
   photo: "Shakhzod Tojiev in front of mountains",
   write: "Write about your project",
   code: "See the code",
   site: "Open the site",
   status: { live: "Running", open: "Open source", building: "In progress" },
-  freeSlot: "This slot is free",
-  freeSlotText: "The next project could be yours.",
   contactText:
     "Tell me in two or three sentences what you want to build. I’ll reply on Telegram or by email.",
   name: "Your name",
@@ -62,9 +101,19 @@ const en: typeof uz = {
   textMissing: "Write your message.",
   tooMany: "You can send up to 5 messages an hour. Send this one later.",
   failed: "The message was not sent. Try again in a moment.",
+  missing: "This page doesn’t exist",
+  missingText: "The link is old or the address has a typo.",
+  goHome: "Open the home page",
   down: "The page content did not load",
   downText: "Refresh the page in a moment.",
   reload: "Reload",
 };
 
 export const copy: Record<Lang, typeof uz> = { uz, en };
+
+const dates: Record<Lang, Intl.DateTimeFormat> = {
+  uz: new Intl.DateTimeFormat("uz-Latn-UZ", { dateStyle: "long", timeZone: "Asia/Tashkent" }),
+  en: new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Asia/Tashkent" }),
+};
+
+export const formatDate = (iso: string, lang: Lang) => dates[lang].format(new Date(iso));

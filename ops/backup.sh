@@ -1,5 +1,6 @@
 #!/bin/sh
-# Bazadan har kuni nusxa oladi, oxirgi 14 tasini saqlaydi. "backup" konteyneri ichida ishlaydi.
+# Har kuni bazadan va rasmlardan nusxa oladi. "backup" konteyneri ichida ishlaydi.
+# Bazaning oxirgi 14 ta, rasmlarning oxirgi 3 ta nusxasi saqlanadi.
 set -u
 cd /backups
 umask 077
@@ -15,6 +16,18 @@ while true; do
     else
       rm -f "$file.tmp"
       echo "Nusxa olinmadi, bir soatdan keyin yana urinaman." >&2
+    fi
+  fi
+
+  file="rasmlar-$(date +%F).tar.gz"
+  if [ ! -s "$file" ] && [ -n "$(ls -A /media)" ]; then
+    if tar -czf "$file.tmp" -C /media .; then
+      mv "$file.tmp" "$file"
+      echo "Nusxa olindi: $file"
+      ls -1 rasmlar-*.tar.gz | sort -r | tail -n +4 | xargs -r rm --
+    else
+      rm -f "$file.tmp"
+      echo "Rasmlardan nusxa olinmadi, bir soatdan keyin yana urinaman." >&2
     fi
   fi
   sleep 3600

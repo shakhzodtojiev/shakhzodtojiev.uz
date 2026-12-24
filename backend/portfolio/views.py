@@ -1,31 +1,100 @@
+from django.conf import settings
+from django.core.paginator import Paginator
 from django.db import connection
+from django.db.models import Q
+from django.shortcuts import get_object_or_404
+from django.views.static import serve
 from rest_framework import generics
 from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
-from .models import Link, Profile, Project
-from .serializers import LinkSerializer, MessageSerializer, ProfileSerializer, ProjectSerializer
+from .models import Link, Post, Profile, Project, Topic
+from .serializers import (
+    FullPostSerializer,
+    LinkSerializer,
+    MessageSerializer,
+    PostSerializer,
+    ProfileSerializer,
+    ProjectSerializer,
+    TopicSerializer,
+)
+
+PAGE_SIZE = 12
 
 
-class SiteView(APIView):
+class ContentView(APIView):
+    """Til va yo'nalish har so'rovda bir xil o'qiladi: ?lang=en&topic=cloud"""
+
+    @property
+    def context(self):
+        return {"lang": "en" if self.request.query_params.get("lang") == "en" else "uz"}
+
+    def by_topic(self, queryset):
+        topic = self.request.query_params.get("topic")
+        return queryset.filter(topics__slug=topic) if topic else queryset
+
+    def posts(self, kind=None):
+        posts = Post.objects.visible().prefetch_related("topics")
+        return self.by_topic(posts.filter(kind=kind) if kind else posts)
+
+    def projects(self):
+        return self.by_topic(Project.objects.filter(published=True))
+
+    def used_topics(self):
+        """Ostida hech narsa yo'q yo'nalish tugma bo'lib chiqmaydi."""
+        posts = Q(post__in=Post.objects.visible())
+        projects = Q(project__in=Project.objects.filter(published=True))
+        return Topic.objects.filter(posts | projects).distinct()
+
+
+class SiteView(ContentView):
     """Bosh sahifaga kerak hamma narsa, bitta so'rovda."""
 
     def get(self, request):
-        lang = "en" if request.query_params.get("lang") == "en" else "uz"
-        context = {"lang": lang}
         profile = Profile.objects.first()
         if profile is None:
             raise NotFound("Profil hali kiritilmagan.")
-        projects = Project.objects.filter(published=True)
+
+        def posts(kind, count):
+            return PostSerializer(self.posts(kind)[:count], many=True, context=self.context).data
+
         return Response(
             {
-                "profile": ProfileSerializer(profile, context=context).data,
+                "profile": ProfileSerializer(profile, context=self.context).data,
                 "links": LinkSerializer(Link.objects.all(), many=True).data,
-                "projects": ProjectSerializer(projects, many=True, context=context).data,
+                "fields": TopicSerializer(Topic.objects.all(), many=True, context=self.context).data,
+                "topics": TopicSerializer(self.used_topics(), many=True, context=self.context).data,
+                "articles": posts(Post.Kind.ARTICLE, 5),
+                "news": posts(Post.Kind.NEWS, 5),
+                "projects": ProjectSerializer(self.projects(), many=True, context=self.context).data,
             }
         )
+
+
+class PostListView(ContentView):
+    def get(self, request):
+        kind = request.query_params.get("kind")
+        page = Paginator(self.posts(kind), PAGE_SIZE).get_page(request.query_params.get("page"))
+        topics = Topic.objects.filter(post__in=Post.objects.visible().filter(kind=kind)).distinct()
+        return Response(
+            {
+                "items": PostSerializer(page.object_list, many=True, context=self.context).data,
+                "topics": TopicSerializer(topics, many=True, context=self.context).data,
+                "page": page.number,
+                "pages": page.paginator.num_pages,
+            }
+        )
+
+
+class PostView(ContentView):
+    def get(self, request, slug):
+        post = get_object_or_404(Post.objects.prefetch_related("topics"), slug=slug)
+        visible = Post.objects.visible().filter(pk=post.pk).exists()
+        if not visible and not post.opens_with(request.query_params.get("preview", "")):
+            raise NotFound
+        return Response({**FullPostSerializer(post, context=self.context).data, "draft": not visible})
 
 
 class MessageCreateView(generics.CreateAPIView):
@@ -39,3 +108,10 @@ class HealthView(APIView):
         with connection.cursor() as cursor:
             cursor.execute("SELECT 1")
         return Response({"status": "ok"})
+
+
+def media(request, name):
+    """Rasm nomi hech qachon takrorlanmaydi, shuning uchun bir yilga keshlanadi."""
+    response = serve(request, name, document_root=settings.MEDIA_ROOT)
+    response["Cache-Control"] = "public, max-age=31536000, immutable"
+    return response
