@@ -2,74 +2,17 @@
 
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
-import {
-  call,
-  deviceName,
-  dropKey,
-  PROVIDERS,
-  saveFlow,
-  saveKey,
-  takeFlow,
-  type Answer,
-  type Errors,
-  type Provider,
-} from "./account";
-import { ACCOUNT, PATHS, type Lang } from "./copy";
-
-export type FormState = {
-  errors: Errors;
-  /** Xato chiqsa, yozilgan matn yo'qolmaydi. Parol hech qachon qaytmaydi. */
-  values?: Record<string, string>;
-  /** Nima bajarilgani: "saved", "sent" */
-  done?: string;
-  /** Email kodi yuborilgan, endi uni kiritish kerak */
-  step?: "code";
-};
-
-const SECRET = new Set(["password", "current", "code"]);
-
-function read(form: FormData) {
-  const values: Record<string, string> = {};
-  for (const [name, value] of form) {
-    // $ bilan boshlanadiganlari React'ning o'z maydonlari.
-    if (typeof value === "string" && !name.startsWith("$")) values[name] = SECRET.has(name) ? value : value.trim();
-  }
-  return { values, lang: (values.lang === "en" ? "en" : "uz") as Lang };
-}
-
-const keep = (values: Record<string, string>) =>
-  Object.fromEntries(Object.entries(values).filter(([name]) => !SECRET.has(name)));
-
-const refused = (errors: Errors, values: Record<string, string>): FormState => ({ errors, values: keep(values) });
-
-/** Django javob bermasa, sahifa yiqilmaydi: forma "bajarilmadi" deydi. */
-async function ask<T = undefined>(...args: Parameters<typeof call>): Promise<Answer<T>> {
-  try {
-    return await call<T>(...args);
-  } catch (error) {
-    console.error(error);
-    return { status: 503, errors: { form: "failed" } };
-  }
-}
-
-/** Kalit eskirgan bo'lsa, kirish sahifasiga qaytaradi. */
-async function askAs<T = undefined>(lang: Lang, ...args: Parameters<typeof call>): Promise<Answer<T>> {
-  const answer = await ask<T>(...args);
-  if (answer.status === 401) {
-    await dropKey();
-    redirect(ACCOUNT[lang].login);
-  }
-  return answer;
-}
-
-const failed = ({ status, errors }: Answer<unknown>): Errors | undefined =>
-  status < 300 ? undefined : Object.keys(errors).length ? errors : { form: "failed" };
+import { deviceName, dropKey, PROVIDERS, saveFlow, saveKey, takeFlow, type Provider } from "./account";
+import { ACCOUNT, COMMENTS, PATHS, safeNext, type Lang } from "./copy";
+import { ask, askAs, change, failed, keep, read, refused, type FormState } from "./forms";
 
 type Entered = { key: string; new?: boolean };
 
-/** Kirgan odam sozlamalariga o'tadi: u yerda profili, qurilmalari va chiqish tugmasi bor. */
-async function enter({ key, new: isNew }: Entered, lang: Lang): Promise<never> {
+/** Izoh yozmoqchi bo'lib kirgan odam maqolaga qaytadi, qolganlar sozlamalariga: u yerda profili va chiqish tugmasi bor. */
+async function enter({ key, new: isNew }: Entered, lang: Lang, next?: string): Promise<never> {
   await saveKey(key);
+  const back = safeNext(next);
+  if (back) redirect(back + COMMENTS);
   redirect(ACCOUNT[lang].settings + (isNew ? "?yangi" : ""));
 }
 
@@ -78,7 +21,7 @@ export async function login(_: FormState, form: FormData): Promise<FormState> {
   const body = { login: values.login, password: values.password, device: await deviceName() };
   const answer = await ask<Entered>("/login/", { method: "POST", body, key: null });
   const errors = failed(answer);
-  return errors ? refused(errors, values) : enter(answer.data!, lang);
+  return errors ? refused(errors, values) : enter(answer.data!, lang, values.next);
 }
 
 export async function signup(_: FormState, form: FormData): Promise<FormState> {
@@ -89,7 +32,7 @@ export async function signup(_: FormState, form: FormData): Promise<FormState> {
   const body = { name, username, email, password, device: await deviceName() };
   const answer = await ask<Entered>("/signup/", { method: "POST", body, key: null });
   const errors = failed(answer);
-  return errors ? refused(errors, values) : enter({ ...answer.data!, new: true }, lang);
+  return errors ? refused(errors, values) : enter({ ...answer.data!, new: true }, lang, values.next);
 }
 
 export async function logout(form: FormData) {
@@ -108,6 +51,7 @@ export async function startProvider(_: FormState, form: FormData): Promise<FormS
   const answer = await ask<{ url: string; flow: string }>(path, { method: "POST", key: null });
   const errors = failed(answer);
   if (errors) return refused(errors, {});
+  await saveFlow("login_next", safeNext(values.next) ?? "");
   await saveFlow("login_flow", `${lang}:${answer.data!.flow}`);
   redirect(answer.data!.url);
 }
@@ -123,7 +67,7 @@ export async function emailLogin(_: FormState, form: FormData): Promise<FormStat
     const errors = failed(answer);
     if (errors) return { ...refused(errors, values), step: "code" };
     await takeFlow("code_flow");
-    return enter(answer.data!, lang);
+    return enter(answer.data!, lang, values.next);
   }
 
   const answer = await ask<{ flow: string }>("/code/", { method: "POST", body: { email: values.email, lang }, key: null });
@@ -148,15 +92,6 @@ export async function reset(_: FormState, form: FormData): Promise<FormState> {
   const answer = await ask<Entered>("/reset/", { method: "POST", body, key: null });
   const errors = failed(answer);
   return errors ? refused(errors, values) : enter(answer.data!, lang);
-}
-
-/** Sozlamalardagi formalar: xatoni qaytaradi yoki sahifani yangi qiymatlar bilan chizadi. */
-async function change(path: string, method: string, form: FormData, body?: Record<string, unknown>): Promise<FormState> {
-  const { values, lang } = read(form);
-  const errors = failed(await askAs(lang, path, { method, body }));
-  if (errors) return refused(errors, values);
-  refresh();
-  return { errors: {}, done: "saved" };
 }
 
 export async function saveProfile(_: FormState, form: FormData): Promise<FormState> {

@@ -842,6 +842,186 @@ main {
   font-weight: 650;
 }
 
+/* Maqola tagidagi izohlar */
+
+.comments {
+  margin-top: 4rem;
+  scroll-margin-top: 1rem;
+}
+
+.comments h2:focus {
+  outline: 0;
+}
+
+.comments .count {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.comments h2 + :is(p, .form) {
+  margin-top: 1rem;
+}
+
+.comments > .actions {
+  margin-top: 1.25rem;
+}
+
+.comments .hint {
+  margin-top: 0.75rem;
+}
+
+.comments-empty {
+  margin-top: 2rem;
+  color: var(--ink-soft);
+}
+
+.threads {
+  margin-top: 2.5rem;
+}
+
+.threads > li {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.threads li {
+  scroll-margin-top: 1rem;
+}
+
+.threads li:target > .comment {
+  outline: 3px solid var(--open);
+  outline-offset: 0.75rem;
+  border-radius: 4px;
+}
+
+.replies {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin: 1.5rem 0 0 3.75rem;
+}
+
+.comment {
+  display: flex;
+  gap: 1rem;
+}
+
+.comment > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment .avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 8px;
+  font-size: 1.125rem;
+}
+
+.replies .avatar {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1rem;
+}
+
+.comment .meta {
+  margin-top: 0;
+}
+
+.comment-name {
+  color: var(--ink);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  padding-inline: 0.5rem;
+  border-radius: 4px;
+  background: var(--yellow);
+  color: var(--on-yellow);
+  font-weight: 650;
+}
+
+.prose.comment-text {
+  margin-top: 0.375rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.comment-text > * + * {
+  margin-top: 0.75rem;
+}
+
+.comment-text p {
+  white-space: pre-line;
+}
+
+/* Ataylab qo'yilgan qator oxiri yuqoridagi qoida bilan ikki marta chiqmasin. */
+.comment-text br {
+  display: none;
+}
+
+.comment-gone {
+  color: var(--ink-soft);
+}
+
+.comment-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.comment-tools button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.comment-tools button:hover,
+.comment-tools button[aria-expanded="true"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.comment .form {
+  margin-top: 0.5rem;
+}
+
+.comment-ask {
+  margin-bottom: 1rem;
+}
+
+.said {
+  position: sticky;
+  bottom: 1rem;
+  width: fit-content;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--floor);
+  font-weight: 600;
+}
+
+.said:empty {
+  position: absolute;
+  padding: 0;
+}
+
+/* Javob, tahrir va o'chirish formalarini JavaScript ochadi. */
+@media (scripting: none) {
+  .comment-tools {
+    display: none;
+  }
+}
+
 /* Kirish, ro'yxatdan o'tish va parolni tiklash */
 
 .entry {
@@ -1226,14 +1406,6 @@ a.quiet:hover {
   overflow-wrap: anywhere;
 }
 
-.member .meta strong {
-  padding-inline: 0.5rem;
-  border-radius: 4px;
-  background: var(--yellow);
-  color: var(--on-yellow);
-  font-weight: 650;
-}
-
 .member-work {
   margin-top: 2rem;
   font-size: 1.25rem;
@@ -1352,6 +1524,14 @@ a.quiet:hover {
   .field-row {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+
+  .comment {
+    gap: 0.75rem;
+  }
+
+  .replies {
+    margin-left: 1.25rem;
   }
 }
 

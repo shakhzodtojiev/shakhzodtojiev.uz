@@ -68,11 +68,11 @@ class MemberAdmin(UserAdmin):
     date_hierarchy = "date_joined"
     actions = ["block", "unblock", "hide_profile", "show_profile", "drop_avatar", "sign_out"]
     inlines = [MemberInline, IdentityInline, SessionInline]
-    readonly_fields = ["open_profile", "last_login", "date_joined"]
+    readonly_fields = ["open_profile", "open_comments", "last_login", "date_joined"]
     add_form = NewUserForm
     add_fieldsets = [(None, {"classes": ["wide"], "fields": ["username", "email", "password1", "password2"]})]
     fieldsets = [
-        (None, {"fields": ["username", "email", "password", "is_active", "open_profile"]}),
+        (None, {"fields": ["username", "email", "password", "is_active", "open_profile", "open_comments"]}),
         (
             "Admin huquqlari",
             {"classes": ["collapse"], "fields": ["is_staff", "is_superuser", "groups", "user_permissions"]},
@@ -114,6 +114,14 @@ class MemberAdmin(UserAdmin):
             return "Hammadan yashirin."
         url = f"{settings.SITE_URL}/profil/{user.username}"
         return format_html('<a href="{}" target="_blank">{}</a>', url, url)
+
+    @admin.display(description="Izohlari")
+    def open_comments(self, user):
+        count = user.comments.count()
+        if not count:
+            return "Hali yozmagan."
+        url = reverse("admin:comments_comment_changelist")
+        return format_html('<a href="{}?user__id__exact={}">{} ta izoh</a>', url, user.pk, count)
 
     def others(self, request, users):
         """O'zini yoki boshqa adminni ro'yxatdan bir bosishda bloklab qo'yib bo'lmaydi."""

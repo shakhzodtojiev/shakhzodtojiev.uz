@@ -165,6 +165,13 @@ class Post(ImageSize):
     published_at = models.DateTimeField(
         "chiqish vaqti", default=timezone.now, help_text="Kelajakdagi vaqt qo'ysangiz, o'sha paytda o'zi chiqadi."
     )
+    comments_open = models.BooleanField(
+        "izoh yozish ochiq",
+        default=True,
+        # Oldingi versiyaga qaytilsa ham yangi maqola saqlanadi.
+        db_default=True,
+        help_text="Belgi olinsa, yozilgan izohlar qoladi, yangisi qabul qilinmaydi. Yangiliklarga izoh yozilmaydi.",
+    )
     updated_at = models.DateTimeField(auto_now=True)
 
     objects = PostQuerySet.as_manager()

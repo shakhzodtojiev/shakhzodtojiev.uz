@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useActionState, useContext, useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
-import type { FormState } from "@/lib/accountActions";
+import type { FormState } from "@/lib/forms";
 import { accountCopy, errorText } from "@/lib/accountCopy";
 import type { Lang } from "@/lib/copy";
 
@@ -18,15 +18,18 @@ type FormProps = {
   /** Bajarilganda chiqadigan gap: { saved: "Saqlandi." } */
   done?: Record<string, string>;
   className?: string;
+  /** Bajarilganda chaqiriladi, masalan formani yopish uchun */
+  onDone?: () => void;
 };
 
-export function AccountForm({ lang, action, children, done, className = "" }: FormProps) {
+export function AccountForm({ lang, action, children, done, className = "", onDone }: FormProps) {
   const [state, submit, pending] = useActionState(action, { errors: {} });
   const form = useRef<HTMLFormElement>(null);
 
   // Xato chiqsa, kursor birinchi xato maydonga o'tadi.
   useEffect(() => {
     if (Object.keys(state.errors).length) form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    if (state.done) onDone?.();
   }, [state]);
 
   const message = errorText(lang, "form", state.errors.form) ?? (state.done && done?.[state.done]);

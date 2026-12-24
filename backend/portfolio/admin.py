@@ -69,7 +69,15 @@ class PostAdmin(admin.ModelAdmin):
     readonly_fields = ["preview"]
     actions = [publish, hide]
     fieldsets = [
-        (None, {"fields": ["published", "preview", "kind", "title_uz", "summary_uz", "body_uz", "cover", "topics"]}),
+        (
+            None,
+            {
+                "fields": [
+                    *["published", "preview", "kind", "title_uz", "summary_uz"],
+                    *["body_uz", "cover", "topics", "comments_open"],
+                ]
+            },
+        ),
         ("Inglizcha", {"classes": ["collapse"], "fields": ["title_en", "summary_en", "body_en"]}),
         ("Vaqt va manzil", {"classes": ["collapse"], "fields": ["published_at", "slug"]}),
     ]

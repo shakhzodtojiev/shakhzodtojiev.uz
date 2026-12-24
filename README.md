@@ -1,6 +1,6 @@
 # shakhzodtojiev.uz
 
-Shaxsiy sayt: maqolalar, yangiliklar, loyihalar va aloqa formasi, o‘zbek va ingliz tilida. Hamma mazmun admin paneldan boshqariladi, forma orqali kelgan xabarlar ham o‘sha yerga tushadi.
+Shaxsiy sayt: maqolalar va ularga izohlar, yangiliklar, loyihalar va aloqa formasi, o‘zbek va ingliz tilida. Hamma mazmun admin paneldan boshqariladi, forma orqali kelgan xabarlar ham o‘sha yerga tushadi.
 
 | Qism | Texnologiya | Joyi |
 | --- | --- | --- |
@@ -56,6 +56,16 @@ ssh -t my-server 'bash /var/www/shakhzodtojiev.uz/src/ops/kalitlar.sh'
 Admin panelning “Foydalanuvchilar” bo‘limida hisoblarni qidirish, tahrirlash, bloklash, parolini yangilash, qurilmalaridan chiqarish va o‘chirish mumkin. O‘z hisobingiz yuqoridagi “Mening profilim” havolasida.
 
 Saytga kirish admin panelga kirishdan alohida: saytdagi kalit bilan admin panel ochilmaydi. Parollar va kalitlarning o‘zi emas, izi saqlanadi.
+
+## Izohlar
+
+Maqolalar tagida izoh yoziladi, yangiliklarga yozilmaydi. Hisobi bor odam izoh qoldiradi, boshqalarnikiga javob beradi, o‘zinikini tahrirlaydi va o‘chiradi. Kirmagan odam “Kirish” orqali o‘tib, shu maqolaga qaytadi. Matnda Markdown’ning oddiy qismi ishlaydi: kod, ro‘yxat, iqtibos, havola.
+
+- **Yashirish:** admin panelning “Izohlar” bo‘limida yoki saytga admin hisobi bilan kirib, izoh tagidagi “Yashirish” tugmasida.
+- **Bloklangan odam:** izohlari ham ko‘rinmaydi, blokdan chiqarilsa qaytadi.
+- **Yopish:** maqolaning “Izoh yozish ochiq” belgisi olinsa, yozilganlari qoladi, yangisi qabul qilinmaydi.
+
+Bir odam soatiga 30 tagacha izoh yuboradi yoki o‘zgartiradi, bitta izohga 50 tagacha javob yoziladi.
 
 ## Kod ustida ishlash
 

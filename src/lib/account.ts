@@ -29,6 +29,8 @@ export type Member = {
 export type Me = Member & {
   email: string;
   staff: boolean;
+  /** Izohlarda chiqadigan ism, hali qo'yilmagan bo'lsa null */
+  shown_name: string | null;
   /** Admin panel manzili, faqat adminga keladi */
   admin: string | null;
   has_password: boolean;
@@ -96,12 +98,14 @@ export async function dropKey() {
   (await cookies()).delete(KEY_COOKIE);
 }
 
+type Flow = "login_flow" | "login_next" | "code_flow";
+
 /** Boshlangan kirish (tashqi xizmat yoki email kodi) shu brauzerga bog'lanadi va 10 daqiqada eskiradi. */
-export async function saveFlow(name: "login_flow" | "code_flow", value: string) {
+export async function saveFlow(name: Flow, value: string) {
   (await cookies()).set(name, value, { ...(await cookieOptions()), maxAge: 600 });
 }
 
-export async function takeFlow(name: "login_flow" | "code_flow", drop = true) {
+export async function takeFlow(name: Flow, drop = true) {
   const jar = await cookies();
   const value = jar.get(name)?.value ?? "";
   if (drop) jar.delete(name);

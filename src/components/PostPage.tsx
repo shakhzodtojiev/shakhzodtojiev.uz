@@ -4,13 +4,14 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { connection } from "next/server";
 import { getPost, getPosts, getSite } from "@/lib/api";
 import { copy, otherLang, PATHS, SITE_URL, type Kind, type Lang } from "@/lib/copy";
+import { Comments } from "./comments/Comments";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { JsonLd } from "./JsonLd";
 import { Markdown } from "./Markdown";
 import { PostList, PostMeta, postPath } from "./PostList";
 
-type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ preview?: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ preview?: string; izohlar?: string; izoh?: string }> };
 
 /** Bitta maqola yoki yangilik sahifasi: to'rtta manzil shu yerdan chiqadi. */
 export function postRoute(kind: Kind, lang: Lang) {
@@ -50,6 +51,7 @@ export function postRoute(kind: Kind, lang: Lang) {
     const post = await find(props);
     if (post.kind !== kind) permanentRedirect(postPath(post, lang));
     const [{ profile }, { items }] = await Promise.all([getSite(lang), getPosts(kind, lang)]);
+    const { izohlar, izoh } = await props.searchParams;
     const more = items.filter(({ slug }) => slug !== post.slug).slice(0, 3);
 
     return (
@@ -93,6 +95,9 @@ export function postRoute(kind: Kind, lang: Lang) {
                 </Link>
               ))}
             </nav>
+          )}
+          {kind === "article" && !post.draft && (
+            <Comments lang={lang} slug={post.slug} path={postPath(post, lang)} place={{ page: izohlar, izoh }} />
           )}
           {more.length > 0 && (
             <section className="more" aria-labelledby="more">

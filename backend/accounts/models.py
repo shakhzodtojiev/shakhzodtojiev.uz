@@ -10,6 +10,7 @@ from django.utils import timezone
 from django.utils.crypto import constant_time_compare, salted_hmac
 
 from portfolio.images import upload_to
+from portfolio.models import Profile
 
 from . import names
 from .avatars import square
@@ -45,6 +46,14 @@ class Member(models.Model):
 
     def __str__(self):
         return self.name
+
+    @property
+    def shown_name(self):
+        """Izohda chiqadigan ism. Yashirin profilda ism o'rnida login turgan bo'lsa, u oshkor qilinmaydi."""
+        if self.public or self.name.lower() != self.user.username.lower():
+            return self.name
+        site = Profile.objects.first() if self.user.is_superuser else None
+        return site.name if site else None
 
     def clean(self):
         self.telegram = names.telegram(self.telegram)

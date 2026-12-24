@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "django.contrib.postgres",
     "rest_framework",
     "portfolio",
+    "comments",
 ]
 
 MIDDLEWARE = [
@@ -145,6 +146,7 @@ REST_FRAMEWORK = {
         "reset": "20/hour",
         "guarded": "20/hour",
         "avatar": "30/hour",
+        "comments": "30/hour",
     },
     # So'rov faqat Next.js serveridan keladi, u yuboruvchi manzilini bitta qilib yozadi.
     "NUM_PROXIES": 1,

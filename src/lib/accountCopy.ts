@@ -99,7 +99,7 @@ const uz = {
 
   remove: "Hisobni o‘chirish",
   removeText:
-    "Profilingiz, rasmingiz va kirish ma’lumotlaringiz butunlay o‘chadi, qaytarib bo‘lmaydi. Zaxira nusxalarda ular yana ikki haftagacha turadi.",
+    "Profilingiz, rasmingiz, izohlaringiz va kirish ma’lumotlaringiz butunlay o‘chadi, qaytarib bo‘lmaydi. Zaxira nusxalarda ular yana ikki haftagacha turadi.",
   removeOpen: "Hisobimni o‘chirmoqchiman",
   removeDo: "Hisobni butunlay o‘chirish",
   removeStaff: "Admin hisobi saytdan o‘chirilmaydi. Uni admin paneldan boshqarasiz.",
@@ -123,6 +123,12 @@ const uz = {
     last: "Bu yagona kirish yo‘lingiz. Avval parol qo‘ying yoki boshqa usul ulang.",
     reauth: "Xavfsizlik uchun chiqib, qaytadan kiring va 15 daqiqa ichida takrorlang.",
     staff: "Admin hisobi saytdan o‘chirilmaydi.",
+    gone: "Bu yozuv endi yo‘q. Sahifani yangilang.",
+    closed: "Bu maqolaga izoh yozish yopilgan.",
+    full: "Bu izohga javoblar juda ko‘paydi. Fikringizni yangi izoh qilib yozing.",
+    signedOut: "Hisobingizdan chiqib qolgansiz. Matnni nusxalab oling va qaytadan kiring.",
+    "text.blank": "Izoh matnini yozing.",
+    "text.max_length": "Izoh 2000 belgidan oshmasin.",
     unconfirmed:
       "Bu email bir hisobda yozilgan, lekin tasdiqlanmagan. Login va parol bilan kiring yoki parolni tiklang.",
     blank: "Bu maydonni to‘ldiring.",
@@ -246,7 +252,7 @@ const en: typeof uz = {
 
   remove: "Delete account",
   removeText:
-    "Your profile, photo and sign-in details are deleted for good and can’t be brought back. Backup copies keep them for up to two more weeks.",
+    "Your profile, photo, comments and sign-in details are deleted for good and can’t be brought back. Backup copies keep them for up to two more weeks.",
   removeOpen: "I want to delete my account",
   removeDo: "Delete my account for good",
   removeStaff: "An admin account can’t be deleted here. Manage it in the admin panel.",
@@ -270,6 +276,12 @@ const en: typeof uz = {
     last: "This is your only way in. Set a password or connect another way first.",
     reauth: "For safety, sign out, sign in again and repeat this within 15 minutes.",
     staff: "An admin account can’t be deleted here.",
+    gone: "This is no longer here. Reload the page.",
+    closed: "Comments on this article are closed.",
+    full: "This comment has too many replies. Write yours as a new comment.",
+    signedOut: "You’ve been signed out. Copy your text, then sign in again.",
+    "text.blank": "Write your comment first.",
+    "text.max_length": "Keep the comment under 2,000 characters.",
     unconfirmed: "This email is on an account but isn’t confirmed. Sign in with your password or reset it.",
     blank: "Fill in this field.",
     required: "Fill in this field.",

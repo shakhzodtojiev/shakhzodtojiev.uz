@@ -1,0 +1,58 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { addComment, editComment } from "@/lib/commentActions";
+import { commentCopy } from "@/lib/commentCopy";
+import type { Lang } from "@/lib/copy";
+import { AccountForm, Field, Submit } from "../account/AccountForm";
+import { useSay } from "./Said";
+
+type Props = {
+  lang: Lang;
+  slug: string;
+  /** Qaysi izohga javob */
+  parent?: number;
+  /** Tahrirlanayotgan izoh va uning hozirgi matni */
+  edit?: { id: number; text: string };
+  /** Yopilishi mumkin bo'lgan forma: bajarilganda ham, bekor qilinganda ham chaqiriladi */
+  onClose?: () => void;
+  children?: ReactNode;
+};
+
+/** Yangi izoh, javob va tahrir uchun bitta forma. */
+export function CommentForm({ lang, slug, parent, edit, onClose, children }: Props) {
+  const t = commentCopy[lang];
+  const say = useSay();
+  const kind = edit ? "edit" : parent ? "reply" : "comment";
+
+  function done() {
+    say(t.said[kind]);
+    onClose?.();
+  }
+
+  return (
+    <AccountForm lang={lang} action={edit ? editComment : addComment} onDone={done}>
+      <input type="hidden" name="slug" value={slug} />
+      {parent && <input type="hidden" name="parent" value={parent} />}
+      {edit && <input type="hidden" name="id" value={edit.id} />}
+      <Field
+        name="text"
+        label={kind === "reply" ? t.replyLabel : t.label}
+        hint={t.hint}
+        value={edit?.text}
+        rows={kind === "reply" ? 3 : 4}
+        required
+        autoFocus={Boolean(onClose)}
+      />
+      <div className="actions">
+        <Submit>{t.send[kind]}</Submit>
+        {onClose && (
+          <button type="button" className="link" onClick={onClose}>
+            {t.cancel}
+          </button>
+        )}
+      </div>
+      {children}
+    </AccountForm>
+  );
+}

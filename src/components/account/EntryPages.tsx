@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { getMe, getMethods, PROVIDERS } from "@/lib/account";
 import { emailLogin, forgot, login, reset, signup, startProvider } from "@/lib/accountActions";
 import { accountCopy, errorText } from "@/lib/accountCopy";
-import { ACCOUNT, otherLang, PATHS, type Lang } from "@/lib/copy";
+import { ACCOUNT, COMMENTS, otherLang, PATHS, safeNext, withNext, type Lang } from "@/lib/copy";
 import { Footer } from "../Footer";
 import { Header } from "../Header";
 import { AccountForm, Field, Submit } from "./AccountForm";
@@ -34,8 +34,11 @@ export function Frame({ lang, alternate, className, children }: { lang: Lang; al
   );
 }
 
+/** Kirgandan keyin qaytiladigan maqola. */
+const Next = ({ to }: { to?: string }) => to && <input type="hidden" name="next" value={to} />;
+
 /** Telegram, GitHub va email tugmalari. Kaliti qo'yilmagan usul chiqmaydi. */
-async function OtherWays({ lang, email }: { lang: Lang; email: boolean }) {
+async function OtherWays({ lang, email, next }: { lang: Lang; email: boolean; next?: string }) {
   const t = accountCopy[lang];
   const ready = await getMethods();
   const providers = PROVIDERS.filter((name) => ready[name]);
@@ -49,11 +52,12 @@ async function OtherWays({ lang, email }: { lang: Lang; email: boolean }) {
       {providers.map((name) => (
         <AccountForm key={name} lang={lang} action={startProvider}>
           <input type="hidden" name="provider" value={name} />
+          <Next to={next} />
           <Submit kind="quiet">{t.with[name]}</Submit>
         </AccountForm>
       ))}
       {withEmail && (
-        <Link className="quiet" href={`${ACCOUNT[lang].login}?usul=email`}>
+        <Link className="quiet" href={withNext(`${ACCOUNT[lang].login}?usul=email`, next)}>
           {t.with.email}
         </Link>
       )}
@@ -63,9 +67,10 @@ async function OtherWays({ lang, email }: { lang: Lang; email: boolean }) {
 }
 
 export async function LoginPage({ lang, searchParams }: { lang: Lang } & Query) {
-  if (await getMe()) redirect(ACCOUNT[lang].settings);
+  const { xato, usul, keyin } = await searchParams;
+  const next = safeNext(keyin);
+  if (await getMe()) redirect(next ? next + COMMENTS : ACCOUNT[lang].settings);
   const t = accountCopy[lang];
-  const { xato, usul } = await searchParams;
   const byEmail = usul === "email" && (await getMethods()).email;
   const error = typeof xato === "string" ? errorText(lang, "form", xato) : undefined;
   return (
@@ -79,14 +84,16 @@ export async function LoginPage({ lang, searchParams }: { lang: Lang } & Query) 
       {byEmail ? (
         <>
           <AccountForm lang={lang} action={emailLogin}>
+            <Next to={next} />
             <EmailSteps lang={lang} />
           </AccountForm>
-          <Link className="quiet" href={ACCOUNT[lang].login}>
+          <Link className="quiet" href={withNext(ACCOUNT[lang].login, next)}>
             {t.withPassword}
           </Link>
         </>
       ) : (
         <AccountForm lang={lang} action={login}>
+          <Next to={next} />
           <Field name="login" label={t.loginOrEmail} autoComplete="username" limit={254} required />
           <Field name="password" type="password" label={t.password} autoComplete="current-password" limit={256} required />
           <div className="actions">
@@ -97,21 +104,23 @@ export async function LoginPage({ lang, searchParams }: { lang: Lang } & Query) 
           </div>
         </AccountForm>
       )}
-      <OtherWays lang={lang} email={!byEmail} />
+      <OtherWays lang={lang} email={!byEmail} next={next} />
       <p className="entry-other">
-        {t.noAccount} <Link href={ACCOUNT[lang].signup}>{t.signup}</Link>
+        {t.noAccount} <Link href={withNext(ACCOUNT[lang].signup, next)}>{t.signup}</Link>
       </p>
     </Frame>
   );
 }
 
-export async function SignupPage({ lang }: { lang: Lang }) {
-  if (await getMe()) redirect(ACCOUNT[lang].settings);
+export async function SignupPage({ lang, searchParams }: { lang: Lang } & Query) {
+  const next = safeNext((await searchParams).keyin);
+  if (await getMe()) redirect(next ? next + COMMENTS : ACCOUNT[lang].settings);
   const t = accountCopy[lang];
   return (
     <Frame lang={lang} alternate={ACCOUNT[otherLang(lang)].signup} className="entry">
       <h1>{t.signup}</h1>
       <AccountForm lang={lang} action={signup}>
+        <Next to={next} />
         <Field name="name" label={t.name} autoComplete="name" limit={60} required />
         <Field name="username" label={t.username} hint={t.usernameHint} autoComplete="username" limit={30} required />
         <Field name="email" type="email" label={t.email} hint={t.emailHint} autoComplete="email" limit={254} />
@@ -122,9 +131,9 @@ export async function SignupPage({ lang }: { lang: Lang }) {
         </div>
         <Submit>{t.signup}</Submit>
       </AccountForm>
-      <OtherWays lang={lang} email />
+      <OtherWays lang={lang} email next={next} />
       <p className="entry-other">
-        {t.haveAccount} <Link href={ACCOUNT[lang].login}>{t.login}</Link>
+        {t.haveAccount} <Link href={withNext(ACCOUNT[lang].login, next)}>{t.login}</Link>
       </p>
     </Frame>
   );

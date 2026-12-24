@@ -16,6 +16,15 @@ export const ACCOUNT: Record<Lang, Record<AccountPage, string>> = {
   en: { login: "/en/login", signup: "/en/signup", forgot: "/en/password", settings: "/en/settings", member: "/en/members" },
 };
 
+/** Maqola tagidan kirishga o'tgan odam o'sha maqolaga qaytadi. Boshqa manzil qabul qilinmaydi. */
+export const safeNext = (value: unknown) =>
+  typeof value === "string" && /^\/(maqolalar|en\/articles)\/[\w-]+$/.test(value) ? value : undefined;
+
+export const withNext = (path: string, next?: string) => (next ? `${path}${path.includes("?") ? "&" : "?"}keyin=${next}` : path);
+
+export const COMMENTS = "#izohlar";
+export const COMMENTS_TITLE = "izohlar-sarlavha";
+
 export const otherLang = (lang: Lang): Lang => (lang === "uz" ? "en" : "uz");
 
 const uz = {

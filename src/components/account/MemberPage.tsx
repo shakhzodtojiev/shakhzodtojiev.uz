@@ -42,7 +42,7 @@ export function memberRoute(lang: Lang) {
             <h1>{member.name}</h1>
             <p className="meta">
               <span>@{member.username}</span>
-              {member.owner && <strong>{t.owner}</strong>}
+              {member.owner && <strong className="badge">{t.owner}</strong>}
               <span>{t.joined(formatDate(member.joined, lang))}</span>
             </p>
           </div>

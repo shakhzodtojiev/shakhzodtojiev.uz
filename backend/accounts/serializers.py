@@ -45,11 +45,12 @@ class CardSerializer(serializers.ModelSerializer):
 class MeSerializer(CardSerializer):
     email = serializers.EmailField(source="user.email")
     staff = serializers.BooleanField(source="user.is_staff")
+    shown_name = serializers.CharField()
     has_password = serializers.SerializerMethodField()
     identities = serializers.SerializerMethodField()
 
     class Meta(CardSerializer.Meta):
-        fields = [*CardSerializer.Meta.fields, "email", "staff", "has_password", "identities"]
+        fields = [*CardSerializer.Meta.fields, "email", "staff", "shown_name", "has_password", "identities"]
 
     def get_has_password(self, member):
         return member.user.has_usable_password()
