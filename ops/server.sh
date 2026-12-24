@@ -36,6 +36,9 @@ ENV
   )
 fi
 
+# Baza nusxalari src'dan tashqarida turadi, deploy ularni o'chirmaydi.
+if ! grep -q '^BACKUP_DIR=' .env; then echo "BACKUP_DIR=$PWD/backups" >> .env; fi
+
 echo "== Konteynerlar yig'ilyapti"
 (cd src && docker compose --env-file ../.env up -d --build --wait)
 curl -fsS -o /dev/null http://127.0.0.1:3100/

@@ -185,6 +185,7 @@ h1 {
 }
 
 .rack {
+  container-type: inline-size;
   background: var(--cabinet);
   border-radius: 8px;
   padding: 0.75rem 0;
@@ -557,6 +558,10 @@ h1 {
   margin-block: 1rem 1.75rem;
 }
 
+.notice .notice-other {
+  margin-block: 2.5rem 0;
+}
+
 @media (max-width: 1240px) {
   .vent {
     display: none;
@@ -632,12 +637,8 @@ h1 {
   }
 }
 
-@media (max-width: 520px) {
-  .field-row {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
+/* Shkaf tor bo'lsa (telefon yoki planshetda ikki ustun), holat yozuvi nom ostiga tushadi */
+@container (max-width: 30rem) {
   .unit:not([data-units="1"]) .plate {
     flex-direction: column;
     align-items: flex-start;
@@ -655,6 +656,13 @@ h1 {
 
   .unit:not([data-units="1"]) .plate-text {
     flex: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
   .status {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Shell } from "@/components/Shell";
 
-export const metadata: Metadata = { title: "Bunday sahifa yo‘q" };
+export const metadata: Metadata = { title: "Bunday sahifa yo‘q / Page not found" };
 
 export default function NotFound() {
   return (
@@ -12,6 +12,9 @@ export default function NotFound() {
         <a className="cta" href="/">
           Bosh sahifani ochish
         </a>
+        <p className="notice-other" lang="en">
+          This page doesn’t exist. <a href="/en">Open the English home page</a>
+        </p>
       </main>
     </Shell>
   );

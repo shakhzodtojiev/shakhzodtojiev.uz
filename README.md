@@ -52,6 +52,13 @@ Serverda hammasi `/var/www/shakhzodtojiev.uz` ichida: `.env` parollar, `src` kod
 
 Himoya: HTTP’dan HTTPS’ga o‘tish, HSTS, Content-Security-Policy, admin panelga kirishda daqiqasiga 10 ta so‘rov cheklovi, bazaga faqat Django yetadigan yopiq tarmoq.
 
+Baza nusxasi: `backup` konteyneri har kuni bazadan nusxa oladi va oxirgi 14 tasini `/var/www/shakhzodtojiev.uz/backups` papkasida saqlaydi. 26 soatdan yangi nusxa bo‘lmasa, konteyner `unhealthy` ko‘rinadi. Nusxadan tiklash hozirgi mazmunni almashtiradi:
+
+```sh
+cd /var/www/shakhzodtojiev.uz/src
+sudo cat ../backups/baza-2026-12-24.dump | docker compose --env-file ../.env exec -T db pg_restore -U shakhzodtojiev -d shakhzodtojiev --clean --if-exists
+```
+
 Admin panelga kirish uchun bir marta:
 
 ```sh

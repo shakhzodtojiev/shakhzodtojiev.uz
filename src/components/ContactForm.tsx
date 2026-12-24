@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { submitMessage, type FormState } from "@/lib/actions";
 import { copy, type Lang } from "@/lib/copy";
 
@@ -9,6 +9,12 @@ const initial: FormState = { missing: [], values: { name: "", contact: "", text:
 export function ContactForm({ lang }: { lang: Lang }) {
   const t = copy[lang];
   const [state, action, pending] = useActionState(submitMessage, initial);
+  const form = useRef<HTMLFormElement>(null);
+
+  // Xato chiqsa, kursor birinchi to'ldirilmagan maydonga o'tadi.
+  useEffect(() => {
+    if (state.missing.length) form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [state]);
 
   function field(name: "name" | "contact" | "text", limit: number, error: string, autoComplete?: string) {
     const missing = state.missing.includes(name);
@@ -36,7 +42,7 @@ export function ContactForm({ lang }: { lang: Lang }) {
   }
 
   return (
-    <form className="form" action={action} noValidate>
+    <form className="form" ref={form} action={action} noValidate>
       <span className="port" aria-hidden="true" />
       <div className="field-row">
         {field("name", 80, t.nameMissing, "name")}
