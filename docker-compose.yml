@@ -38,6 +38,7 @@ services:
       DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-}
       DJANGO_SECURE_COOKIES: ${DJANGO_SECURE_COOKIES:-1}
       SITE_URL: ${SITE_URL:-}
+      ADMIN_PATH: ${ADMIN_PATH:-admin}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env faylida POSTGRES_PASSWORD yo'q}
     volumes:
       - media:/app/media

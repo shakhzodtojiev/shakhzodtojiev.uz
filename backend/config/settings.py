@@ -10,6 +10,9 @@ def env_list(name, default=""):
     return [item.strip() for item in os.environ.get(name, default).split(",") if item.strip()]
 
 
+# Admin panel manzili. Serverda taxmin qilib bo'lmaydigan nom turadi, uni ops/server.sh yaratadi.
+ADMIN_PATH = os.environ.get("ADMIN_PATH") or "admin"
+
 # Admin paneldagi "ko'rib chiqish" havolasi. Serverda sayt va admin bitta manzilda, bo'sh qoladi.
 SITE_URL = os.environ.get("SITE_URL", "")
 

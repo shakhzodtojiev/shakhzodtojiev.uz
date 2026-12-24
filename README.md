@@ -62,6 +62,8 @@ Kompyuterda, `master` branchda:
 
 Serverda hammasi `/var/www/shakhzodtojiev.uz` ichida: `.env` parollar, `src` kod. Konteynerlar faqat `127.0.0.1:3100` va `127.0.0.1:8100` da ochiladi. Boshqa saytlarning fayl va konteynerlariga tegilmaydi, nginx sozlamasi xato bo‘lsa, avvalgisi qaytadi.
 
+Admin panel serverda /admin/ da emas: skript birinchi safar `boshqaruv-1a2b3c4d` ko‘rinishidagi manzil yaratadi, `.env` fayliga `ADMIN_PATH` nomi bilan yozadi va oxirida ko‘rsatadi. Boshqa nom xohlasangiz, `.env` ichida o‘zgartirib, `ops/server.sh` ni qayta ishga tushiring.
+
 Himoya: HTTP’dan HTTPS’ga o‘tish, HSTS, Content-Security-Policy, admin panelga kirishda daqiqasiga 10 ta so‘rov cheklovi, bazaga faqat Django yetadigan yopiq tarmoq.
 
 Nusxalar: `backup` konteyneri har kuni bazadan va yuklangan rasmlardan nusxa oladi. `/var/www/shakhzodtojiev.uz/backups` papkasida bazaning oxirgi 14 ta, rasmlarning oxirgi 3 ta nusxasi turadi. 26 soatdan yangi nusxa bo‘lmasa, konteyner `unhealthy` ko‘rinadi. Nusxadan tiklash hozirgi mazmunni almashtiradi:

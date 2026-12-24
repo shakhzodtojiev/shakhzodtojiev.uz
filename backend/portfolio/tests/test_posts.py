@@ -5,6 +5,7 @@ from io import BytesIO
 from django.contrib.auth.models import User
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
+from django.urls import reverse
 from django.utils import timezone
 from PIL import Image as Pillow
 
@@ -139,15 +140,15 @@ class ImageTests(TestCase):
     def test_admin_pages_open_and_save(self):
         self.client.force_login(User.objects.create_superuser("ega", password="x"))
         for model in ("post", "project", "topic", "image", "profile", "message", "link"):
-            self.assertEqual(self.client.get(f"/admin/portfolio/{model}/").status_code, 200)
-        self.assertEqual(self.client.get("/admin/portfolio/profile/1/change/").status_code, 200)
+            self.assertEqual(self.client.get(reverse(f"admin:portfolio_{model}_changelist")).status_code, 200)
+        self.assertEqual(self.client.get(reverse("admin:portfolio_profile_change", args=[1])).status_code, 200)
         form = {"title_uz": "Admindan", "kind": "news", "body_uz": "Matn", "cover": picture(500, 500)}
         form |= {"published_at_0": "2026-12-24", "published_at_1": "10:00:00", "published": "on"}
-        self.assertEqual(self.client.post("/admin/portfolio/post/add/", form).status_code, 302)
+        self.assertEqual(self.client.post(reverse("admin:portfolio_post_add"), form).status_code, 302)
         item = Post.objects.get(slug="admindan")
         self.assertEqual((item.published, item.cover_width), (True, 500))
-        page = self.client.get(f"/admin/portfolio/post/{item.pk}/change/")
+        page = self.client.get(reverse("admin:portfolio_post_change", args=[item.pk]))
         self.assertContains(page, "/yangiliklar/admindan?preview=")
         bad = SimpleUploadedFile("a.svg", b"<svg onload='alert(1)'/>", "image/svg+xml")
-        page = self.client.post("/admin/portfolio/image/add/", {"title": "Yomon", "cover": bad})
+        page = self.client.post(reverse("admin:portfolio_image_add"), {"title": "Yomon", "cover": bad})
         self.assertEqual((page.status_code, Image.objects.count()), (200, 0))

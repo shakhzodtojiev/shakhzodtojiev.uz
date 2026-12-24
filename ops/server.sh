@@ -39,6 +39,14 @@ fi
 # Baza nusxalari src'dan tashqarida turadi, deploy ularni o'chirmaydi.
 if ! grep -q '^BACKUP_DIR=' .env; then echo "BACKUP_DIR=$PWD/backups" >> .env; fi
 
+# Admin panel oddiy /admin/ da emas, taxmin qilib bo'lmaydigan manzilda turadi.
+if ! grep -q '^ADMIN_PATH=' .env; then echo "ADMIN_PATH=boshqaruv-$(openssl rand -hex 4)" >> .env; fi
+admin_path=$(sed -n 's/^ADMIN_PATH=//p' .env | tail -n 1)
+if [[ ! $admin_path =~ ^[a-z0-9-]+$ || $admin_path =~ ^(en|api|media|maqolalar|yangiliklar|loyihalar|django-static)$ ]]; then
+  echo ".env faylidagi ADMIN_PATH yaroqsiz: kichik harf, raqam va chiziqcha bo'lsin, sayt sahifalarining nomi bo'lmasin." >&2
+  exit 1
+fi
+
 echo "== Konteynerlar yig'ilyapti"
 (cd src && docker compose --env-file ../.env up -d --build --wait)
 curl -fsS -o /dev/null http://127.0.0.1:3100/
@@ -61,8 +69,11 @@ if ! sudo test -e "/etc/letsencrypt/live/$domain/fullchain.pem"; then
 fi
 
 echo "== nginx sozlamasi qo'yilyapti"
-install_site src/ops/nginx.conf
+sed "s/__ADMIN_PATH__/$admin_path/g" src/ops/nginx.conf > nginx-site.conf
+install_site nginx-site.conf
+rm nginx-site.conf
 
 sleep 1
 curl -fsS -o /dev/null --resolve "$domain:443:127.0.0.1" "https://$domain/"
 echo "== Tayyor: https://$domain"
+echo "== Admin panel: https://$domain/$admin_path/"
