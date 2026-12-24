@@ -1,4 +1,4 @@
-"""Telegram va GitHub orqali kirish. Kalitlari .env da yo'q usul saytda ko'rinmaydi."""
+"""Google, Telegram va GitHub orqali kirish. Kalitlari .env da yo'q usul saytda ko'rinmaydi."""
 
 import base64
 import hashlib
@@ -70,39 +70,68 @@ class Provider:
         raise NotImplementedError
 
 
-class Telegram(Provider):
+@lru_cache
+def key_client(address):
+    return jwt.PyJWKClient(address, timeout=TIMEOUT)
+
+
+class OpenId(Provider):
+    """OpenID Connect: odam kimligi imzolangan javobda (id_token) keladi."""
+
+    issuers: tuple[str, ...] = ()
+    keys = ""
+    scope = "openid profile"
+
+    def claims(self, id_token):
+        """Javobni xizmatning o'zi imzolaganini va u aynan shu saytga berilganini tekshiradi."""
+        try:
+            key = key_client(self.keys).get_signing_key_from_jwt(id_token).key
+            options = {"require": ["exp", "iss", "aud", "sub"], "verify_aud": False}
+            # Ikki serverning soati bir necha soniyaga farq qilishi mumkin.
+            claims = jwt.decode(
+                id_token, key, algorithms=["RS256", "ES256"], issuer=self.issuers, options=options, leeway=30
+            )
+        except jwt.PyJWTError as error:
+            raise ProviderError(f"{self.name} imzosi: {error}") from error
+        audience = claims["aud"] if isinstance(claims["aud"], list) else [claims["aud"]]
+        if self.client[0] not in map(str, audience):
+            raise ProviderError(f"{self.name} javobi boshqa sayt uchun berilgan")
+        return claims
+
+    def ask(self, code, verifier):
+        """id_token bor javob."""
+        return fetch(self.token, self.form(code, verifier) | {"client_secret": self.client[1]})
+
+    def person(self, code, verifier):
+        claims = self.claims(self.ask(code, verifier).get("id_token", ""))
+        return Person(str(claims["sub"]), claims.get("name") or "", claims.get("preferred_username") or "")
+
+
+class Google(OpenId):
+    """https://developers.google.com/identity/openid-connect/openid-connect
+
+    Email so'ralmaydi: faqat ism va hisob raqami keladi, shuning uchun Google tekshiruvi ham kerak emas.
+    """
+
+    name = "google"
+    issuers = ("https://accounts.google.com", "accounts.google.com")
+    authorize = "https://accounts.google.com/o/oauth2/v2/auth"
+    token = "https://oauth2.googleapis.com/token"
+    keys = "https://www.googleapis.com/oauth2/v3/certs"
+
+
+class Telegram(OpenId):
     """https://core.telegram.org/bots/telegram-login"""
 
     name = "telegram"
-    issuer = "https://oauth.telegram.org"
-    authorize = f"{issuer}/auth"
-    token = f"{issuer}/token"
-    keys = f"{issuer}/.well-known/jwks.json"
-    scope = "openid profile"
+    issuers = ("https://oauth.telegram.org",)
+    authorize = "https://oauth.telegram.org/auth"
+    token = "https://oauth.telegram.org/token"
+    keys = "https://oauth.telegram.org/.well-known/jwks.json"
 
-    @staticmethod
-    @lru_cache
-    def key_client():
-        return jwt.PyJWKClient(Telegram.keys, timeout=TIMEOUT)
-
-    def claims(self, id_token):
-        """Javobni Telegram imzolaganini va u aynan shu saytga berilganini tekshiradi."""
-        try:
-            key = self.key_client().get_signing_key_from_jwt(id_token).key
-            options = {"require": ["exp", "iss", "aud", "sub"], "verify_aud": False}
-            claims = jwt.decode(id_token, key, algorithms=["RS256", "ES256"], issuer=self.issuer, options=options)
-        except jwt.PyJWTError as error:
-            raise ProviderError(f"Telegram imzosi: {error}") from error
-        audience = claims["aud"] if isinstance(claims["aud"], list) else [claims["aud"]]
-        if self.client[0] not in map(str, audience):
-            raise ProviderError("Telegram javobi boshqa sayt uchun berilgan")
-        return claims
-
-    def person(self, code, verifier):
+    def ask(self, code, verifier):
         basic = base64.b64encode(":".join(self.client).encode()).decode()
-        answer = fetch(self.token, self.form(code, verifier), Authorization=f"Basic {basic}")
-        claims = self.claims(answer.get("id_token", ""))
-        return Person(str(claims["sub"]), claims.get("name") or "", claims.get("preferred_username") or "")
+        return fetch(self.token, self.form(code, verifier), Authorization=f"Basic {basic}")
 
 
 class GitHub(Provider):
@@ -124,7 +153,7 @@ class GitHub(Provider):
         return Person(str(user["id"]), user.get("name") or "", user.get("login") or "")
 
 
-PROVIDERS = {provider.name: provider for provider in (Telegram(), GitHub())}
+PROVIDERS = {provider.name: provider for provider in (Google(), Telegram(), GitHub())}
 
 
 def start(provider, user=None):

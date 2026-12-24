@@ -1,0 +1,199 @@
+#
+msgid ""
+msgstr ""
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, javascript-format
+msgid "Choose %s by selecting them and then select the \"Choose\" arrow button."
+msgstr "Keraklisini belgilab, \"Tanlash\" tugmasini bosing (%s)."
+
+#, javascript-format
+msgid "Type into this box to filter down the list of available %s."
+msgstr "Mavjudlari ichidan qidirish (%s)."
+
+msgid "Filter"
+msgstr "Filtr"
+
+#, javascript-format
+msgid "Choose all %s"
+msgstr "Hammasini tanlash: %s"
+
+#, javascript-format
+msgid "Choose selected %s"
+msgstr "Belgilanganlarni tanlash: %s"
+
+#, javascript-format
+msgid "Remove selected %s"
+msgstr "Belgilanganlarni olib tashlash: %s"
+
+#, javascript-format
+msgid "Remove %s by selecting them and then select the \"Remove\" arrow button."
+msgstr "Keraksizini belgilab, \"Olib tashlash\" tugmasini bosing (%s)."
+
+#, javascript-format
+msgid "Type into this box to filter down the list of selected %s."
+msgstr "Tanlanganlar ichidan qidirish (%s)."
+
+msgid "(click to clear)"
+msgstr "(tozalash uchun bosing)"
+
+#, javascript-format
+msgid "Remove all %s"
+msgstr "Hammasini olib tashlash: %s"
+
+#, javascript-format
+msgid "%s selected option not visible"
+msgid_plural "%s selected options not visible"
+msgstr[0] "tanlangan %s tasi ko'rinmayapti"
+
+msgid ""
+"You have selected an action, but you haven’t saved your changes to individual fields yet. Please click OK to"
+" save. You’ll need to re-run the action."
+msgstr "Ro'yxatdagi o'zgarishlar hali saqlanmagan. Saqlash uchun OK bosing, keyin amalni qaytadan bajaring."
+
+msgid ""
+"You have selected an action, and you haven’t made any changes on individual fields. You’re probably looking "
+"for the Run button rather than the Save button."
+msgstr "Amal tanlangan, lekin ro'yxatda o'zgarish yo'q. \"Saqlash\" emas, \"Bajarish\" tugmasi kerakdir."
+
+msgid "server"
+msgstr "server"
+
+msgid "Note: Enter times in the %(timezone)s timezone. (You are %(offset)s hour ahead.)"
+msgid_plural "Note: Enter times in the %(timezone)s timezone. (You are %(offset)s hours ahead.)"
+msgstr[0] "Vaqtni %(timezone)s mintaqasi bo'yicha kiriting (sizda soat %(offset)s soat oldinda)."
+
+msgid "Note: Enter times in the %(timezone)s timezone. (You are %(offset)s hour behind.)"
+msgid_plural "Note: Enter times in the %(timezone)s timezone. (You are %(offset)s hours behind.)"
+msgstr[0] "Vaqtni %(timezone)s mintaqasi bo'yicha kiriting (sizda soat %(offset)s soat orqada)."
+
+msgid "Today (%(date)s)"
+msgstr "Bugun (%(date)s)"
+
+msgid "Yesterday (%(date)s)"
+msgstr "Kecha (%(date)s)"
+
+msgid "Tomorrow (%(date)s)"
+msgstr "Ertaga (%(date)s)"
+
+msgid "Previous (%(month)s %(year)s)"
+msgstr "Oldingi (%(month)s %(year)s)"
+
+msgid "Next (%(month)s %(year)s)"
+msgstr "Keyingi (%(month)s %(year)s)"
+
+msgctxt "abbrev. month January"
+msgid "Jan"
+msgstr "yan"
+
+msgctxt "abbrev. month February"
+msgid "Feb"
+msgstr "fev"
+
+msgctxt "abbrev. month March"
+msgid "Mar"
+msgstr "mar"
+
+msgctxt "abbrev. month April"
+msgid "Apr"
+msgstr "apr"
+
+msgctxt "abbrev. month May"
+msgid "May"
+msgstr "may"
+
+msgctxt "abbrev. month June"
+msgid "Jun"
+msgstr "iyun"
+
+msgctxt "abbrev. month July"
+msgid "Jul"
+msgstr "iyul"
+
+msgctxt "abbrev. month August"
+msgid "Aug"
+msgstr "avg"
+
+msgctxt "abbrev. month September"
+msgid "Sep"
+msgstr "sen"
+
+msgctxt "abbrev. month October"
+msgid "Oct"
+msgstr "okt"
+
+msgctxt "abbrev. month November"
+msgid "Nov"
+msgstr "noy"
+
+msgctxt "abbrev. month December"
+msgid "Dec"
+msgstr "dek"
+
+msgid "Sunday"
+msgstr "yakshanba"
+
+msgid "Monday"
+msgstr "dushanba"
+
+msgid "Tuesday"
+msgstr "seshanba"
+
+msgid "Wednesday"
+msgstr "chorshanba"
+
+msgid "Thursday"
+msgstr "payshanba"
+
+msgid "Friday"
+msgstr "juma"
+
+msgid "Saturday"
+msgstr "shanba"
+
+msgctxt "abbrev. day Sunday"
+msgid "Sun"
+msgstr "Yak"
+
+msgctxt "abbrev. day Monday"
+msgid "Mon"
+msgstr "Dush"
+
+msgctxt "abbrev. day Tuesday"
+msgid "Tue"
+msgstr "Sesh"
+
+msgctxt "abbrev. day Wednesday"
+msgid "Wed"
+msgstr "Chor"
+
+msgctxt "abbrev. day Thursday"
+msgid "Thur"
+msgstr "Pay"
+
+msgctxt "abbrev. day Friday"
+msgid "Fri"
+msgstr "Jum"
+
+msgctxt "abbrev. day Saturday"
+msgid "Sat"
+msgstr "Shan"
+
+msgid "%(month)s %(day)s, %(year)s"
+msgstr "%(day)s-%(month)s, %(year)s"
+
+#, javascript-format
+msgid "%s (today, current selection)"
+msgstr "%s (bugun, tanlangan)"
+
+#, javascript-format
+msgid "%s (today)"
+msgstr "%s (bugun)"
+
+#, javascript-format
+msgid "%s (current selection)"
+msgstr "%s (tanlangan)"

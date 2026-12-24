@@ -12,7 +12,7 @@ export function proxy(request: NextRequest) {
     "object-src 'none'",
     "base-uri 'none'",
     // JavaScript o'chiq brauzerda kirish formasi shu manzillarga o'tadi.
-    "form-action 'self' https://oauth.telegram.org https://github.com",
+    "form-action 'self' https://accounts.google.com https://oauth.telegram.org https://github.com",
     "frame-ancestors 'none'",
   ].join("; ");
 

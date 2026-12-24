@@ -11,11 +11,11 @@ from django.test import override_settings
 from django.utils import timezone
 
 from accounts.models import Identity, Session
-from accounts.providers import Person, ProviderError, Telegram
+from accounts.providers import Google, Person, ProviderError, Telegram
 
 from .base import PASSWORD, ApiTest
 
-READY = {"telegram": ("123456", "tg-secret"), "github": ("gh-id", "gh-secret")}
+READY = {"google": ("g-id", "g-secret"), "telegram": ("123456", "tg-secret"), "github": ("gh-id", "gh-secret")}
 KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
 
 
@@ -34,9 +34,10 @@ class ProviderTests(ApiTest):
             return self.call("post", f"providers/{name}/finish/", data, key)
 
     def test_unset_methods_do_not_exist(self):
-        with override_settings(LOGIN_PROVIDERS={"telegram": ("", ""), "github": ("id", "")}):
-            self.assertEqual(self.call("get", "options/").json(), {"email": False, "telegram": False, "github": False})
-            for name in ("telegram", "github", "boshqa"):
+        with override_settings(LOGIN_PROVIDERS={"google": ("", ""), "telegram": ("", ""), "github": ("id", "")}):
+            off = {"email": False, "google": False, "telegram": False, "github": False}
+            self.assertEqual(self.call("get", "options/").json(), off)
+            for name in ("google", "telegram", "github", "boshqa"):
                 self.assertEqual(self.call("post", f"providers/{name}/start/").status_code, 404)
 
     def test_start_address_has_everything_the_provider_needs(self):
@@ -111,11 +112,11 @@ class ProviderTests(ApiTest):
 
     def test_telegram_answer_must_be_signed_and_meant_for_this_site(self):
         def token(key=KEY, **changes):
-            claims = {"iss": Telegram.issuer, "aud": "123456", "sub": "5", "exp": timezone.now() + timedelta(hours=1)}
+            claims = {"iss": "https://oauth.telegram.org", "aud": "123456", "sub": "5", "exp": timezone.now() + timedelta(hours=1)}
             return jwt.encode(claims | changes, key, "RS256")
 
         telegram = Telegram()
-        with patch.object(Telegram, "key_client") as client:
+        with patch("accounts.providers.key_client") as client:
             client.return_value.get_signing_key_from_jwt.return_value.key = KEY.public_key()
             self.assertEqual(telegram.claims(token())["sub"], "5")
             self.assertEqual(telegram.claims(token(aud=123456))["sub"], "5")
@@ -124,11 +125,35 @@ class ProviderTests(ApiTest):
                 token(iss="https://boshqa.uz"),
                 token(exp=timezone.now() - timedelta(hours=1)),
                 token(rsa.generate_private_key(public_exponent=65537, key_size=2048)),
-                jwt.encode({"iss": Telegram.issuer, "aud": "123456", "sub": "5", "exp": 9999999999}, None, "none"),
+                jwt.encode({"iss": "https://oauth.telegram.org", "aud": "123456", "sub": "5", "exp": 9999999999}, None, "none"),
             ]
             for value in bad:
                 with self.assertRaises(ProviderError):
                     telegram.claims(value)
+
+    def test_google_opens_an_account_without_asking_for_the_email(self):
+        begun = self.begin("google")
+        query = parse_qs(urlparse(begun["url"]).query)
+        self.assertTrue(begun["url"].startswith("https://accounts.google.com/"))
+        self.assertEqual(query["redirect_uri"], ["https://example.uz/auth/google/callback"])
+        self.assertEqual(query["scope"], ["openid profile"])
+        claims = {"iss": "https://accounts.google.com", "aud": "g-id", "sub": "1099", "name": "Ali Valiyev"}
+        token = jwt.encode(claims | {"exp": timezone.now() + timedelta(hours=1)}, KEY, "RS256")
+        with patch("accounts.providers.key_client") as client, patch("accounts.providers.fetch") as fetch:
+            client.return_value.get_signing_key_from_jwt.return_value.key = KEY.public_key()
+            fetch.return_value = {"id_token": token}
+            data = {"flow": begun["flow"], "state": query["state"][0], "code": "c"}
+            answer = self.call("post", "providers/google/finish/", data)
+            # Boshqa xizmat imzolagan javob Google o'rniga o'tmaydi.
+            with self.assertRaises(ProviderError):
+                Telegram().claims(token)
+        self.assertEqual((answer.status_code, answer.json()["new"]), (201, True))
+        client.assert_any_call(Google.keys)
+        address, form = fetch.call_args.args
+        self.assertEqual((address, form["client_secret"]), (Google.token, "g-secret"))
+        identity = Identity.objects.select_related("user__member").get()
+        self.assertEqual((identity.provider, identity.subject, identity.label), ("google", "1099", "Ali Valiyev"))
+        self.assertEqual((identity.user.member.name, identity.user.email), ("Ali Valiyev", ""))
 
     def test_exchange_sends_the_secret_and_reads_the_person(self):
         answers = [{"access_token": "t"}, {"id": 77, "login": "ali-v", "name": None}]

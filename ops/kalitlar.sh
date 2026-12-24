@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Telegram, GitHub va email orqali kirish kalitlarini .env fayliga yozadi. Serverda qo'lda ishga tushiriladi:
+# Google, Telegram, GitHub va email orqali kirish kalitlarini .env fayliga yozadi. Serverda qo'lda ishga tushiriladi:
 #   bash /var/www/shakhzodtojiev.uz/src/ops/kalitlar.sh
 # Kerak bo'lmagan savolda Enter bosing: o'sha usul avvalgi holicha qoladi.
 set -euo pipefail
@@ -30,6 +30,9 @@ pair() {
   save "$2_CLIENT_SECRET" "$secret"
 }
 
+echo "== Google (Google Cloud Console, Google Auth Platform, Clients)"
+pair Google GOOGLE
+echo
 echo "== Telegram (@BotFather, Login Widget)"
 pair Telegram TELEGRAM
 echo

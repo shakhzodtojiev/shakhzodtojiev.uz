@@ -5,7 +5,7 @@ import { ACCOUNT, COMMENTS, safeNext, withNext, type Lang } from "@/lib/copy";
 
 type Finished = { key?: string; new?: boolean; linked?: string };
 
-/** Telegram yoki GitHub odamni shu yerga qaytaradi. Kod bir marta ishlatiladi va hech qayerda qolmaydi. */
+/** Google, Telegram yoki GitHub odamni shu yerga qaytaradi. Kod bir marta ishlatiladi va hech qayerda qolmaydi. */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ provider: string }> }) {
   const { provider } = await params;
   const query = request.nextUrl.searchParams;

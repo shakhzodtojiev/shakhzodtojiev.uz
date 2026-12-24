@@ -7,7 +7,7 @@ const API_URL = process.env.DJANGO_API_URL ?? "http://localhost:8000/api/v1";
 export const KEY_COOKIE = "account_key";
 const KEY_DAYS = 90;
 
-export const PROVIDERS = ["telegram", "github"] as const;
+export const PROVIDERS = ["google", "telegram", "github"] as const;
 export type Provider = (typeof PROVIDERS)[number];
 export type Method = Provider | "email";
 
@@ -83,7 +83,7 @@ export const getDevices = async () => (await call<Device[]>("/me/sessions/")).da
 
 /** Kalitlari qo'yilgan kirish usullari. */
 export const getMethods = async () =>
-  (await call<Record<Method, boolean>>("/options/", { key: null })).data ?? { email: false, telegram: false, github: false };
+  (await call<Record<Method, boolean>>("/options/", { key: null })).data ?? { email: false, google: false, telegram: false, github: false };
 
 async function cookieOptions() {
   const secure = (await headers()).get("x-forwarded-proto") === "https";

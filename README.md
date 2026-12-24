@@ -39,10 +39,11 @@ Inglizchasi yozilmagan matn ingliz sahifada o‘zbekcha chiqadi. Rasmlar kichray
 
 Har kim `/royxat` sahifasida hisob ochadi, `/sozlamalar` da profilini, rasmini, emailini, parolini, kirish usullarini va qurilmalarini boshqaradi, hisobini o‘chira oladi. Ochiq profil `/profil/login` manzilida turadi va qidiruvga chiqmaydi. Inglizchasi `/en/signup`, `/en/settings`, `/en/members/login`.
 
-Kirish usullari: login va parol, Telegram, GitHub va email kodi. Oxirgi uchtasi kaliti qo‘yilgandan keyin ko‘rinadi:
+Kirish usullari: login va parol, Google, Telegram, GitHub va email kodi. Oxirgi to‘rttasi kaliti qo‘yilgandan keyin ko‘rinadi:
 
 | Usul | Kalit qayerdan olinadi | Qaytish manzili |
 | --- | --- | --- |
+| Google | Google Cloud Console, Google Auth Platform, Clients (Web application) | `https://shakhzodtojiev.uz/auth/google/callback` |
 | Telegram | @BotFather, bot, Login Widget | `https://shakhzodtojiev.uz/auth/telegram/callback` va `https://shakhzodtojiev.uz` |
 | GitHub | Settings, Developer settings, OAuth Apps | `https://shakhzodtojiev.uz/auth/github/callback` |
 | Email | Google hisobi, App passwords | |

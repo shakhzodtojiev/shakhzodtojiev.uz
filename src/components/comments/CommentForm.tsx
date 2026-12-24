@@ -23,6 +23,7 @@ type Props = {
 export function CommentForm({ lang, slug, parent, edit, onClose, children }: Props) {
   const t = commentCopy[lang];
   const say = useSay();
+  const [before, after] = t.hint.split("```");
   const kind = edit ? "edit" : parent ? "reply" : "comment";
 
   function done() {
@@ -38,7 +39,13 @@ export function CommentForm({ lang, slug, parent, edit, onClose, children }: Pro
       <Field
         name="text"
         label={kind === "reply" ? t.replyLabel : t.label}
-        hint={t.hint}
+        hint={
+          <>
+            {before}
+            <code>```</code>
+            {after}
+          </>
+        }
         value={edit?.text}
         rows={kind === "reply" ? 3 : 4}
         required

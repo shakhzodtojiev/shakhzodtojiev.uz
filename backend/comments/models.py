@@ -9,6 +9,10 @@ class CommentQuerySet(models.QuerySet):
         """Bloklangan odamning izohlari ham ko'rinmaydi, blokdan chiqsa qaytadi."""
         return self.filter(hidden=False, user__is_active=True).exclude(text="")
 
+    def listed(self):
+        """Admin panelda turadiganlari: egasi o'chirgan izohning bo'sh o'rni u yerga chiqmaydi."""
+        return self.exclude(text="").exclude(user=None)
+
     def threads(self):
         """Bosh izohlar. O'chirilgan izohning o'rni faqat tagida javob bo'lsa qoladi."""
         roots = self.filter(parent=None)
@@ -32,6 +36,13 @@ class Comment(models.Model):
     text = models.TextField("izoh", max_length=LIMIT, blank=True)
     hidden = models.BooleanField(
         "yashirilgan", default=False, help_text="Belgi qo'yilsa, izoh saytda ko'rinmaydi, lekin shu yerda qoladi."
+    )
+    reviewed = models.BooleanField(
+        "ko'rilgan",
+        default=False,
+        # Oldingi versiyaga qaytilsa ham izoh yozilaveradi.
+        db_default=False,
+        help_text="Faqat admin uchun belgi: yangi izohlarni eskisidan ajratadi.",
     )
     created_at = models.DateTimeField("yozilgan", auto_now_add=True)
     edited_at = models.DateTimeField("tahrirlangan", null=True, editable=False)

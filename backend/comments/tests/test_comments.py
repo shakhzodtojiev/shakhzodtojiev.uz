@@ -288,6 +288,29 @@ class AdminTests(CommentTest):
         self.act("show")
         self.assertEqual(self.read()["count"], 1)
 
+    def test_new_comments_are_counted_on_the_first_page(self):
+        home = reverse("admin:index")
+        self.assertContains(self.client.get(home), "1 ta yangi izoh")
+        self.assertContains(self.client.get(reverse(LIST) + "?reviewed__exact=0"), "Reklama matni")
+        self.act("review")
+        self.assertNotContains(self.client.get(home), "yangi izoh")
+        # Ko'rilgan izoh tahrirlansa, yana yangi bo'ladi.
+        self.call("patch", f"comments/{self.comment.pk}/", {"text": "Boshqa reklama"}, key=self.key)
+        self.assertContains(self.client.get(home), "1 ta yangi izoh")
+        self.act("hide")
+        self.assertNotContains(self.client.get(home), "yangi izoh")
+
+    def test_own_comments_are_not_news(self):
+        key = self.call("post", "login/", {"login": "ega", "password": PASSWORD}).json()["key"]
+        self.assertTrue(self.add("egasining gapi", key=key).reviewed)
+
+    def test_panel_speaks_uzbek(self):
+        self.assertContains(self.client.get(reverse("admin:jsi18n")), "Hammasini tanlash")
+        self.client.logout()
+        page = self.client.get(reverse("admin:login"))
+        self.assertContains(page, 'value="Kirish"')
+        self.assertContains(page, "Login:")
+
     def test_words_are_not_edited(self):
         url = reverse("admin:comments_comment_change", args=[self.comment.pk])
         self.client.post(url, {"text": "boshqa gap", "hidden": "on"})

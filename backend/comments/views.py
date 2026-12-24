@@ -120,7 +120,8 @@ class CommentsView(MemberView):
                     return refuse(form="full")
             same = {"post": post, "user": request.user, "parent": parent, "text": value}
             if not Comment.objects.filter(**same, created_at__gt=timezone.now() - SAME_WITHIN).exists():
-                Comment.objects.create(**same)
+                # Adminning o'z gapi unga yangilik emas.
+                Comment.objects.create(**same, reviewed=moderator(request.user))
         return Response(status=201)
 
 
@@ -145,7 +146,7 @@ class CommentView(MemberView):
         if value != comment.text:
             # Shu orada o'chirilgan yoki yashirilgan izoh tahrir bilan qaytib qolmaydi.
             alive = Comment.objects.filter(pk=pk, user=request.user, hidden=False)
-            alive.update(text=value, edited_at=timezone.now())
+            alive.update(text=value, edited_at=timezone.now(), reviewed=moderator(request.user))
         return Response(status=204)
 
     def delete(self, request, pk):
@@ -153,7 +154,7 @@ class CommentView(MemberView):
         if mine:
             comment.remove()
         elif moderator(request.user):
-            Comment.objects.filter(pk=pk).update(hidden=True)
+            Comment.objects.filter(pk=pk).update(hidden=True, reviewed=True)
         else:
             raise Http404
         return Response(status=204)

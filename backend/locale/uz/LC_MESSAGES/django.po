@@ -1,0 +1,795 @@
+#
+msgid ""
+msgstr ""
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, python-format
+msgid "Delete selected %(verbose_name_plural)s"
+msgstr "Tanlanganlarni o'chirish"
+
+#, python-format
+msgid "Successfully deleted %(count)d %(items)s."
+msgstr "O'chirildi: %(count)d ta %(items)s."
+
+#, python-format
+msgid "Cannot delete %(name)s"
+msgstr "O'chirib bo'lmaydi: %(name)s"
+
+msgid "Delete multiple objects"
+msgstr "Bir nechtasini o'chirish"
+
+msgid "Administration"
+msgstr "Boshqaruv"
+
+msgid "All"
+msgstr "Hammasi"
+
+#, python-format
+msgid ""
+"Please enter the correct %(username)s and password for a staff account. Note that both fields may be case-"
+"sensitive."
+msgstr ""
+"%(username)s yoki parol xato, yoki bu hisobning admin panelga huquqi yo'q. Parolda katta va kichik harf farq"
+" qiladi."
+
+msgid "Action:"
+msgstr "Amal:"
+
+#, python-format
+msgid "Add another %(verbose_name)s"
+msgstr "Yana qo'shish: %(verbose_name)s"
+
+#, python-format
+msgid "Added “%(object)s”."
+msgstr "Qo'shildi: “%(object)s”."
+
+#, python-format
+msgid "Changed “%(object)s” — %(changes)s"
+msgstr "O'zgartirildi: “%(object)s”. %(changes)s"
+
+#, python-format
+msgid "Deleted “%(object)s.”"
+msgstr "O'chirildi: “%(object)s”."
+
+msgid "LogEntry Object"
+msgstr "Jurnal yozuvi"
+
+#, python-brace-format
+msgid "Added {name} “{object}”."
+msgstr "Qo'shildi: {name} “{object}”."
+
+msgid "Added."
+msgstr "Qo'shildi."
+
+#, python-brace-format
+msgid "Changed {fields} for {name} “{object}”."
+msgstr "{name} “{object}”: {fields} o'zgartirildi."
+
+#, python-brace-format
+msgid "Changed {fields}."
+msgstr "O'zgartirildi: {fields}."
+
+#, python-brace-format
+msgid "Deleted {name} “{object}”."
+msgstr "O'chirildi: {name} “{object}”."
+
+msgid "No fields changed."
+msgstr "Hech narsa o'zgarmagan."
+
+msgid "Hold down “Control”, or “Command” on a Mac, to select more than one."
+msgstr "Bir nechtasini tanlash uchun Control (Mac'da Command) tugmasini bosib turing."
+
+#, python-brace-format
+msgid "Select this object for an action - {}"
+msgstr "Amal uchun tanlash: {}"
+
+#, python-format
+msgid "The app \"%s\" could not be found."
+msgstr "\"%s\" bo'limi topilmadi."
+
+#, python-brace-format
+msgid "The {name} “{obj}” was added successfully."
+msgstr "{name} “{obj}” qo'shildi."
+
+msgid "You may edit it again below."
+msgstr "Quyida uni yana tahrirlashingiz mumkin."
+
+#, python-brace-format
+msgid "The {name} “{obj}” was added successfully. You may add another {name} below."
+msgstr "{name} “{obj}” qo'shildi. Quyida yana qo'shishingiz mumkin."
+
+#, python-brace-format
+msgid "The {name} “{obj}” was changed successfully. You may edit it again below."
+msgstr "{name} “{obj}” saqlandi. Quyida uni yana tahrirlashingiz mumkin."
+
+#, python-brace-format
+msgid "The {name} “{obj}” was changed successfully. You may add another {name} below."
+msgstr "{name} “{obj}” saqlandi. Quyida yangisini qo'shishingiz mumkin."
+
+#, python-brace-format
+msgid "The {name} “{obj}” was changed successfully."
+msgstr "{name} “{obj}” saqlandi."
+
+msgid "Items must be selected in order to perform actions on them. No items have been changed."
+msgstr "Avval ro'yxatdan kerakligini belgilang. Hech narsa o'zgarmadi."
+
+msgid "No action selected."
+msgstr "Amal tanlanmagan."
+
+#, python-format
+msgid "The %(name)s “%(obj)s” was deleted successfully."
+msgstr "%(name)s “%(obj)s” o'chirildi."
+
+#, python-format
+msgid "%(name)s with ID “%(key)s” doesn’t exist. Perhaps it was deleted?"
+msgstr "%(name)s (ID “%(key)s”) topilmadi. Balki o'chirilgandir?"
+
+#, python-format
+msgid "Add %s"
+msgstr "Qo'shish: %s"
+
+#, python-format
+msgid "Change %s"
+msgstr "O'zgartirish: %s"
+
+#, python-format
+msgid "View %s"
+msgstr "Ko'rish: %s"
+
+#, python-format
+msgid "%(count)s %(name)s was changed successfully."
+msgid_plural "%(count)s %(name)s were changed successfully."
+msgstr[0] "%(count)s ta %(name)s saqlandi."
+
+msgid "Database error"
+msgstr "Baza xatosi"
+
+#, python-format
+msgid "%(total_count)s selected"
+msgid_plural "All %(total_count)s selected"
+msgstr[0] "%(total_count)s tasi tanlandi"
+
+#, python-format
+msgid "0 of %(cnt)s selected"
+msgstr "%(cnt)s tadan 0 tasi tanlangan"
+
+#, python-format
+msgid "Change history: %s"
+msgstr "O'zgarishlar tarixi: %s"
+
+#, python-format
+msgid "%(class_name)s %(instance)s"
+msgstr "%(class_name)s %(instance)s"
+
+msgid ", "
+msgstr ", "
+
+#, python-format
+msgid "…and %(count)d more object."
+msgid_plural "…and %(count)d more objects."
+msgstr[0] "…va yana %(count)d ta."
+
+#, python-format
+msgid ""
+"Deleting %(class_name)s %(instance)s would require deleting the following protected related objects: "
+"%(related_objects)s"
+msgstr "%(class_name)s %(instance)s o'chirilmaydi, unga himoyalangan yozuvlar bog'langan: %(related_objects)s"
+
+msgid "Django site admin"
+msgstr "Admin panel"
+
+msgid "Django administration"
+msgstr "Admin panel"
+
+msgid "Site administration"
+msgstr "Sayt boshqaruvi"
+
+msgid "Log in"
+msgstr "Kirish"
+
+#, python-format
+msgid "%(app)s administration"
+msgstr "%(app)s"
+
+msgid "Page not found"
+msgstr "Sahifa topilmadi"
+
+msgid "We’re sorry, but the requested page could not be found."
+msgstr "Bunday sahifa yo'q."
+
+msgid "Home"
+msgstr "Bosh sahifa"
+
+msgid "Server error"
+msgstr "Server xatosi"
+
+msgid "Server error (500)"
+msgstr "Server xatosi (500)"
+
+msgid "Server Error <em>(500)</em>"
+msgstr "Server xatosi <em>(500)</em>"
+
+msgid ""
+"There’s been an error. It’s been reported to the site administrators via email and should be fixed shortly. "
+"Thanks for your patience."
+msgstr "Serverda xato yuz berdi. Birozdan keyin yana urinib ko'ring."
+
+msgid "Run"
+msgstr "Bajarish"
+
+#, python-format
+msgid "Select all %(total_count)s %(module_name)s"
+msgstr "Hammasini tanlash: %(total_count)s ta %(module_name)s"
+
+msgid "Clear selection"
+msgstr "Tanlovni bekor qilish"
+
+msgid "Breadcrumbs"
+msgstr "Sahifa yo'li"
+
+msgid "Model name"
+msgstr "Nomi"
+
+msgid "Add link"
+msgstr "Qo'shish havolasi"
+
+msgid "Change or view list link"
+msgstr "Ro'yxat havolasi"
+
+msgid "You don’t have permission to view or edit anything."
+msgstr "Sizda ko'rish yoki tahrirlash huquqi yo'q."
+
+msgid "After you’ve created a user, you’ll be able to edit more user options."
+msgstr "Hisob ochilgach, qolgan maʼlumotlarini keyingi sahifada kiritasiz."
+
+msgid "Error:"
+msgstr "Xato:"
+
+msgid "Set password"
+msgstr "Parol qo'yish"
+
+msgid "Please correct the error below."
+msgid_plural "Please correct the errors below."
+msgstr[0] "Quyidagi xatoni to'g'rilang."
+
+#, python-format
+msgid "Enter a new password for the user <strong>%(username)s</strong>."
+msgstr "<strong>%(username)s</strong> uchun yangi parol kiriting."
+
+msgid "This action will <strong>enable</strong> password-based authentication for this user."
+msgstr "Shundan keyin bu odam parol bilan <strong>kira oladi</strong>."
+
+msgid "Disable password-based authentication"
+msgstr "Parol bilan kirishni o'chirish"
+
+msgid "Enable password-based authentication"
+msgstr "Parol bilan kirishni yoqish"
+
+msgid "Skip to main content"
+msgstr "Asosiy qismga o'tish"
+
+#, python-format
+msgid "Add %(name)s"
+msgstr "Qo'shish: %(name)s"
+
+msgid "History"
+msgstr "Tarix"
+
+msgid "Filter"
+msgstr "Filtr"
+
+msgid "Hide counts"
+msgstr "Sonini yashirish"
+
+msgid "Show counts"
+msgstr "Sonini ko'rsatish"
+
+msgid "Clear all filters"
+msgstr "Filtrlarni tozalash"
+
+#, python-format
+msgid "Sorting priority: %(priority_number)s"
+msgstr "Saralash tartibi: %(priority_number)s"
+
+msgid "Toggle sorting"
+msgstr "Saralashni almashtirish"
+
+msgid "Toggle theme (current theme: auto)"
+msgstr "Ko'rinishni almashtirish (hozir: tizim bo'yicha)"
+
+msgid "Toggle theme (current theme: light)"
+msgstr "Ko'rinishni almashtirish (hozir: yorug')"
+
+msgid "Toggle theme (current theme: dark)"
+msgstr "Ko'rinishni almashtirish (hozir: qorong'i)"
+
+#, python-format
+msgid "Filter by %(field_name)s"
+msgstr "Filtr: %(field_name)s"
+
+#, python-format
+msgid ""
+"Deleting the %(object_name)s “%(escaped_object)s” would result in deleting related objects, but your account"
+" doesn't have permission to delete the following types of objects:"
+msgstr ""
+"%(object_name)s “%(escaped_object)s” bilan birga unga bog'langan yozuvlar ham o'chadi, lekin sizda "
+"quyidagilarni o'chirish huquqi yo'q:"
+
+#, python-format
+msgid ""
+"Deleting the %(object_name)s “%(escaped_object)s” would require deleting the following protected related "
+"objects:"
+msgstr "%(object_name)s “%(escaped_object)s” o'chirilmaydi, unga quyidagi himoyalangan yozuvlar bog'langan:"
+
+#, python-format
+msgid ""
+"Are you sure you want to delete the %(object_name)s “%(escaped_object)s”? All of the following related items"
+" will be deleted:"
+msgstr "%(object_name)s “%(escaped_object)s” o'chirilsinmi? Quyidagilar ham o'chadi:"
+
+msgid "Objects"
+msgstr "Yozuvlar"
+
+msgid "Yes, I’m sure"
+msgstr "Ha, o'chirilsin"
+
+msgid "No, take me back"
+msgstr "Yo'q, orqaga"
+
+#, python-format
+msgid ""
+"Deleting the selected %(objects_name)s would result in deleting related objects, but your account doesn't "
+"have permission to delete the following types of objects:"
+msgstr ""
+"Tanlangan %(objects_name)s bilan birga ularga bog'langan yozuvlar ham o'chadi, lekin sizda quyidagilarni "
+"o'chirish huquqi yo'q:"
+
+#, python-format
+msgid "Deleting the selected %(objects_name)s would require deleting the following protected related objects:"
+msgstr "Tanlangan %(objects_name)s o'chirilmaydi, ularga quyidagi himoyalangan yozuvlar bog'langan:"
+
+#, python-format
+msgid ""
+"Are you sure you want to delete the selected %(objects_name)s? All of the following objects and their "
+"related items will be deleted:"
+msgstr "Tanlangan %(objects_name)s o'chirilsinmi? Quyidagilar va ularga bog'langan yozuvlar o'chadi:"
+
+#, python-format
+msgid " By %(filter_title)s "
+msgstr " %(filter_title)s "
+
+msgid "Recent actions"
+msgstr "So'nggi amallar"
+
+msgid "My actions"
+msgstr "Mening amallarim"
+
+msgid "None available"
+msgstr "Hali yo'q"
+
+msgid "Added:"
+msgstr "Qo'shildi:"
+
+msgid "Changed:"
+msgstr "O'zgartirildi:"
+
+msgid "Deleted:"
+msgstr "O'chirildi:"
+
+msgid "Unknown content"
+msgstr "Noma'lum"
+
+msgid ""
+"Something’s wrong with your database installation. Make sure the appropriate database tables have been "
+"created, and make sure the database is readable by the appropriate user."
+msgstr "Bazada muammo bor. Jadvallar yaratilganini va bazani o'qish huquqi borligini tekshiring."
+
+#, python-format
+msgid ""
+"You are authenticated as %(username)s, but are not authorized to access this page. Would you like to login "
+"to a different account?"
+msgstr "Siz %(username)s bo'lib kirgansiz, lekin bu sahifaga huquqingiz yo'q. Boshqa hisob bilan kirasizmi?"
+
+msgid "Forgotten your login credentials?"
+msgstr "Login yoki parolni unutdingizmi?"
+
+msgid "Toggle navigation"
+msgstr "Bo'limlarni ochish yoki yopish"
+
+msgid "Sidebar"
+msgstr "Yon panel"
+
+msgid "Start typing to filter…"
+msgstr "Bo'limni qidirish…"
+
+msgid "Filter navigation items"
+msgstr "Bo'limlarni qidirish"
+
+msgid "Date/time"
+msgstr "Vaqti"
+
+msgid "User"
+msgstr "Kim"
+
+msgid "Action"
+msgstr "Nima qilingan"
+
+#, python-format
+msgid "Pagination %(name)s entries"
+msgstr "Sahifalar: %(name)s"
+
+msgid "entry"
+msgid_plural "entries"
+msgstr[0] "ta yozuv"
+
+msgid "This object doesn’t have a change history. It probably wasn’t added via this admin site."
+msgstr "O'zgarishlar tarixi yo'q. Bu yozuv admin paneldan qo'shilmagan bo'lsa kerak."
+
+#, python-format
+msgid "Pagination %(name)s"
+msgstr "Sahifalar: %(name)s"
+
+msgid "Show all"
+msgstr "Hammasini ko'rsatish"
+
+msgid "Popup closing…"
+msgstr "Oyna yopilyapti…"
+
+#, python-format
+msgid "Search %(name)s"
+msgstr "Qidirish: %(name)s"
+
+msgid "Search"
+msgstr "Qidirish"
+
+#, python-format
+msgid "%(counter)s result"
+msgid_plural "%(counter)s results"
+msgstr[0] "%(counter)s ta topildi"
+
+#, python-format
+msgid "%(full_result_count)s total"
+msgstr "jami %(full_result_count)s ta"
+
+msgid "Save as new"
+msgstr "Yangi qilib saqlash"
+
+msgid "Save and add another"
+msgstr "Saqlab, yana qo'shish"
+
+msgid "Save and continue editing"
+msgstr "Saqlab, shu sahifada qolish"
+
+msgid "Save and view"
+msgstr "Saqlab, ko'rish"
+
+msgid "Close"
+msgstr "Yopish"
+
+#, python-format
+msgid "Change selected %(model)s"
+msgstr "Tanlanganni o'zgartirish: %(model)s"
+
+#, python-format
+msgid "Add another %(model)s"
+msgstr "Yana qo'shish: %(model)s"
+
+#, python-format
+msgid "Delete selected %(model)s"
+msgstr "Tanlanganni o'chirish: %(model)s"
+
+#, python-format
+msgid "View selected %(model)s"
+msgstr "Tanlanganni ko'rish: %(model)s"
+
+msgid "Logout"
+msgstr "Chiqish"
+
+msgid "Thanks for spending some quality time with the web site today."
+msgstr "Admin paneldan chiqdingiz."
+
+msgid "Log in again"
+msgstr "Qaytadan kirish"
+
+msgid "Password change"
+msgstr "Parolni o'zgartirish"
+
+msgid "Your password was changed."
+msgstr "Parolingiz o'zgartirildi."
+
+msgid ""
+"Please enter your old password, for security’s sake, and then enter your new password twice so we can verify"
+" you typed it in correctly."
+msgstr "Avval hozirgi parolingizni, keyin yangisini ikki marta kiriting."
+
+msgid "Change my password"
+msgstr "Parolni o'zgartirish"
+
+msgid "Password reset"
+msgstr "Parolni tiklash"
+
+msgid "Your password has been set.  You may go ahead and log in now."
+msgstr "Yangi parol qo'yildi. Endi kirishingiz mumkin."
+
+msgid "Password reset confirmation"
+msgstr "Yangi parolni tasdiqlash"
+
+msgid "Please enter your new password twice so we can verify you typed it in correctly."
+msgstr "Yangi parolni ikki marta kiriting."
+
+msgid "New password:"
+msgstr "Yangi parol:"
+
+msgid "Confirm password:"
+msgstr "Parolni takrorlang:"
+
+msgid ""
+"The password reset link was invalid, possibly because it has already been used.  Please request a new "
+"password reset."
+msgstr "Havola eskirgan yoki ishlatib bo'lingan. Yangisini so'rang."
+
+msgid ""
+"We’ve emailed you instructions for setting your password, if an account exists with the email you entered. "
+"You should receive them shortly."
+msgstr "Shu email bilan hisob bo'lsa, parol qo'yish yo'riqnomasi yuborildi."
+
+msgid ""
+"If you don’t receive an email, please make sure you’ve entered the address you registered with, and check "
+"your spam folder."
+msgstr "Xat kelmasa, emailni to'g'ri yozganingizni va spam papkasini tekshiring."
+
+#, python-format
+msgid ""
+"You're receiving this email because you requested a password reset for your user account at %(site_name)s."
+msgstr "%(site_name)s saytida parolni tiklash so'ralgani uchun bu xatni oldingiz."
+
+msgid "Please go to the following page and choose a new password:"
+msgstr "Shu sahifada yangi parol qo'ying:"
+
+msgid "In case you’ve forgotten, you are:"
+msgstr "Loginingiz:"
+
+msgid "Thanks for using our site!"
+msgstr "Saytimizdan foydalanganingiz uchun rahmat!"
+
+#, python-format
+msgid "The %(site_name)s team"
+msgstr "%(site_name)s"
+
+msgid ""
+"Forgotten your password? Enter your email address below, and we’ll email instructions for setting a new one."
+msgstr "Emailingizni yozing, yangi parol qo'yish yo'riqnomasi boradi."
+
+msgid "Email address:"
+msgstr "Email:"
+
+msgid "Select all objects on this page for an action"
+msgstr "Shu sahifadagi hammasini tanlash"
+
+msgid "All dates"
+msgstr "Hamma sanalar"
+
+#, python-format
+msgid "Select %s"
+msgstr "Tanlash: %s"
+
+#, python-format
+msgid "Select %s to change"
+msgstr "%s: ro'yxat"
+
+#, python-format
+msgid "Select %s to view"
+msgstr "%s: ro'yxat"
+
+msgid "Lookup"
+msgstr "Qidirish"
+
+msgid "Conflicting form data submitted. Please try again."
+msgstr "Formada bir-biriga zid qiymatlar bor. Qaytadan urinib ko'ring."
+
+msgid "Password-based authentication was disabled."
+msgstr "Parol bilan kirish o'chirildi."
+
+#, python-format
+msgid "Set password: %s"
+msgstr "Parol qo'yish: %s"
+
+msgid "Reset password"
+msgstr "Yangi parol berish"
+
+msgid ""
+"Whether the user will be able to authenticate using a password or not. If disabled, they may still be able "
+"to authenticate using other backends, such as Single Sign-On or LDAP."
+msgstr "O'chirilsa, bu odam parol bilan kira olmaydi, Telegram, GitHub yoki email orqali esa kira oladi."
+
+msgid "Password-based authentication"
+msgstr "Parol bilan kirish"
+
+msgid "Enabled"
+msgstr "Yoqilgan"
+
+msgid "Disabled"
+msgstr "O'chirilgan"
+
+msgid "Raw passwords are not stored, so there is no way to see the user’s password."
+msgstr "Parolning o'zi saqlanmaydi, uni ko'rib bo'lmaydi."
+
+msgid "Enable password-based authentication for this user by setting a password."
+msgstr "Parol qo'ysangiz, bu odam parol bilan ham kira oladi."
+
+msgid "Old password"
+msgstr "Hozirgi parol"
+
+msgid "algorithm"
+msgstr "algoritm"
+
+msgid "iterations"
+msgstr "takrorlar"
+
+msgid "salt"
+msgstr "tuz"
+
+msgid "hash"
+msgstr "xesh"
+
+msgid "variety"
+msgstr "turi"
+
+msgid "version"
+msgstr "versiya"
+
+msgid "memory cost"
+msgstr "xotira"
+
+msgid "time cost"
+msgstr "vaqt"
+
+msgid "parallelism"
+msgstr "parallellik"
+
+msgid "work factor"
+msgstr "ish hajmi"
+
+msgid "checksum"
+msgstr "nazorat yig'indisi"
+
+msgid "block size"
+msgstr "blok o'lchami"
+
+msgid "name"
+msgstr "nomi"
+
+msgid "content type"
+msgstr "yozuv turi"
+
+msgid "codename"
+msgstr "kod nomi"
+
+msgid "permission"
+msgstr "huquq"
+
+msgid "permissions"
+msgstr "huquqlar"
+
+msgid "group"
+msgstr "guruh"
+
+msgid "groups"
+msgstr "guruhlar"
+
+msgid "superuser status"
+msgstr "to'liq huquqli admin"
+
+msgid "Designates that this user has all permissions without explicitly assigning them."
+msgstr "Bu odamda hamma huquq bor, ularni alohida belgilash shart emas."
+
+msgid "The groups this user belongs to. A user will get all permissions granted to each of their groups."
+msgstr "Bu odam kirgan guruhlar. Guruhga berilgan huquqlar unga ham o'tadi."
+
+msgid "user permissions"
+msgstr "alohida huquqlar"
+
+msgid "Specific permissions for this user."
+msgstr "Faqat shu odamga berilgan huquqlar."
+
+msgid "username"
+msgstr "login"
+
+msgid "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
+msgstr "Majburiy. 150 belgigacha: harf, raqam va @/./+/-/_."
+
+msgid "A user with that username already exists."
+msgstr "Bu login band."
+
+msgid "first name"
+msgstr "ism"
+
+msgid "last name"
+msgstr "familiya"
+
+msgid "email address"
+msgstr "email"
+
+msgid "staff status"
+msgstr "admin panelga kira oladi"
+
+msgid "Designates whether the user can log into this admin site."
+msgstr "Belgi qo'yilsa, bu odam admin panelga kira oladi."
+
+msgid "active"
+msgstr "faol"
+
+msgid "Designates whether this user should be treated as active. Unselect this instead of deleting accounts."
+msgstr "Belgi olinsa, hisob bloklanadi. O'chirish o'rniga shundan foydalaning."
+
+msgid "date joined"
+msgstr "hisob ochilgan"
+
+msgid "user"
+msgstr "foydalanuvchi"
+
+msgid "users"
+msgstr "foydalanuvchilar"
+
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural "This password is too short. It must contain at least %d characters."
+msgstr[0] "Parol juda qisqa, kamida %d ta belgi bo'lsin."
+
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "Kamida %(min_length)d ta belgi."
+
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "Parol %(verbose_name)s bilan juda o'xshash."
+
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Ism, login yoki emailga o'xshamasin."
+
+msgid "This password is too common."
+msgstr "Bu parolni topish juda oson."
+
+msgid "Your password can’t be a commonly used password."
+msgstr "Ko'p ishlatiladigan parol bo'lmasin."
+
+msgid "This password is entirely numeric."
+msgstr "Parol faqat raqamlardan iborat."
+
+msgid "Your password can’t be entirely numeric."
+msgstr "Faqat raqamlardan iborat bo'lmasin."
+
+#, python-format
+msgid "Password reset on %(site_name)s"
+msgstr "%(site_name)s: parolni tiklash"
+
+msgid ""
+"Enter a valid username. This value may contain only unaccented lowercase a-z and uppercase A-Z letters, "
+"numbers, and @/./+/-/_ characters."
+msgstr "Login faqat lotin harfi, raqam va @/./+/-/_ belgilaridan iborat bo'lsin."
+
+msgid "Enter a valid username. This value may contain only letters, numbers, and @/./+/-/_ characters."
+msgstr "Login faqat harf, raqam va @/./+/-/_ belgilaridan iborat bo'lsin."
+
+msgid "Logged out"
+msgstr "Chiqdingiz"
+
+msgid "Password reset sent"
+msgstr "Xat yuborildi"
+
+msgid "Enter new password"
+msgstr "Yangi parol kiriting"
+
+msgid "Password reset unsuccessful"
+msgstr "Parol tiklanmadi"
+
+msgid "Password reset complete"
+msgstr "Yangi parol qo'yildi"
+
+msgid "Password change successful"
+msgstr "Parol o'zgartirildi"

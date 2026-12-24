@@ -51,7 +51,7 @@ type FieldProps = {
   label: string;
   type?: "text" | "email" | "password" | "url";
   value?: string;
-  hint?: string;
+  hint?: ReactNode;
   limit?: number;
   rows?: number;
   required?: boolean;

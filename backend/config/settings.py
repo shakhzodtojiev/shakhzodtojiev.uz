@@ -108,6 +108,8 @@ AUTH_PASSWORD_VALIDATORS = [
 LANGUAGE_CODE = "uz"
 TIME_ZONE = "Asia/Tashkent"
 USE_I18N = True
+# Django'ning o'zbekcha tarjimasi to'liq emas, qolgani shu papkada.
+LOCALE_PATHS = [BASE_DIR / "locale"]
 USE_TZ = True
 
 STATIC_URL = "/django-static/"
@@ -155,7 +157,7 @@ REST_FRAMEWORK = {
 # Tashqi xizmat orqali kirish: (client id, client secret). Bo'sh bo'lsa, usul saytda ko'rinmaydi.
 LOGIN_PROVIDERS = {
     name: (os.environ.get(f"{name.upper()}_CLIENT_ID", ""), os.environ.get(f"{name.upper()}_CLIENT_SECRET", ""))
-    for name in ("telegram", "github")
+    for name in ("google", "telegram", "github")
 }
 
 # Kod va parolni tiklash xatlari. EMAIL_HOST bo'sh bo'lsa, xat yuborilmaydi va sayt buni aytadi.

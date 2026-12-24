@@ -37,7 +37,7 @@ export function Frame({ lang, alternate, className, children }: { lang: Lang; al
 /** Kirgandan keyin qaytiladigan maqola. */
 const Next = ({ to }: { to?: string }) => to && <input type="hidden" name="next" value={to} />;
 
-/** Telegram, GitHub va email tugmalari. Kaliti qo'yilmagan usul chiqmaydi. */
+/** Google, Telegram, GitHub va email tugmalari. Kaliti qo'yilmagan usul chiqmaydi. */
 async function OtherWays({ lang, email, next }: { lang: Lang; email: boolean; next?: string }) {
   const t = accountCopy[lang];
   const ready = await getMethods();

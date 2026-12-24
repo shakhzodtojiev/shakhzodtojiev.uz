@@ -367,7 +367,7 @@ class PasswordView(GuardedView):
 
 
 class ConnectView(GuardedView):
-    """Telegram yoki GitHub'ni ulashni boshlaydi (POST) yoki istalgan usulni uzadi (DELETE)."""
+    """Google, Telegram yoki GitHub'ni ulashni boshlaydi (POST) yoki istalgan usulni uzadi (DELETE)."""
 
     def post(self, request, name):
         provider = providers.PROVIDERS.get(name)

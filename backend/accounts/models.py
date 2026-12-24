@@ -130,9 +130,10 @@ class Session(models.Model):
 
 
 class Identity(models.Model):
-    """Hisobga paroldan tashqari kirish yo'li: Telegram, GitHub yoki tasdiqlangan email."""
+    """Hisobga paroldan tashqari kirish yo'li: Google, Telegram, GitHub yoki tasdiqlangan email."""
 
     class Provider(models.TextChoices):
+        GOOGLE = "google", "Google"
         TELEGRAM = "telegram", "Telegram"
         GITHUB = "github", "GitHub"
         EMAIL = "email", "Email"

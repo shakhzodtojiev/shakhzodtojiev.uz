@@ -1,0 +1,12 @@
+{% extends "admin/index.html" %}
+{% load fresh %}
+
+{% block content %}
+{% fresh as items %}
+{% if items %}
+<ul class="messagelist">
+  {% for item in items %}<li class="info"><a href="{{ item.url }}">{{ item.count }} ta {{ item.name }}</a></li>{% endfor %}
+</ul>
+{% endif %}
+{{ block.super }}
+{% endblock %}
