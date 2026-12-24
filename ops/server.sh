@@ -3,7 +3,24 @@
 set -euo pipefail
 
 domain=shakhzodtojiev.uz
+site=/etc/nginx/sites-enabled/$domain
 cd /var/www/shakhzodtojiev.uz
+
+# Yangi sozlama tekshiruvdan o'tmasa, avvalgisi qaytadi va nginx qayta yuklanmaydi.
+install_site() {
+  local old
+  old=$(mktemp)
+  if [ -e "$site" ]; then sudo cat "$site" > "$old"; fi
+  sudo tee "$site" < "$1" > /dev/null
+  if ! sudo nginx -t; then
+    if [ -s "$old" ]; then sudo tee "$site" < "$old" > /dev/null; else sudo rm "$site"; fi
+    rm "$old"
+    echo "nginx sozlamasi xato chiqdi, avvalgi holat qaytarildi. Boshqa saytlarga ta'siri yo'q." >&2
+    exit 1
+  fi
+  rm "$old"
+  sudo systemctl reload nginx
+}
 
 if [ ! -f .env ]; then
   echo "== Parollar yaratilyapti"
@@ -21,36 +38,28 @@ fi
 
 echo "== Konteynerlar yig'ilyapti"
 (cd src && docker compose --env-file ../.env up -d --build --wait)
+curl -fsS -o /dev/null http://127.0.0.1:3100/
 
-# Certbot bu faylga HTTPS qismini qo'shadi, shuning uchun bor bo'lsa almashtirilmaydi.
-site=/etc/nginx/sites-enabled/$domain
-if [ ! -e "$site" ]; then
-  echo "== nginx'ga sayt qo'shilyapti"
-  sudo cp src/ops/nginx.conf "$site"
-  if ! sudo nginx -t; then
-    sudo rm "$site"
-    echo "nginx sozlamasi xato chiqdi va olib tashlandi. Boshqa saytlarga ta'siri yo'q." >&2
+if ! sudo test -e "/etc/letsencrypt/live/$domain/fullchain.pem"; then
+  echo "== HTTPS sertifikati olinyapti"
+  mkdir -p acme
+  # Sertifikat hali yo'q, shuning uchun avval faylning faqat 80-port qismi qo'yiladi.
+  sed '/^#https/,$d' src/ops/nginx.conf > nginx-http.conf
+  install_site nginx-http.conf
+  rm nginx-http.conf
+  if ! sudo certbot certonly --non-interactive --webroot -w "$PWD/acme" \
+    -d "$domain" -d "www.$domain" --deploy-hook "systemctl reload nginx"; then
+    echo
+    echo "Sertifikat olinmadi, sabab yuqorida. Ko'pincha domen hali yangi manzilni ko'rsatmaydi."
+    echo "aHOST'dagi @ nomli A yozuvi shu bo'lishi kerak: $(hostname -I | awk '{print $1}')"
+    echo "Bir ozdan keyin skriptni yana ishga tushiring."
     exit 1
   fi
-  sudo systemctl reload nginx
 fi
 
-curl -fsS -o /dev/null -H "Host: $domain" http://127.0.0.1:3100/
-echo "== Sayt serverda ishlayapti"
+echo "== nginx sozlamasi qo'yilyapti"
+install_site src/ops/nginx.conf
 
-ip=$(hostname -I | awk '{print $1}')
-current=$(getent ahostsv4 "$domain" | awk 'NR==1 {print $1}' || true)
-if [ "$current" != "$ip" ]; then
-  echo
-  echo "Domen hali bu serverga qaramaydi. Hozirgi manzili: ${current:-topilmadi}"
-  echo "aHOST panelida DNS-xosting, DNS-menejer bo'limini oching va @ nomli A yozuvini shunga almashtiring:"
-  echo "  $ip"
-  echo "www yozuvi CNAME bo'lib $domain ga qarab tursin, unga tegilmaydi."
-  echo "Keyin shu skriptni yana ishga tushiring."
-elif ! sudo test -d "/etc/letsencrypt/live/$domain"; then
-  echo
-  echo "Domen ulangan. HTTPS uchun serverda bitta buyruq qoldi:"
-  echo "  sudo certbot --nginx --redirect -d $domain -d www.$domain"
-else
-  echo "Tayyor: https://$domain"
-fi
+sleep 1
+curl -fsS -o /dev/null --resolve "$domain:443:127.0.0.1" "https://$domain/"
+echo "== Tayyor: https://$domain"

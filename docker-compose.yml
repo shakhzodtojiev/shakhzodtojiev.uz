@@ -5,6 +5,9 @@ services:
     build: .
     restart: unless-stopped
     mem_limit: 512m
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    networks: [web]
     environment:
       DJANGO_API_URL: http://django:8000/api/v1
     ports:
@@ -17,6 +20,9 @@ services:
     build: ./backend
     restart: unless-stopped
     mem_limit: 384m
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    networks: [web, data]
     environment:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?.env faylida DJANGO_SECRET_KEY yo'q}
       DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-}
@@ -33,6 +39,7 @@ services:
     image: postgres:18
     restart: unless-stopped
     mem_limit: 512m
+    networks: [data]
     environment:
       POSTGRES_DB: shakhzodtojiev
       POSTGRES_USER: shakhzodtojiev
@@ -44,6 +51,12 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+# Bazaga faqat Django yetadi, uning tarmog'i internetga chiqmaydi.
+networks:
+  web:
+  data:
+    internal: true
 
 volumes:
   postgres_data:

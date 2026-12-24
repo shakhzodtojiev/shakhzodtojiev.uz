@@ -46,9 +46,11 @@ Kompyuterda, `master` branchda:
 ./ops/deploy.sh my-server
 ```
 
-`my-server` server nomi, `~/.ssh/config` faylidan olinadi. Skript oxirgi commitni serverga yuboradi, parollarni birinchi safar o‘zi yaratadi, Docker’ni ishga tushiradi va nginx’ga saytni qo‘shadi. Domen va HTTPS uchun nima qolganini oxirida aytadi. Keyingi yangilanishlar ham shu buyruq bilan chiqadi.
+`my-server` server nomi, `~/.ssh/config` faylidan olinadi. Skript oxirgi commitni serverga yuboradi, parollarni birinchi safar o‘zi yaratadi, Docker’ni ishga tushiradi, HTTPS sertifikatini oladi va nginx’ga saytni qo‘shadi. Domen avval shu serverga qaragan bo‘lishi kerak. Sertifikatni serverdagi certbot o‘zi yangilab turadi. Keyingi yangilanishlar ham shu buyruq bilan chiqadi.
 
-Serverda hammasi `/var/www/shakhzodtojiev.uz` ichida: `.env` parollar, `src` kod. Konteynerlar faqat `127.0.0.1:3100` va `127.0.0.1:8100` da ochiladi. Boshqa saytlarning fayl va konteynerlariga tegilmaydi, nginx sozlamasi xato bo‘lsa, qayta yuklanmaydi.
+Serverda hammasi `/var/www/shakhzodtojiev.uz` ichida: `.env` parollar, `src` kod. Konteynerlar faqat `127.0.0.1:3100` va `127.0.0.1:8100` da ochiladi. Boshqa saytlarning fayl va konteynerlariga tegilmaydi, nginx sozlamasi xato bo‘lsa, avvalgisi qaytadi.
+
+Himoya: HTTP’dan HTTPS’ga o‘tish, HSTS, Content-Security-Policy, admin panelga kirishda daqiqasiga 10 ta so‘rov cheklovi, bazaga faqat Django yetadigan yopiq tarmoq.
 
 Admin panelga kirish uchun bir marta:
 
