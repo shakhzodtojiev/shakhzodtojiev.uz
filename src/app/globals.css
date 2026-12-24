@@ -1,0 +1,688 @@
+:root {
+  --floor: #dfe7e9;
+  --ink: #12303b;
+  --ink-soft: #3f5a64;
+  --cabinet: #12303b;
+  --plate: #f6f9f9;
+  --tray: #c9d6da;
+  /* Data markazdagi optik kabel ranglari: OM3 zangori, bir modali sariq. */
+  --aqua: #006a77;
+  --yellow: #ffc72c;
+  --live: #14803f;
+  --error: #a3241b;
+
+  --u: 3.25rem;
+  --rail: 2rem;
+  --port-x: 3.5rem;
+  --gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--floor);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 "Archivo Variable", system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-stretch: 112%;
+}
+
+ol,
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+a {
+  color: var(--aqua);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--aqua);
+  outline-offset: 3px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.skip {
+  position: absolute;
+  left: -999rem;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  background: var(--plate);
+  padding: 0.5rem 1rem;
+}
+
+.top,
+main {
+  width: min(100% - 2 * var(--gap), 76rem);
+  margin-inline: auto;
+}
+
+.top {
+  display: flex;
+  justify-content: flex-end;
+  padding-block: 1.25rem;
+}
+
+.top a {
+  padding-block: 0.375rem;
+}
+
+/* Tanishtiruv */
+
+.intro,
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: clamp(2rem, 6vw, 5.5rem);
+}
+
+.intro {
+  align-items: start;
+}
+
+.intro-text {
+  position: sticky;
+  top: 2rem;
+  padding-top: 0.5rem;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 5.6vw, 4.5rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.title {
+  margin-top: 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.lead {
+  margin-top: 0.75rem;
+  max-width: 34ch;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.cta,
+.form button,
+.notice button {
+  display: inline-block;
+  border: 0;
+  border-radius: 4px;
+  padding: 0.8125rem 1.375rem;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cta:hover,
+.form button:hover,
+.notice button:hover {
+  background: #ffd766;
+}
+
+.intro .cta {
+  margin-top: 2rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.links a {
+  display: inline-block;
+  padding-block: 0.375rem;
+}
+
+/* Shkaf: har loyiha o'z joyida turadi */
+
+.rack-area h2 {
+  margin-bottom: 1rem;
+}
+
+.rack {
+  background: var(--cabinet);
+  border-radius: 8px;
+  padding: 0.75rem 0;
+}
+
+.slot {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr) var(--rail);
+}
+
+.slot + .slot {
+  margin-top: 3px;
+}
+
+.rail {
+  display: grid;
+  grid-auto-rows: var(--u);
+  color: #9db4bc;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.rail span {
+  align-self: center;
+}
+
+.unit {
+  border-radius: 3px;
+  background: var(--tray);
+}
+
+.plate {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: calc(var(--u) * var(--units));
+  padding: 0.5rem 1.25rem;
+  border-radius: 3px;
+  background: var(--plate);
+  cursor: pointer;
+  list-style: none;
+}
+
+.unit[data-units="1"] {
+  --units: 1;
+}
+.unit[data-units="2"] {
+  --units: 2;
+}
+.unit[data-units="3"] {
+  --units: 3;
+}
+
+.plate::-webkit-details-marker {
+  display: none;
+}
+
+.plate:hover {
+  background: #fff;
+}
+
+.plate:focus-visible {
+  outline-color: var(--yellow);
+  outline-offset: 2px;
+}
+
+.plate-text {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.plate h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.unit[data-units="3"] h3 {
+  font-size: 1.5rem;
+  font-stretch: 110%;
+}
+
+.unit[data-units="1"] h3 {
+  font-size: 1.0625rem;
+  font-stretch: 88%;
+}
+
+.summary {
+  display: block;
+  margin-top: 0.3125rem;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+
+.vent {
+  align-self: stretch;
+  flex: 0 0 6.5rem;
+  margin-block: 0.75rem;
+  background: radial-gradient(circle, #a9bcc3 2.5px, transparent 3px) 0 0 / 0.8125rem 0.8125rem;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.status::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--aqua);
+}
+
+.status[data-status="live"]::before {
+  background: var(--live);
+}
+
+.status[data-status="building"]::before {
+  background: none;
+  border: 2px solid var(--ink-soft);
+}
+
+.chevron {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 2;
+}
+
+.unit[open] .chevron {
+  transform: scaleY(-1);
+}
+
+.drawer {
+  padding: 1.125rem 1.25rem 1.25rem;
+}
+
+.drawer > * + * {
+  margin-top: 0.75rem;
+}
+
+.drawer p {
+  max-width: 58ch;
+}
+
+.drawer-lead,
+.stack {
+  font-weight: 600;
+}
+
+.drawer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.drawer-links a {
+  color: #004e58;
+  font-weight: 600;
+  padding-block: 0.25rem;
+}
+
+/* Bo'sh joy va undan aloqa formasiga tushadigan kabel */
+
+.free {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--u) * 2);
+  padding: 0.5rem calc(var(--port-x) + 2rem) 0.5rem 1.25rem;
+  border: 2px dashed #54707b;
+  border-radius: 3px;
+  color: #fff;
+}
+
+.free p {
+  margin-top: 0.25rem;
+  color: #bfd0d6;
+}
+
+.port {
+  position: absolute;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 4px;
+  background: var(--yellow);
+  border: 0.375rem solid #08202a;
+}
+
+.free .port {
+  right: calc(var(--port-x) - 0.875rem - 2px);
+  top: calc(50% - 0.875rem);
+}
+
+/* 1-qism: portdan shkaf ostigacha */
+.free::after {
+  content: "";
+  position: absolute;
+  right: calc(var(--port-x) - 3px - 2px);
+  top: calc(50% + 0.5rem);
+  bottom: calc(-0.75rem - 2px);
+  width: 6px;
+  background: var(--yellow);
+}
+
+.contact {
+  scroll-margin-top: 1rem;
+}
+
+.contact-text {
+  padding-top: 7rem;
+}
+
+.contact-text p {
+  margin-top: 0.875rem;
+  max-width: 36ch;
+  color: var(--ink-soft);
+}
+
+/* 2-qism: shkaf ostidan forma ustigacha, ikki burilish bilan */
+.cable {
+  display: block;
+  position: relative;
+  height: 7rem;
+}
+
+.cable::before,
+.cable::after {
+  content: "";
+  position: absolute;
+  border: 0 solid var(--yellow);
+}
+
+.cable::before {
+  top: 0;
+  right: calc(var(--rail) + var(--port-x) - 3px);
+  left: 50%;
+  height: calc(50% + 3px);
+  border-width: 0 6px 6px 0;
+  border-bottom-right-radius: 2.75rem;
+}
+
+.cable::after {
+  bottom: 0;
+  left: calc(var(--port-x) - 3px);
+  right: 50%;
+  height: calc(50% + 3px);
+  border-width: 6px 0 0 6px;
+  border-top-left-radius: 2.75rem;
+}
+
+.form {
+  position: relative;
+  background: var(--plate);
+  border-radius: 8px;
+  padding: 2.25rem clamp(1.25rem, 3vw, 2rem) 1.75rem;
+}
+
+.form .port {
+  left: calc(var(--port-x) - 0.875rem);
+  top: -0.875rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.field {
+  margin-bottom: 1.25rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  padding: 0.6875rem 0.75rem;
+  border: 1.5px solid #6d868f;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.error,
+.form-result[data-result="failed"],
+.form-result[data-result="tooMany"] {
+  color: var(--error);
+}
+
+.error {
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+}
+
+.form button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.form-result {
+  margin-top: 0.875rem;
+}
+
+.form-result:empty {
+  margin: 0;
+}
+
+.form-result[data-result="sent"] {
+  color: var(--live);
+  font-weight: 600;
+}
+
+.trap {
+  position: absolute;
+  left: -999rem;
+}
+
+/* Men haqimda */
+
+.about {
+  display: grid;
+  grid-template-columns: 16.25rem minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+  padding-block: 6rem;
+}
+
+.about img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.about p {
+  margin-top: 0.875rem;
+  max-width: 60ch;
+  font-size: 1.1875rem;
+}
+
+.notice {
+  padding-block: 20vh;
+}
+
+.notice h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.notice p {
+  margin-block: 1rem 1.75rem;
+}
+
+@media (max-width: 1240px) {
+  .vent {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --u: 3rem;
+    --rail: 1.625rem;
+    --port-x: 2.25rem;
+  }
+
+  .intro,
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro-text {
+    position: static;
+    padding-block: 0.5rem 3.5rem;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 12.5vw, 4.5rem);
+  }
+
+  .plate,
+  .drawer {
+    padding-inline: 0.875rem;
+  }
+
+  .plate {
+    gap: 0.75rem;
+  }
+
+  .free {
+    padding-left: 0.875rem;
+  }
+
+  /* Tor ekranda kabel sarlavha yonidan to'g'ri tushadi */
+  .contact-text {
+    position: relative;
+    padding: 3rem calc(var(--rail) + var(--port-x) + 1.5rem) 2.5rem 0;
+  }
+
+  .contact-text::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: calc(var(--rail) + var(--port-x) - 3px);
+    width: 6px;
+    background: var(--yellow);
+  }
+
+  .cable {
+    display: none;
+  }
+
+  .form .port {
+    left: auto;
+    right: calc(var(--rail) + var(--port-x) - 0.875rem);
+  }
+
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 4rem;
+  }
+
+  .about img {
+    width: 10rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .unit:not([data-units="1"]) .plate {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.5rem;
+    position: relative;
+    padding-right: 2.75rem;
+  }
+
+  .unit:not([data-units="1"]) .chevron {
+    position: absolute;
+    right: 0.875rem;
+    top: calc(50% - 0.5rem);
+  }
+
+  .unit:not([data-units="1"]) .plate-text {
+    flex: none;
+  }
+
+  .status {
+    font-size: 0.875rem;
+  }
+}
+
+/* Tortma faqat odam bosganda ochiladi */
+@media (prefers-reduced-motion: no-preference) {
+  .unit {
+    interpolate-size: allow-keywords;
+  }
+
+  .unit::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
+      content-visibility 0.28s allow-discrete;
+  }
+
+  .unit[open]::details-content {
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
