@@ -597,10 +597,31 @@ h1 {
   padding-block: 6rem;
 }
 
-.about img {
+.about img,
+.intro-photo img {
+  display: block;
   width: 100%;
   height: auto;
   border-radius: 8px;
+}
+
+.about > div:only-child {
+  grid-column: 1 / -1;
+}
+
+/* Loyihalar bo'lmasa, shkaf ham, undan chiqadigan kabel ham yo'q */
+.uncabled .contact-text::after,
+.uncabled .port {
+  display: none;
+}
+
+.uncabled {
+  margin-top: 4rem;
+}
+
+.intro-photo {
+  justify-self: end;
+  width: min(100%, 25rem);
 }
 
 .about p {
@@ -697,6 +718,15 @@ h1 {
 
   .about img {
     width: 10rem;
+  }
+
+  .intro-photo {
+    justify-self: start;
+    width: min(100%, 20rem);
+  }
+
+  .uncabled .contact-text {
+    padding-right: 0;
   }
 }
 

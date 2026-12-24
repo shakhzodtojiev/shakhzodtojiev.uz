@@ -12,6 +12,9 @@ export async function Home({ lang }: { lang: Lang }) {
   await connection();
   const { profile, links, projects } = await getSite(lang);
   const t = copy[lang];
+  const photo = (
+    <Image src="/shakhzod.jpg" alt={t.photo} width={400} height={400} sizes="(max-width: 860px) 160px, 400px" />
+  );
   const other: Lang = lang === "uz" ? "en" : "uz";
 
   const person = {
@@ -54,21 +57,21 @@ export async function Home({ lang }: { lang: Lang }) {
               ))}
             </ul>
           </div>
-          <Rack projects={projects} lang={lang} />
+          {projects.length > 0 ? <Rack projects={projects} lang={lang} /> : <div className="intro-photo">{photo}</div>}
         </div>
-        <section className="contact" id="write" aria-labelledby="contact-title">
+        <section className={projects.length > 0 ? "contact" : "contact uncabled"} id="write" aria-labelledby="contact-title">
           <div className="contact-text">
             <h2 id="contact-title">{t.write}</h2>
             <p>{t.contactText}</p>
           </div>
           <div className="contact-form">
-            <span className="cable" aria-hidden="true" />
+            {projects.length > 0 && <span className="cable" aria-hidden="true" />}
             <ContactForm lang={lang} />
           </div>
         </section>
         {profile.about && (
           <section className="about" aria-labelledby="about-title">
-            <Image src="/shakhzod.jpg" alt={t.photo} width={400} height={400} sizes="(max-width: 860px) 160px, 260px" />
+            {projects.length > 0 && photo}
             <div>
               <h2 id="about-title">{t.about}</h2>
               <p>{profile.about}</p>

@@ -6,10 +6,11 @@ from portfolio.models import Message, Profile, Project
 
 
 class SiteTests(TestCase):
-    def test_first_content_is_loaded_by_migrations(self):
+    def test_first_content_is_loaded_without_projects(self):
         data = self.client.get("/api/v1/site/").json()
         self.assertEqual(data["profile"]["name"], "Shakhzod Tojiev")
-        self.assertIn("huawei-neteco-api", [p["name"] for p in data["projects"]])
+        self.assertEqual(data["projects"], [])
+        self.assertTrue(Project.objects.filter(name="huawei-neteco-api").exists())
         self.assertTrue(data["links"])
 
     def test_english_falls_back_to_uzbek(self):
@@ -23,10 +24,10 @@ class SiteTests(TestCase):
         data = self.client.get("/api/v1/site/?lang=xx").json()["profile"]
         self.assertEqual(data["intro"], Profile.objects.get().intro_uz)
 
-    def test_hidden_project_is_not_returned(self):
-        Project.objects.filter(name="huawei-neteco-api").update(published=False)
+    def test_only_published_projects_are_returned(self):
+        Project.objects.filter(name="huawei-neteco-api").update(published=True)
         names = [p["name"] for p in self.client.get("/api/v1/site/").json()["projects"]]
-        self.assertNotIn("huawei-neteco-api", names)
+        self.assertEqual(names, ["huawei-neteco-api"])
 
     def test_health(self):
         self.assertEqual(self.client.get("/api/v1/health/").json(), {"status": "ok"})
