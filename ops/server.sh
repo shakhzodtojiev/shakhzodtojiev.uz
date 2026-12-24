@@ -43,9 +43,9 @@ current=$(getent ahostsv4 "$domain" | awk 'NR==1 {print $1}' || true)
 if [ "$current" != "$ip" ]; then
   echo
   echo "Domen hali bu serverga qaramaydi. Hozirgi manzili: ${current:-topilmadi}"
-  echo "aHOST panelidagi DNS bo'limida ikkita A yozuvini shunday qiling:"
-  echo "  $domain      A  $ip"
-  echo "  www.$domain  A  $ip"
+  echo "aHOST panelida DNS-xosting, DNS-menejer bo'limini oching va @ nomli A yozuvini shunga almashtiring:"
+  echo "  $ip"
+  echo "www yozuvi CNAME bo'lib $domain ga qarab tursin, unga tegilmaydi."
   echo "Keyin shu skriptni yana ishga tushiring."
 elif ! sudo test -d "/etc/letsencrypt/live/$domain"; then
   echo
