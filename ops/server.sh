@@ -42,13 +42,15 @@ if ! grep -q '^BACKUP_DIR=' .env; then echo "BACKUP_DIR=$PWD/backups" >> .env; f
 # Admin panel oddiy /admin/ da emas, taxmin qilib bo'lmaydigan manzilda turadi.
 if ! grep -q '^ADMIN_PATH=' .env; then echo "ADMIN_PATH=boshqaruv-$(openssl rand -hex 4)" >> .env; fi
 admin_path=$(sed -n 's/^ADMIN_PATH=//p' .env | tail -n 1)
-if [[ ! $admin_path =~ ^[a-z0-9-]+$ || $admin_path =~ ^(en|api|media|maqolalar|yangiliklar|loyihalar|django-static|auth|kirish|royxat|parol|sozlamalar|profil)$ ]]; then
+if [[ ! $admin_path =~ ^[a-z0-9-]+$ || $admin_path =~ ^(en|api|media|maqolalar|yangiliklar|loyihalar|django-static|auth|kirish|royxat|parol|sozlamalar|profil|maxfiylik)$ ]]; then
   echo ".env faylidagi ADMIN_PATH yaroqsiz: kichik harf, raqam va chiziqcha bo'lsin, sayt sahifalarining nomi bo'lmasin." >&2
   exit 1
 fi
 
 echo "== Konteynerlar yig'ilyapti"
 (cd src && docker compose --env-file ../.env up -d --build --wait)
+# Nusxa skripti konteynerga fayl bo'lib ulangan: git pull'dan keyin yangisini faqat qayta yaratilgan konteyner ko'radi.
+(cd src && docker compose --env-file ../.env up -d --no-deps --force-recreate --wait backup)
 curl -fsS -o /dev/null http://127.0.0.1:3100/
 
 if ! sudo test -e "/etc/letsencrypt/live/$domain/fullchain.pem"; then
