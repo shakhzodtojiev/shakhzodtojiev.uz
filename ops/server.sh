@@ -48,7 +48,7 @@ if ! sudo test -e "/etc/letsencrypt/live/$domain/fullchain.pem"; then
   install_site nginx-http.conf
   rm nginx-http.conf
   if ! sudo certbot certonly --non-interactive --webroot -w "$PWD/acme" \
-    -d "$domain" -d "www.$domain" --deploy-hook "systemctl reload nginx"; then
+    -d "$domain" -d "www.$domain" --deploy-hook "nginx -t && systemctl reload nginx"; then
     echo
     echo "Sertifikat olinmadi, sabab yuqorida. Ko'pincha domen hali yangi manzilni ko'rsatmaydi."
     echo "aHOST'dagi @ nomli A yozuvi shu bo'lishi kerak: $(hostname -I | awk '{print $1}')"
