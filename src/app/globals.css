@@ -1,13 +1,21 @@
 :root {
+  color-scheme: light dark;
   --floor: #dfe7e9;
   --ink: #12303b;
   --ink-soft: #3f5a64;
   --cabinet: #12303b;
+  --cabinet-edge: #08202a;
   --plate: #f6f9f9;
+  --plate-hover: #fff;
+  --vent: #a9bcc3;
   --tray: #c9d6da;
+  --tray-link: #004e58;
+  --field: #fff;
+  --field-edge: #6d868f;
   /* Data markazdagi optik kabel ranglari: OM3 zangori, bir modali sariq. */
   --aqua: #006a77;
   --yellow: #ffc72c;
+  --on-yellow: #12303b;
   --live: #14803f;
   --error: #a3241b;
 
@@ -15,6 +23,27 @@
   --rail: 2rem;
   --port-x: 3.5rem;
   --gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Chiroqlari o'chirilgan server xonasi */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --floor: #0e232c;
+    --ink: #e6eff0;
+    --ink-soft: #a9bec5;
+    --cabinet: #05141a;
+    --cabinet-edge: #05141a;
+    --plate: #1c3a45;
+    --plate-hover: #234551;
+    --vent: #45636e;
+    --tray: #122b35;
+    --tray-link: #8be0ea;
+    --field: #0e232c;
+    --field-edge: #7393a0;
+    --aqua: #6fd0dc;
+    --live: #56cb84;
+    --error: #ffa196;
+  }
 }
 
 *,
@@ -150,7 +179,7 @@ h1 {
   border-radius: 4px;
   padding: 0.8125rem 1.375rem;
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-yellow);
   font-weight: 650;
   text-decoration: none;
   cursor: pointer;
@@ -245,7 +274,7 @@ h1 {
 }
 
 .plate:hover {
-  background: #fff;
+  background: var(--plate-hover);
 }
 
 .plate:focus-visible {
@@ -285,7 +314,7 @@ h1 {
   align-self: stretch;
   flex: 0 0 6.5rem;
   margin-block: 0.75rem;
-  background: radial-gradient(circle, #a9bcc3 2.5px, transparent 3px) 0 0 / 0.8125rem 0.8125rem;
+  background: radial-gradient(circle, var(--vent) 2.5px, transparent 3px) 0 0 / 0.8125rem 0.8125rem;
 }
 
 .status {
@@ -350,7 +379,7 @@ h1 {
 }
 
 .drawer-links a {
-  color: #004e58;
+  color: var(--tray-link);
   font-weight: 600;
   padding-block: 0.25rem;
 }
@@ -379,7 +408,7 @@ h1 {
   height: 1.75rem;
   border-radius: 4px;
   background: var(--yellow);
-  border: 0.375rem solid #08202a;
+  border: 0.375rem solid var(--cabinet-edge);
 }
 
 .free .port {
@@ -477,9 +506,9 @@ h1 {
   display: block;
   width: 100%;
   padding: 0.6875rem 0.75rem;
-  border: 1.5px solid #6d868f;
+  border: 1.5px solid var(--field-edge);
   border-radius: 4px;
-  background: #fff;
+  background: var(--field);
 }
 
 .field textarea {
