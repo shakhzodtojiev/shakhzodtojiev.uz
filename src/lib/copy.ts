@@ -6,6 +6,8 @@ export const PATHS: Record<Lang, string> = { uz: "/", en: "/en" };
 const uz = {
   skip: "Asosiy matnga o‘tish",
   otherLang: "English",
+  theme: "Ko‘rinish",
+  themes: { system: "Tizim", light: "Yorug‘", dark: "Qorong‘i" },
   projects: "Loyihalar",
   about: "Men haqimda",
   photo: "Shakhzod Tojiev tog‘lar oldida",
@@ -36,6 +38,8 @@ const uz = {
 const en: typeof uz = {
   skip: "Skip to content",
   otherLang: "O‘zbekcha",
+  theme: "Appearance",
+  themes: { system: "System", light: "Light", dark: "Dark" },
   projects: "Projects",
   about: "About me",
   photo: "Shakhzod Tojiev in front of mountains",

@@ -4,6 +4,8 @@ import { getSite } from "@/lib/api";
 import { copy, PATHS, SITE_URL, type Lang } from "@/lib/copy";
 import { ContactForm } from "./ContactForm";
 import { Rack } from "./Rack";
+import { getTheme } from "./Shell";
+import { ThemeSwitch } from "./ThemeSwitch";
 
 export async function Home({ lang }: { lang: Lang }) {
   // Build paytida Django ishlamaydi, sahifa birinchi so'rovda yig'iladi.
@@ -28,6 +30,7 @@ export async function Home({ lang }: { lang: Lang }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}
       />
       <header className="top">
+        <ThemeSwitch lang={lang} initial={await getTheme()} />
         <a href={PATHS[other]} hrefLang={other} lang={other}>
           {t.otherLang}
         </a>

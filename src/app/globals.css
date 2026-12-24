@@ -1,22 +1,23 @@
+/* Har bir juftlik: yorug' va qorong'i ko'rinish. Tanlov bo'lmasa, qurilma holati ishlaydi. */
 :root {
   color-scheme: light dark;
-  --floor: #ececea;
-  --ink: #1b1c1e;
-  --ink-soft: #565756;
-  --cabinet: #1b1c1e;
+  --floor: light-dark(#ececea, #1b1c1e);
+  --ink: light-dark(#1b1c1e, #f1f1ef);
+  --ink-soft: light-dark(#565756, #b4b5b3);
+  --cabinet: light-dark(#1b1c1e, #0c0d0e);
   --cabinet-edge: #0c0d0e;
-  --plate: #fff;
-  --plate-hover: #fafaf8;
-  --vent: #b9bab8;
-  --tray: #dcdcd9;
-  --field: #fff;
-  --field-edge: #80817f;
-  --open: #8a6100;
+  --plate: light-dark(#fff, #2d2f32);
+  --plate-hover: light-dark(#fafaf8, #36383c);
+  --vent: light-dark(#b9bab8, #55575b);
+  --tray: light-dark(#dcdcd9, #232427);
+  --field: light-dark(#fff, #1b1c1e);
+  --field-edge: light-dark(#80817f, #85878a);
+  --open: light-dark(#8a6100, #ffc72c);
   /* Data markazdagi bir modali optik kabel rangi */
   --yellow: #ffc72c;
   --on-yellow: #1b1c1e;
-  --live: #14803f;
-  --error: #a3241b;
+  --live: light-dark(#14803f, #56cb84);
+  --error: light-dark(#a3241b, #ffa196);
 
   --u: 3.25rem;
   --rail: 2rem;
@@ -24,24 +25,12 @@
   --gap: clamp(1.25rem, 4vw, 3rem);
 }
 
-/* Chiroqlari o'chirilgan server xonasi */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --floor: #1b1c1e;
-    --ink: #f1f1ef;
-    --ink-soft: #b4b5b3;
-    --cabinet: #0c0d0e;
-    --cabinet-edge: #0c0d0e;
-    --plate: #2d2f32;
-    --plate-hover: #36383c;
-    --vent: #55575b;
-    --tray: #232427;
-    --field: #1b1c1e;
-    --field-edge: #85878a;
-    --open: #ffc72c;
-    --live: #56cb84;
-    --error: #ffa196;
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 *,
@@ -120,12 +109,59 @@ main {
 
 .top {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
+  gap: 0.75rem 1rem;
   padding-block: 1.25rem;
 }
 
 .top a {
   padding-block: 0.375rem;
+}
+
+.theme {
+  display: flex;
+  padding: 0;
+  border: 1px solid var(--field-edge);
+  border-radius: 0.25rem;
+}
+
+.theme legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.theme label {
+  position: relative;
+  cursor: pointer;
+}
+
+.theme input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.theme span {
+  display: block;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.1875rem;
+  font-size: 0.9375rem;
+}
+
+.theme input:checked + span {
+  background: var(--ink);
+  color: var(--floor);
+}
+
+.theme input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
 /* Tanishtiruv */
@@ -687,6 +723,10 @@ h1 {
 }
 
 @media (max-width: 520px) {
+  .theme span {
+    padding-inline: 0.5rem;
+  }
+
   .field-row {
     grid-template-columns: 1fr;
     gap: 0;
