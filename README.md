@@ -40,9 +40,18 @@ docker compose exec django python manage.py test
 
 ## Serverga qo‘yish
 
-1. DNS’da `shakhzodtojiev.uz` va `www` yozuvlarini server IP’siga yo‘naltiring.
-2. Serverda `.env` ichida `DJANGO_SECURE_COOKIES=1` qiling, `DJANGO_ALLOWED_HOSTS` va `DJANGO_CSRF_TRUSTED_ORIGINS` qatorlarini oching.
-3. `docker compose up -d --build` ni ishga tushiring.
-4. `ops/nginx.conf` ni nginx’ga qo‘shing va certbot bilan HTTPS oling.
+Kompyuterda, `master` branchda:
 
-Portlar faqat `127.0.0.1` da ochiladi, tashqaridan nginx orqali kiriladi.
+```sh
+./ops/deploy.sh my-server
+```
+
+`my-server` server nomi, `~/.ssh/config` faylidan olinadi. Skript oxirgi commitni serverga yuboradi, parollarni birinchi safar o‘zi yaratadi, Docker’ni ishga tushiradi va nginx’ga saytni qo‘shadi. Domen va HTTPS uchun nima qolganini oxirida aytadi. Keyingi yangilanishlar ham shu buyruq bilan chiqadi.
+
+Serverda hammasi `/var/www/shakhzodtojiev.uz` ichida: `.env` parollar, `src` kod. Konteynerlar faqat `127.0.0.1:3100` va `127.0.0.1:8100` da ochiladi. Boshqa saytlarning fayl va konteynerlariga tegilmaydi, nginx sozlamasi xato bo‘lsa, qayta yuklanmaydi.
+
+Admin panelga kirish uchun bir marta:
+
+```sh
+ssh -t my-server 'cd /var/www/shakhzodtojiev.uz/src && docker compose --env-file ../.env exec django python manage.py createsuperuser'
+```

@@ -4,6 +4,7 @@ services:
   web:
     build: .
     restart: unless-stopped
+    mem_limit: 512m
     environment:
       DJANGO_API_URL: http://django:8000/api/v1
     ports:
@@ -15,6 +16,7 @@ services:
   django:
     build: ./backend
     restart: unless-stopped
+    mem_limit: 384m
     environment:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?.env faylida DJANGO_SECRET_KEY yo'q}
       DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-}
@@ -30,6 +32,7 @@ services:
   db:
     image: postgres:18
     restart: unless-stopped
+    mem_limit: 512m
     environment:
       POSTGRES_DB: shakhzodtojiev
       POSTGRES_USER: shakhzodtojiev
