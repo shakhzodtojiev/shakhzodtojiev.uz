@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { getSite } from "@/lib/api";
 import type { Lang } from "@/lib/copy";
+import { PRIVACY, privacy } from "@/lib/privacy";
 
 export async function Footer({ lang }: { lang: Lang }) {
   const { profile, links } = await getSite(lang);
@@ -14,6 +16,9 @@ export async function Footer({ lang }: { lang: Lang }) {
             </a>
           </li>
         ))}
+        <li>
+          <Link href={PRIVACY[lang]}>{privacy[lang].title}</Link>
+        </li>
         <li>
           <a href="/feed.xml">RSS</a>
         </li>

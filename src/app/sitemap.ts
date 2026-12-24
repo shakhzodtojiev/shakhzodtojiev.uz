@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { postPath } from "@/components/PostList";
 import { getPosts, getSite } from "@/lib/api";
 import { PATHS, SITE_URL, type Kind, type Section } from "@/lib/copy";
+import { PRIVACY } from "@/lib/privacy";
 
 async function allPosts(kind: Kind) {
   const first = await getPosts(kind, "en");
@@ -29,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...sections.flatMap((section) => pair(PATHS.uz[section], PATHS.en[section])),
+    ...pair(PRIVACY.uz, PRIVACY.en),
     ...[...articles, ...news].flatMap((post): MetadataRoute.Sitemap =>
       post.lang === "en"
         ? pair(postPath(post, "uz"), postPath(post, "en"), post.published_at)

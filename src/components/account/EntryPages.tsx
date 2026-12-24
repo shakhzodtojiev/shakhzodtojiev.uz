@@ -6,6 +6,7 @@ import { getMe, getMethods, PROVIDERS } from "@/lib/account";
 import { emailLogin, forgot, login, reset, signup, startProvider } from "@/lib/accountActions";
 import { accountCopy, errorText } from "@/lib/accountCopy";
 import { ACCOUNT, COMMENTS, otherLang, PATHS, safeNext, withNext, type Lang } from "@/lib/copy";
+import { PRIVACY, privacy } from "@/lib/privacy";
 import { Footer } from "../Footer";
 import { Header } from "../Header";
 import { AccountForm, Field, Submit } from "./AccountForm";
@@ -134,6 +135,10 @@ export async function SignupPage({ lang, searchParams }: { lang: Lang } & Query)
       <OtherWays lang={lang} email next={next} />
       <p className="entry-other">
         {t.haveAccount} <Link href={withNext(ACCOUNT[lang].login, next)}>{t.login}</Link>
+      </p>
+      <p className="hint">
+        {privacy[lang].agree[0]}
+        <Link href={PRIVACY[lang]}>{privacy[lang].agree[1]}</Link>.
       </p>
     </Frame>
   );

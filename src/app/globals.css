@@ -702,7 +702,8 @@ main {
   margin-block: 1.75rem 0;
 }
 
-.reading > .topics {
+.reading > .topics,
+.reading > .meta {
   margin-top: 3rem;
 }
 
@@ -1046,6 +1047,10 @@ main {
 
 .entry-other {
   margin-top: 2rem;
+}
+
+.entry-other + .hint {
+  margin-top: 1rem;
 }
 
 .entry-other a {

@@ -1,6 +1,7 @@
 #!/bin/sh
 # Har kuni bazadan va rasmlardan nusxa oladi. "backup" konteyneri ichida ishlaydi.
-# Bazaning oxirgi 14 ta, rasmlarning oxirgi 3 ta nusxasi saqlanadi.
+# Bazaning oxirgi 14 ta, rasmlarning oxirgi 3 ta nusxasi saqlanadi. Yangilashdan oldin olingan
+# oldin-*.dump nusxalari ham 14 kundan keyin o'chadi: maxfiylik sahifasida shunday va'da qilingan.
 set -u
 cd /backups
 umask 077
@@ -30,5 +31,6 @@ while true; do
       echo "Rasmlardan nusxa olinmadi, bir soatdan keyin yana urinaman." >&2
     fi
   fi
+  find . -maxdepth 1 -name 'oldin-*.dump' -mtime +13 -exec rm -f -- {} +
   sleep 3600
 done
