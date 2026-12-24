@@ -51,8 +51,8 @@ class Profile(ImageSize):
     about_en = models.TextField("men haqimda (inglizcha)", max_length=2000, blank=True)
 
     class Meta:
-        verbose_name = "profil"
-        verbose_name_plural = "profil"
+        verbose_name = "bosh sahifa"
+        verbose_name_plural = "bosh sahifa"
         constraints = [
             models.CheckConstraint(condition=models.Q(pk=1), name="profile_single_row"),
         ]

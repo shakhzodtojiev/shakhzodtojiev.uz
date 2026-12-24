@@ -13,7 +13,7 @@
   --field: light-dark(#fff, #1b1c1e);
   --field-edge: light-dark(#80817f, #85878a);
   --open: light-dark(#8a6100, #ffc72c);
-  --live: light-dark(#14803f, #56cb84);
+  --live: light-dark(#127539, #56cb84);
   --error: light-dark(#a3241b, #ffa196);
   --code-word: light-dark(#7a4300, #ffc72c);
   --code-text: light-dark(#1a6236, #8fd6a8);
@@ -24,6 +24,8 @@
   --band: light-dark(#1b1c1e, #0c0d0e);
   --yellow: #ffc72c;
   --on-yellow: #1b1c1e;
+  --danger: #a3241b;
+  --danger-hover: #bb2f24;
   --gap: clamp(1.25rem, 4vw, 3rem);
 }
 
@@ -105,6 +107,10 @@ input,
 textarea {
   font: inherit;
   color: inherit;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .hidden,
@@ -575,6 +581,7 @@ main {
   font-size: 0.9375rem;
 }
 
+.form button[aria-disabled="true"],
 .form button:disabled {
   opacity: 0.65;
   cursor: progress;
@@ -835,6 +842,429 @@ main {
   font-weight: 650;
 }
 
+/* Kirish, ro'yxatdan o'tish va parolni tiklash */
+
+.entry {
+  max-width: 27rem;
+  padding-block: clamp(1.5rem, 5vw, 3.5rem) 5rem;
+}
+
+.entry h1 {
+  margin-bottom: 1.75rem;
+  font-size: clamp(2.125rem, 5vw, 2.875rem);
+}
+
+.entry-lead {
+  margin-bottom: 1.5rem;
+  color: var(--ink-soft);
+}
+
+.actions .beside {
+  align-self: center;
+  padding: 0.5rem 0.25rem;
+}
+
+.entry-other {
+  margin-top: 2rem;
+}
+
+.entry-other a {
+  font-weight: 650;
+}
+
+.ways {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.ways-or {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.25rem;
+  color: var(--ink-soft);
+}
+
+.ways-or::before,
+.ways-or::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+
+.ways :is(button, a),
+.entry > .quiet {
+  width: 100%;
+  text-align: center;
+}
+
+.entry > .quiet {
+  margin-top: 1.25rem;
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.field .hint {
+  margin-top: 0.375rem;
+}
+
+.alert {
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--error);
+  border-radius: 8px;
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* Ikkinchi darajali tugma: chegarali, sariq emas */
+
+.form button.quiet,
+button.quiet,
+a.quiet {
+  display: inline-block;
+  padding: 0.6875rem 1.125rem;
+  border: 1.5px solid var(--field-edge);
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.form button.quiet:hover,
+button.quiet:hover,
+a.quiet:hover {
+  border-color: var(--ink);
+  background: var(--plate);
+}
+
+.form button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.form button.danger:hover {
+  background: var(--danger-hover);
+}
+
+.form button.link {
+  align-self: center;
+  padding: 0.5rem 0.25rem;
+  background: none;
+  color: var(--ink);
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 1.25rem;
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--ink);
+}
+
+.field .check.show {
+  display: flex;
+  min-height: 2.75rem;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.field .check input {
+  display: inline;
+  width: 1.125rem;
+  height: 1.125rem;
+  padding: 0;
+}
+
+.check + .hint {
+  margin: -0.75rem 0 1.25rem;
+}
+
+.prefixed {
+  display: flex;
+  border: 1.5px solid var(--field-edge);
+  border-radius: 8px;
+  background: var(--plate);
+}
+
+.prefixed span {
+  padding: 0.75rem 0 0.75rem 0.875rem;
+  color: var(--ink-soft);
+}
+
+.prefixed input {
+  min-width: 0;
+  padding-left: 0.125rem;
+  border: 0;
+  background: none;
+}
+
+.prefixed input:focus-visible {
+  outline: 0;
+}
+
+.prefixed:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.prefixed:has([aria-invalid="true"]) {
+  border-color: var(--error);
+}
+
+/* Profil rasmi */
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--yellow);
+  color: var(--on-yellow);
+  font-size: 3rem;
+  font-weight: 750;
+  font-stretch: 112%;
+  line-height: 1;
+}
+
+.top-tools > .top-me {
+  padding: 0;
+  text-decoration: none;
+}
+
+.top-me .avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 8px;
+  font-size: 1.125rem;
+}
+
+.photo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.pick {
+  position: relative;
+}
+
+.pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 3rem;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pick label {
+  display: inline-block;
+  padding: 0.8125rem 1.375rem;
+  border-radius: 8px;
+  background: var(--yellow);
+  color: var(--on-yellow);
+  font-weight: 650;
+}
+
+.pick input:hover + label {
+  background: #ffd766;
+}
+
+.pick input:focus-visible + label {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Sozlamalar */
+
+.settings {
+  padding-block: 2.5rem 5rem;
+}
+
+.settings > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.settings h1 {
+  font-size: clamp(2.125rem, 5vw, 3.375rem);
+}
+
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.5rem clamp(2rem, 6vw, 5rem);
+  padding-block: 2.25rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.part h2 {
+  font-size: 1.4375rem;
+}
+
+.part h2 + p {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+}
+
+.part > :last-child {
+  max-width: 38rem;
+}
+
+.part .after {
+  margin-top: 1.5rem;
+}
+
+.part .after .form > p:first-of-type {
+  margin-bottom: 1rem;
+}
+
+.rows {
+  margin-bottom: 1.25rem;
+}
+
+.rows li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.875rem;
+}
+
+.rows li + li {
+  border-top: 1px solid var(--line);
+}
+
+.rows li:first-child {
+  padding-top: 0;
+}
+
+.rows h3 {
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+.rows p {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.settings summary {
+  width: fit-content;
+  padding-block: 0.375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings details .form {
+  margin-top: 1.25rem;
+}
+
+/* Foydalanuvchi profili */
+
+.member {
+  max-width: 46rem;
+  padding-block: 2.5rem 5rem;
+}
+
+.member > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2rem;
+}
+
+.member > header > div {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.member h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  overflow-wrap: anywhere;
+}
+
+.member .meta span,
+.rows li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.member .meta strong {
+  padding-inline: 0.5rem;
+  border-radius: 4px;
+  background: var(--yellow);
+  color: var(--on-yellow);
+  font-weight: 650;
+}
+
+.member-work {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.member-about {
+  margin-top: 0.75rem;
+  max-width: 62ch;
+  font-size: 1.1875rem;
+  white-space: pre-line;
+}
+
+.member-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin-top: 1.5rem;
+}
+
+.member-links a {
+  display: inline-block;
+  padding-block: 0.375rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.member .cta {
+  margin-top: 2rem;
+}
+
 /* 404 va xato sahifasi */
 
 .notice {
@@ -853,15 +1283,17 @@ main {
   margin-block: 2.5rem 0;
 }
 
-@media (max-width: 860px) {
-  .top {
-    padding-block: 0.875rem;
-  }
-
+@media (max-width: 960px) {
   .top nav {
     order: 1;
     width: 100%;
     gap: 0 1.25rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .top {
+    padding-block: 0.875rem;
   }
 
   .hero {
@@ -875,6 +1307,7 @@ main {
   .latest,
   .contact,
   .about,
+  .part,
   .projects li {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -899,7 +1332,13 @@ main {
   }
 
   .top-tools {
-    gap: 0.75rem;
+    gap: 1rem;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .top-tools > .theme {
+    margin-right: auto;
   }
 
   .theme input + span {

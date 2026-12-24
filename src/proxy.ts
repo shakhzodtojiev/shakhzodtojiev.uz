@@ -11,7 +11,8 @@ export function proxy(request: NextRequest) {
     "img-src 'self' data:",
     "object-src 'none'",
     "base-uri 'none'",
-    "form-action 'self'",
+    // JavaScript o'chiq brauzerda kirish formasi shu manzillarga o'tadi.
+    "form-action 'self' https://oauth.telegram.org https://github.com",
     "frame-ancestors 'none'",
   ].join("; ");
 

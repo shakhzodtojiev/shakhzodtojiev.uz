@@ -1,6 +1,7 @@
 """Sozlamalar .env orqali beriladi, namunasi .env.example faylida."""
 
 import os
+from datetime import timedelta
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -24,6 +25,7 @@ ALLOWED_HOSTS = ["django", "localhost", "127.0.0.1", *env_list("DJANGO_ALLOWED_H
 CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
 
 INSTALLED_APPS = [
+    "accounts",  # admin shablonini o'zgartiradi, shuning uchun "admin"dan oldin turadi
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -80,8 +82,17 @@ CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
         "LOCATION": "/tmp/django-cache",
+        # Ko'p manzildan kelgan so'rovlar eski sanoqni siqib chiqarmasligi uchun.
+        "OPTIONS": {"MAX_ENTRIES": 20000},
     }
 }
+
+AUTHENTICATION_BACKENDS = ["accounts.backends.LoginOrEmailBackend"]
+
+# Saytda shuncha vaqt ko'rinmagan qurilmadan qayta parol so'raladi.
+SITE_SESSION_AGE = timedelta(days=60)
+# Parolni tiklash havolasi bir soat ishlaydi.
+PASSWORD_RESET_TIMEOUT = 3600
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": f"django.contrib.auth.password_validation.{name}"}
@@ -117,10 +128,46 @@ REST_FRAMEWORK = {
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
     "DEFAULT_AUTHENTICATION_CLASSES": [],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
-    "DEFAULT_THROTTLE_RATES": {"messages": "5/hour"},
+    "DEFAULT_THROTTLE_RATES": {
+        "messages": "5/hour",
+        "signup": "20/hour",
+        "login": "20/min",
+        "login_name": "15/hour",
+        "login_everywhere": "200/hour",
+        "forgot": "10/hour",
+        "forgot_name": "5/hour",
+        "code": "20/hour",
+        "confirm": "30/hour",
+        "mail_address": "5/hour",
+        "mail_daily": "40/day",
+        "mail_all": "400/day",
+        "provider": "60/hour",
+        "reset": "20/hour",
+        "guarded": "20/hour",
+        "avatar": "30/hour",
+    },
     # So'rov faqat Next.js serveridan keladi, u yuboruvchi manzilini bitta qilib yozadi.
     "NUM_PROXIES": 1,
 }
+
+# Tashqi xizmat orqali kirish: (client id, client secret). Bo'sh bo'lsa, usul saytda ko'rinmaydi.
+LOGIN_PROVIDERS = {
+    name: (os.environ.get(f"{name.upper()}_CLIENT_ID", ""), os.environ.get(f"{name.upper()}_CLIENT_SECRET", ""))
+    for name in ("telegram", "github")
+}
+
+# Kod va parolni tiklash xatlari. EMAIL_HOST bo'sh bo'lsa, xat yuborilmaydi va sayt buni aytadi.
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT") or 587)
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_SSL = EMAIL_PORT == 465
+EMAIL_USE_TLS = EMAIL_PORT == 587
+EMAIL_TIMEOUT = 15
+DEFAULT_FROM_EMAIL = os.environ.get("EMAIL_FROM") or EMAIL_HOST_USER or "sayt@localhost"
+
+# Xatdagi havola uchun to'liq manzil.
+PUBLIC_URL = SITE_URL or "https://shakhzodtojiev.uz"
 
 # HTTPS'ni serverdagi nginx ochadi va X-Forwarded-Proto bilan xabar beradi.
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

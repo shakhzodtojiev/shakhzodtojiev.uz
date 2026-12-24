@@ -9,6 +9,13 @@ export const PATHS: Record<Lang, Record<Section, string>> = {
   en: { home: "/en", article: "/en/articles", news: "/en/news", projects: "/en/projects" },
 };
 
+export type AccountPage = "login" | "signup" | "forgot" | "settings" | "member";
+
+export const ACCOUNT: Record<Lang, Record<AccountPage, string>> = {
+  uz: { login: "/kirish", signup: "/royxat", forgot: "/parol", settings: "/sozlamalar", member: "/profil" },
+  en: { login: "/en/login", signup: "/en/signup", forgot: "/en/password", settings: "/en/settings", member: "/en/members" },
+};
+
 export const otherLang = (lang: Lang): Lang => (lang === "uz" ? "en" : "uz");
 
 const uz = {
@@ -115,5 +122,12 @@ const dates: Record<Lang, Intl.DateTimeFormat> = {
   uz: new Intl.DateTimeFormat("uz-Latn-UZ", { dateStyle: "long", timeZone: "Asia/Tashkent" }),
   en: new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Asia/Tashkent" }),
 };
+
+const times: typeof dates = {
+  uz: new Intl.DateTimeFormat("uz-Latn-UZ", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Tashkent" }),
+  en: new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Tashkent" }),
+};
+
+export const formatTime = (iso: string, lang: Lang) => times[lang].format(new Date(iso));
 
 export const formatDate = (iso: string, lang: Lang) => dates[lang].format(new Date(iso));

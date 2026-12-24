@@ -31,9 +31,31 @@ Birinchi ishga tushganda jadvallar va boshlang‘ich matnlar o‘zi yuklanadi. A
 | Loyihalar | Belgi qo‘yilsa ko‘rinadi, olinsa yashirinadi. Birorta loyiha ko‘rinmasa, bo‘lim ham chiqmaydi. |
 | Yo‘nalishlar | Bosh sahifadagi tugmalar. Ostida hech narsa yo‘q yo‘nalish tugma bo‘lmaydi. |
 | Rasmlar | Maqola ichiga qo‘yiladigan rasmlar. Yuklangach, maqolaga qo‘yiladigan yozuvni beradi. |
-| Profil | Bosh sahifadagi katta gap, tanishtiruv va rasm. |
+| Bosh sahifa | Undagi katta gap, tanishtiruv va rasm. |
 
 Inglizchasi yozilmagan matn ingliz sahifada o‘zbekcha chiqadi. Rasmlar kichraytiriladi va ichidagi joylashuv ma’lumoti o‘chiriladi. Yangi maqolalar `/feed.xml` manzilida RSS orqali ham o‘qiladi.
+
+## Hisoblar va profillar
+
+Har kim `/royxat` sahifasida hisob ochadi, `/sozlamalar` da profilini, rasmini, emailini, parolini, kirish usullarini va qurilmalarini boshqaradi, hisobini o‘chira oladi. Ochiq profil `/profil/login` manzilida turadi va qidiruvga chiqmaydi. Inglizchasi `/en/signup`, `/en/settings`, `/en/members/login`.
+
+Kirish usullari: login va parol, Telegram, GitHub va email kodi. Oxirgi uchtasi kaliti qo‘yilgandan keyin ko‘rinadi:
+
+| Usul | Kalit qayerdan olinadi | Qaytish manzili |
+| --- | --- | --- |
+| Telegram | @BotFather, bot, Login Widget | `https://shakhzodtojiev.uz/auth/telegram/callback` va `https://shakhzodtojiev.uz` |
+| GitHub | Settings, Developer settings, OAuth Apps | `https://shakhzodtojiev.uz/auth/github/callback` |
+| Email | Google hisobi, App passwords | |
+
+Kalitlarni serverdagi skript so‘raydi, `.env` ga yozadi va saytni yangilaydi:
+
+```sh
+ssh -t my-server 'bash /var/www/shakhzodtojiev.uz/src/ops/kalitlar.sh'
+```
+
+Admin panelning “Foydalanuvchilar” bo‘limida hisoblarni qidirish, tahrirlash, bloklash, parolini yangilash, qurilmalaridan chiqarish va o‘chirish mumkin. O‘z hisobingiz yuqoridagi “Mening profilim” havolasida.
+
+Saytga kirish admin panelga kirishdan alohida: saytdagi kalit bilan admin panel ochilmaydi. Parollar va kalitlarning o‘zi emas, izi saqlanadi.
 
 ## Kod ustida ishlash
 
@@ -64,7 +86,7 @@ Serverda hammasi `/var/www/shakhzodtojiev.uz` ichida: `.env` parollar, `src` kod
 
 Admin panel serverda /admin/ da emas: skript birinchi safar `boshqaruv-1a2b3c4d` ko‘rinishidagi manzil yaratadi, `.env` fayliga `ADMIN_PATH` nomi bilan yozadi va oxirida ko‘rsatadi. Boshqa nom xohlasangiz, `.env` ichida o‘zgartirib, `ops/server.sh` ni qayta ishga tushiring.
 
-Himoya: HTTP’dan HTTPS’ga o‘tish, HSTS, Content-Security-Policy, admin panelga kirishda daqiqasiga 10 ta so‘rov cheklovi, bazaga faqat Django yetadigan yopiq tarmoq.
+Himoya: HTTP’dan HTTPS’ga o‘tish, HSTS, Content-Security-Policy, kirish, ro‘yxatdan o‘tish va xat yuborishda so‘rovlar cheklovi, bazaga faqat Django yetadigan yopiq tarmoq.
 
 Nusxalar: `backup` konteyneri har kuni bazadan va yuklangan rasmlardan nusxa oladi. `/var/www/shakhzodtojiev.uz/backups` papkasida bazaning oxirgi 14 ta, rasmlarning oxirgi 3 ta nusxasi turadi. 26 soatdan yangi nusxa bo‘lmasa, konteyner `unhealthy` ko‘rinadi. Nusxadan tiklash hozirgi mazmunni almashtiradi:
 

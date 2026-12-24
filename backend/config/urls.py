@@ -11,5 +11,6 @@ admin.site.index_title = "Sayt mazmuni"
 urlpatterns = [
     path(f"{settings.ADMIN_PATH}/", admin.site.urls),
     path("api/v1/", include("portfolio.urls")),
+    path("api/v1/", include("accounts.urls")),
     path("media/<str:name>", media, name="media"),
 ]

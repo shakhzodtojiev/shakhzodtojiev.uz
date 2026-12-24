@@ -1,11 +1,19 @@
 import Link from "next/link";
+import { getMe } from "@/lib/account";
+import { accountCopy } from "@/lib/accountCopy";
 import { getSite } from "@/lib/api";
-import { copy, otherLang, PATHS, type Lang, type Section } from "@/lib/copy";
+import { ACCOUNT, copy, otherLang, PATHS, type Lang, type Section } from "@/lib/copy";
+import { Avatar } from "./account/Avatar";
 import { getTheme } from "./Shell";
 import { ThemeSwitch } from "./ThemeSwitch";
 
-export async function Header({ lang, section, alternate }: { lang: Lang; section: Section; alternate?: string }) {
-  const { profile, projects } = await getSite(lang);
+type Props = { lang: Lang; section?: Section; alternate?: string };
+
+/** Django javob bermasa ham sahifa ochiladi, faqat "Kirish" ko'rinadi. */
+const signedIn = () => getMe().catch(() => null);
+
+export async function Header({ lang, section = "home", alternate }: Props) {
+  const [{ profile, projects }, me] = await Promise.all([getSite(lang), signedIn()]);
   const t = copy[lang];
   const other = otherLang(lang);
   const sections = (["projects", "article", "news"] as const).filter((s) => s !== "projects" || projects.length > 0);
@@ -28,6 +36,14 @@ export async function Header({ lang, section, alternate }: { lang: Lang; section
         <a href={alternate ?? PATHS[other][section]} hrefLang={other} lang={other}>
           {t.language}
         </a>
+        {me ? (
+          <Link className="top-me" href={ACCOUNT[lang].settings} title={accountCopy[lang].myAccount}>
+            <Avatar name={me.name} src={me.avatar} />
+            <span className="hidden">{accountCopy[lang].myAccount}</span>
+          </Link>
+        ) : (
+          <Link href={ACCOUNT[lang].login}>{accountCopy[lang].login}</Link>
+        )}
       </div>
     </header>
   );
