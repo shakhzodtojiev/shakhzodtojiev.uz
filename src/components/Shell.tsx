@@ -6,8 +6,8 @@ import { copy, type Lang } from "@/lib/copy";
 
 export const siteViewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#dfe7e9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e232c" },
+    { media: "(prefers-color-scheme: light)", color: "#ececea" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b1c1e" },
   ],
 };
 

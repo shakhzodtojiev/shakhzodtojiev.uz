@@ -1,21 +1,20 @@
 :root {
   color-scheme: light dark;
-  --floor: #dfe7e9;
-  --ink: #12303b;
-  --ink-soft: #3f5a64;
-  --cabinet: #12303b;
-  --cabinet-edge: #08202a;
-  --plate: #f6f9f9;
-  --plate-hover: #fff;
-  --vent: #a9bcc3;
-  --tray: #c9d6da;
-  --tray-link: #004e58;
+  --floor: #ececea;
+  --ink: #1b1c1e;
+  --ink-soft: #565756;
+  --cabinet: #1b1c1e;
+  --cabinet-edge: #0c0d0e;
+  --plate: #fff;
+  --plate-hover: #fafaf8;
+  --vent: #b9bab8;
+  --tray: #dcdcd9;
   --field: #fff;
-  --field-edge: #6d868f;
-  /* Data markazdagi optik kabel ranglari: OM3 zangori, bir modali sariq. */
-  --aqua: #006a77;
+  --field-edge: #80817f;
+  --open: #8a6100;
+  /* Data markazdagi bir modali optik kabel rangi */
   --yellow: #ffc72c;
-  --on-yellow: #12303b;
+  --on-yellow: #1b1c1e;
   --live: #14803f;
   --error: #a3241b;
 
@@ -28,19 +27,18 @@
 /* Chiroqlari o'chirilgan server xonasi */
 @media (prefers-color-scheme: dark) {
   :root {
-    --floor: #0e232c;
-    --ink: #e6eff0;
-    --ink-soft: #a9bec5;
-    --cabinet: #05141a;
-    --cabinet-edge: #05141a;
-    --plate: #1c3a45;
-    --plate-hover: #234551;
-    --vent: #45636e;
-    --tray: #122b35;
-    --tray-link: #8be0ea;
-    --field: #0e232c;
-    --field-edge: #7393a0;
-    --aqua: #6fd0dc;
+    --floor: #1b1c1e;
+    --ink: #f1f1ef;
+    --ink-soft: #b4b5b3;
+    --cabinet: #0c0d0e;
+    --cabinet-edge: #0c0d0e;
+    --plate: #2d2f32;
+    --plate-hover: #36383c;
+    --vent: #55575b;
+    --tray: #232427;
+    --field: #1b1c1e;
+    --field-edge: #85878a;
+    --open: #ffc72c;
     --live: #56cb84;
     --error: #ffa196;
   }
@@ -85,12 +83,12 @@ ul {
 }
 
 a {
-  color: var(--aqua);
+  color: var(--ink);
   text-underline-offset: 0.2em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--aqua);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -232,7 +230,7 @@ h1 {
 .rail {
   display: grid;
   grid-auto-rows: var(--u);
-  color: #9db4bc;
+  color: #a9aaa8;
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   text-align: center;
@@ -330,7 +328,7 @@ h1 {
   width: 0.625rem;
   height: 0.625rem;
   border-radius: 50%;
-  background: var(--aqua);
+  background: var(--open);
 }
 
 .status[data-status="live"]::before {
@@ -379,7 +377,7 @@ h1 {
 }
 
 .drawer-links a {
-  color: var(--tray-link);
+  color: var(--ink);
   font-weight: 600;
   padding-block: 0.25rem;
 }
@@ -392,14 +390,14 @@ h1 {
   align-items: center;
   min-height: calc(var(--u) * 2);
   padding: 0.5rem calc(var(--port-x) + 2rem) 0.5rem 1.25rem;
-  border: 2px dashed #54707b;
+  border: 2px dashed #6d6f72;
   border-radius: 3px;
   color: #fff;
 }
 
 .free p {
   margin-top: 0.25rem;
-  color: #bfd0d6;
+  color: #c6c7c5;
 }
 
 .port {
