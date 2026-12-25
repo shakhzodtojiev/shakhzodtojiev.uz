@@ -15,18 +15,18 @@ type Props = {
   slug: string;
   id: number;
   name: string;
-  /** Tahrirlash uchun hozirgi matn, faqat o'z izohida */
+  /** The current text for editing, only on your own comment */
   text?: string;
   canReply: boolean;
   canHide: boolean;
 };
 
-/** Izoh tagidagi tugmalar. Bittasi bosilsa, o'sha amalning formasi ochiladi. */
+/** The buttons under a comment. Pressing one opens the form for that action. */
 export function CommentTools({ lang, slug, id, name, text, canReply, canHide }: Props) {
   const t = commentCopy[lang];
   const say = useSay();
   const [open, setOpen] = useState<Tool | null>(null);
-  // Bir marta ochilgan forma yopilsa ham yozilgan matni bilan turadi, bekor qilinsa tozalanadi.
+  // A form that was opened once keeps its text when closed, and is cleared when cancelled.
   const [kept, setKept] = useState<Tool[]>([]);
   const buttons = useRef<Partial<Record<Tool, HTMLButtonElement | null>>>({});
   const mine = text !== undefined;
@@ -90,7 +90,7 @@ export function CommentTools({ lang, slug, id, name, text, canReply, canHide }: 
   );
 }
 
-/** Izoh o'chgach, uning tugmalari ham yo'qoladi: xabar aytiladi, kursor esa yonidagi izohga o'tadi. */
+/** A deleted comment takes its buttons with it: the message is announced and focus moves to the comment next to it. */
 function Dropped({ id, onGone }: { id: number; onGone: () => void }) {
   const here = useRef<HTMLSpanElement>(null);
   const gone = useRef(onGone);
@@ -101,7 +101,7 @@ function Dropped({ id, onGone }: { id: number; onGone: () => void }) {
     const places = [`izoh-${id}`, item?.nextElementSibling?.id, item?.previousElementSibling?.id, COMMENTS_TITLE];
     const path = location.pathname;
     return () => {
-      // "Bekor qilish" bosilsa yoki boshqa sahifaga o'tilsa, izoh o'chmagan bo'ladi.
+      // After "Cancel" or a move to another page, the comment wasn't deleted.
       if (location.pathname !== path || document.querySelector(`#izoh-${id} > .comment .comment-tools`)) return;
       gone.current();
       for (const place of places) {

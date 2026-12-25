@@ -1,4 +1,4 @@
-"""Yangi bosh sahifa matni, yo'nalishlar va bitta namuna qoralama. Egasi o'zgartirgan matnga tegmaydi."""
+"""New home page text, topics and one sample draft. Text the owner has changed is left alone."""
 
 from django.db import migrations
 

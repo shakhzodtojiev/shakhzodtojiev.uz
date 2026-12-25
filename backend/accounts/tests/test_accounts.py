@@ -60,7 +60,7 @@ class LoginTests(ApiTest):
     def test_someone_elses_signup_does_not_break_email_login(self):
         self.member("begona", email="ali@example.com", password="boshqa-parol-77")
         ali, _ = self.member("ali", email="ali@example.com")
-        # Email tasdiqlanmaguncha u eng eski hisobniki.
+        # Until the email is confirmed it belongs to the oldest account.
         self.assertRefused(self.login("ali@example.com"), form="wrong")
         Identity.objects.create(user=ali, provider="email", subject="ali@example.com")
         key = self.login("ali@example.com").json()["key"]
@@ -312,7 +312,7 @@ class ResetTests(ApiTest):
         data = {"uid": uid, "token": token, "password": "yangi-parol-99"}
         new = self.call("post", "reset/", data).json()["key"]
         self.assertEqual(self.call("get", "me/", key=key).status_code, 401)
-        # Email endi tasdiqlangan, undan oldin ulangan usul esa uzilgan.
+        # The email is confirmed now, and the method linked before that is gone.
         self.assertEqual(self.call("get", "me/", key=new).json()["identities"], {"email": "ali@example.com"})
         self.assertRefused(self.call("post", "reset/", data), form="expired")
 

@@ -9,7 +9,7 @@ import { Frame, privateMetadata } from "./EntryPages";
 
 type Props = { params: Promise<{ username: string }> };
 
-/** Foydalanuvchining ochiq profili. Yashirin profilni faqat egasi ko'radi. */
+/** A member's public profile. Only its owner sees a hidden one. */
 export function memberRoute(lang: Lang) {
   const t = accountCopy[lang];
 
@@ -20,7 +20,7 @@ export function memberRoute(lang: Lang) {
     return { member: mine ? me : (member ?? notFound()), mine };
   }
 
-  // Profilni odamlar o'zi yozadi, shuning uchun qidiruvga chiqmaydi.
+  // Members write their profiles themselves, so they are kept out of search engines.
   const generateMetadata = async (props: Props): Promise<Metadata> => privateMetadata((await find(props)).member!.name);
 
   async function Page(props: Props) {

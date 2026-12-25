@@ -4,7 +4,7 @@ import { getSite } from "./api";
 import { copy, PATHS, SITE_URL, type Lang, type Section } from "./copy";
 
 export async function siteMetadata(lang: Lang, section: Section = "home"): Promise<Metadata> {
-  // Build paytida Django ishlamaydi.
+  // Django isn't running during the build.
   await connection();
   const { profile } = await getSite(lang);
   const title =

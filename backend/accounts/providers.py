@@ -1,4 +1,4 @@
-"""Google, Telegram va GitHub orqali kirish. Kalitlari .env da yo'q usul saytda ko'rinmaydi."""
+"""Sign-in with Google, Telegram and GitHub. A method without keys in .env isn't shown on the site."""
 
 import base64
 import hashlib
@@ -24,7 +24,7 @@ class ProviderError(Exception):
 
 @dataclass
 class Person:
-    """Tashqi xizmat tasdiqlagan odam."""
+    """A person confirmed by the provider."""
 
     subject: str
     name: str
@@ -76,30 +76,30 @@ def key_client(address):
 
 
 class OpenId(Provider):
-    """OpenID Connect: odam kimligi imzolangan javobda (id_token) keladi."""
+    """OpenID Connect: the identity arrives in a signed answer (id_token)."""
 
     issuers: tuple[str, ...] = ()
     keys = ""
     scope = "openid profile"
 
     def claims(self, id_token):
-        """Javobni xizmatning o'zi imzolaganini va u aynan shu saytga berilganini tekshiradi."""
+        """Checks that the provider itself signed the answer and that it was issued for this very site."""
         try:
             key = key_client(self.keys).get_signing_key_from_jwt(id_token).key
             options = {"require": ["exp", "iss", "aud", "sub"], "verify_aud": False}
-            # Ikki serverning soati bir necha soniyaga farq qilishi mumkin.
+            # The two servers' clocks can differ by a few seconds.
             claims = jwt.decode(
                 id_token, key, algorithms=["RS256", "ES256"], issuer=self.issuers, options=options, leeway=30
             )
         except jwt.PyJWTError as error:
-            raise ProviderError(f"{self.name} imzosi: {error}") from error
+            raise ProviderError(f"{self.name} signature:  {error}") from error
         audience = claims["aud"] if isinstance(claims["aud"], list) else [claims["aud"]]
         if self.client[0] not in map(str, audience):
-            raise ProviderError(f"{self.name} javobi boshqa sayt uchun berilgan")
+            raise ProviderError(f"{self.name} answer was issued for another site")
         return claims
 
     def ask(self, code, verifier):
-        """id_token bor javob."""
+        """The answer that holds the id_token."""
         return fetch(self.token, self.form(code, verifier) | {"client_secret": self.client[1]})
 
     def person(self, code, verifier):
@@ -110,7 +110,7 @@ class OpenId(Provider):
 class Google(OpenId):
     """https://developers.google.com/identity/openid-connect/openid-connect
 
-    Email so'ralmaydi: faqat ism va hisob raqami keladi, shuning uchun Google tekshiruvi ham kerak emas.
+    Email isn't requested: only the name and the account ID arrive, so Google's app review isn't needed either.
     """
 
     name = "google"
@@ -140,16 +140,16 @@ class GitHub(Provider):
     name = "github"
     authorize = "https://github.com/login/oauth/authorize"
     token = "https://github.com/login/oauth/access_token"
-    # Ruxsat so'ralmaydi: ism va login ochiq ma'lumot, email kerak emas.
+    # No scope is requested: name and login are public, and the email isn't needed.
     scope = ""
 
     def person(self, code, verifier):
         answer = fetch(self.token, self.form(code, verifier) | {"client_secret": self.client[1]})
         if not answer.get("access_token"):
-            raise ProviderError(f"GitHub: {answer.get('error', 'kalit bermadi')}")
+            raise ProviderError(f"GitHub: {answer.get('error', 'no token returned')}")
         user = fetch("https://api.github.com/user", Authorization=f"Bearer {answer['access_token']}")
         if not user.get("id"):
-            raise ProviderError("GitHub: foydalanuvchi qaytmadi")
+            raise ProviderError("GitHub: no user returned")
         return Person(str(user["id"]), user.get("name") or "", user.get("login") or "")
 
 
@@ -157,7 +157,7 @@ PROVIDERS = {provider.name: provider for provider in (Google(), Telegram(), GitH
 
 
 def start(provider, user=None):
-    """Kirish manzili va brauzer cookie'sida turadigan imzolangan yozuv."""
+    """The sign-in address and the signed record that the browser keeps in a cookie."""
     state, verifier = secrets.token_urlsafe(24), secrets.token_urlsafe(48)
     digest = hashlib.sha256(verifier.encode()).digest()
     query = {
@@ -175,11 +175,11 @@ def start(provider, user=None):
 
 
 def finish(provider, flow, state, code):
-    """Tasdiqlangan odam va kirishni boshlagan hisob (u bog'lash uchun boshlangan bo'lsa)."""
+    """The confirmed person, and the account that started the flow (when it was started to link a method)."""
     try:
         saved = signing.loads(flow, salt="login-flow", max_age=FLOW_SECONDS)
     except signing.BadSignature as error:
-        raise ProviderError("Kirish yozuvi eskirgan yoki buzilgan") from error
+        raise ProviderError("The sign-in record is expired or damaged") from error
     if saved["provider"] != provider.name or not constant_time_compare(saved["state"], state) or not code:
-        raise ProviderError("Kirish boshqa oynada boshlangan")
+        raise ProviderError("The sign-in was started in another window")
     return provider.person(code, saved["verifier"]), saved["user"]

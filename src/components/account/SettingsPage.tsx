@@ -25,7 +25,7 @@ function Part({ id, title, text, children }: { id: string; title: string; text?:
   );
 }
 
-/** Muhim o'zgarishdan oldin so'raladi. Paroli yo'q hisobda maydon chiqmaydi. */
+/** Asked before a major change. Accounts without a password don't get the field. */
 function Current({ me, lang, hint }: { me: Me; lang: Lang; hint?: string }) {
   if (!me.has_password) return null;
   const label = accountCopy[lang].current;
@@ -172,7 +172,7 @@ export async function SettingsPage({ lang, searchParams }: Props) {
         {me.email && me.identities.email && ready.email && <p className="hint after">{t.emailConfirmed}</p>}
         {me.email && !me.identities.email && ready.email && (
           <div className="after">
-            {/* Email o'zgarsa, eski kod so'rovi ham boshidan boshlanadi. */}
+            {/* When the email changes, the code request starts over. */}
             <AccountForm key={me.email} lang={lang} action={confirmEmail}>
               <EmailSteps lang={lang} email={me.email} />
             </AccountForm>
@@ -184,7 +184,7 @@ export async function SettingsPage({ lang, searchParams }: Props) {
 
       <Part id="password" title={t.passwordTitle} text={me.has_password ? t.passwordText : t.passwordNew}>
         <AccountForm lang={lang} action={savePassword} done={{ saved: t.passwordSaved }}>
-          {/* Parol menejeri yangi parolni qaysi hisobga saqlashni shundan biladi. */}
+          {/* Tells the password manager which account the new password is for. */}
           <input hidden name="username" autoComplete="username" value={me.username} readOnly />
           <Current me={me} lang={lang} />
           <Field name="password" type="password" label={t.newPassword} hint={t.passwordHint} autoComplete="new-password" limit={256} required />

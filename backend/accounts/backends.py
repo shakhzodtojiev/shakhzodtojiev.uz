@@ -4,13 +4,13 @@ from django.db.models import Count, Q
 
 
 def find_user(login):
-    """Login yoki email bo'yicha hisob.
+    """The account for a login or an email.
 
-    Email bir nechta hisobda yozilgan bo'lishi mumkin. Avval admin, keyin emailni tasdiqlagan odam, keyin eng eski
-    hisob olinadi: begona odam birovning emaili bilan hisob ochib, uning kirishini to'sib qo'yolmaydi.
+    Several accounts can carry the same email. Admins come first, then whoever confirmed it, then the oldest
+    account: a stranger can't block someone's sign-in by opening an account with their email.
     """
     login = login.strip()
-    # Baza "ı" va "i" ni teng deb biladi, urinishlar sanog'i esa yo'q. Shuning uchun faqat lotin yozuvi o'tadi.
+    # The database treats "ı" and "i" as equal, the attempt counter doesn't. So only ASCII gets through.
     if not login or not login.isascii():
         return None
     if user := User.objects.filter(username__iexact=login).first():
@@ -23,14 +23,14 @@ def find_user(login):
 
 
 class LoginOrEmailBackend(ModelBackend):
-    """Saytga ham, admin panelga ham login yoki email bilan kiriladi."""
+    """Both the site and the admin panel accept a login or an email."""
 
     def authenticate(self, request, username=None, password=None, **kwargs):
         if username is None or password is None:
             return None
         user = find_user(username)
         if user is None:
-            # Hisob yo'qligi javob vaqtidan bilinmasligi uchun parol baribir hisoblanadi.
+            # The password is hashed anyway, so the response time doesn't reveal that the account is missing.
             User().set_password(password)
             return None
         return user if user.check_password(password) and self.user_can_authenticate(user) else None

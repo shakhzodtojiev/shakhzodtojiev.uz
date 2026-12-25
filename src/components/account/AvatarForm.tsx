@@ -11,7 +11,7 @@ const SIDE = 1024;
 const MAX_BYTES = 5 * 1024 * 1024;
 const READY = ["image/jpeg", "image/png", "image/webp"];
 
-/** Telefondagi katta rasm yuborishdan oldin kichrayadi: tez ketadi, HEIC va AVIF esa server ocha oladigan turga o'tadi. */
+/** Scales a large phone photo down before sending: it uploads fast, and HEIC and AVIF turn into a type the server can open. */
 async function shrink(file: File) {
   const image = await createImageBitmap(file);
   const scale = Math.min(1, SIDE / Math.min(image.width, image.height));
@@ -19,7 +19,7 @@ async function shrink(file: File) {
   canvas.width = Math.round(image.width * scale);
   canvas.height = Math.round(image.height * scale);
   canvas.getContext("2d")!.drawImage(image, 0, 0, canvas.width, canvas.height);
-  // PNG shaffofligini saqlaydi, qolgani JPEG bo'ladi.
+  // PNG keeps its transparency, everything else becomes a JPEG.
   const type = file.type === "image/png" || file.type === "image/webp" ? "image/webp" : "image/jpeg";
   const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, type, 0.9));
   if (!blob || (READY.includes(file.type) && file.size <= blob.size)) return file;
@@ -35,7 +35,7 @@ export function AvatarForm({ lang, name, src }: { lang: Lang; name: string; src:
     const field = input.current!;
     const file = field.files?.[0];
     if (!file) return;
-    // Brauzer ocholmagan faylni server tekshiradi va sababini aytadi.
+    // A file the browser can't open is checked by the server, which gives the reason.
     const small = await shrink(file).catch(() => file);
     if (small.size > MAX_BYTES) {
       field.value = "";
@@ -55,7 +55,7 @@ export function AvatarForm({ lang, name, src }: { lang: Lang; name: string; src:
       <AccountForm lang={lang} action={saveAvatar} done={{ saved: t.saved }}>
         <div className="actions">
           <PickFile input={input} name="avatar" label={t.photoPick} onPick={pick} problem={problem} />
-          {/* JavaScript'siz ham ishlaydi, u bor joyda rasm tanlangan zahoti ketadi. */}
+          {/* Works without JavaScript too. With it, the picture is sent as soon as it's chosen. */}
           <noscript>
             <button type="submit" name="do" value="save">
               {t.photoSave}

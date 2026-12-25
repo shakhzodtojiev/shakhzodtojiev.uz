@@ -1,6 +1,6 @@
 name: shakhzodtojiev
 
-# Loglar diskni to'ldirib yubormasligi uchun har konteynerda 30 MB dan oshmaydi.
+# Logs are capped at 30 MB per container so they don't fill the disk.
 x-logging: &logging
   driver: json-file
   options:
@@ -33,7 +33,7 @@ services:
     cap_drop: [ALL]
     networks: [web, data]
     environment:
-      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?.env faylida DJANGO_SECRET_KEY yo'q}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?DJANGO_SECRET_KEY is missing from .env}
       DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-}
       DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-}
       DJANGO_SECURE_COOKIES: ${DJANGO_SECURE_COOKIES:-1}
@@ -50,7 +50,7 @@ services:
       EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
       EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
       EMAIL_FROM: ${EMAIL_FROM:-}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env faylida POSTGRES_PASSWORD yo'q}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is missing from .env}
     volumes:
       - media:/app/media
     ports:
@@ -68,7 +68,7 @@ services:
     environment:
       POSTGRES_DB: shakhzodtojiev
       POSTGRES_USER: shakhzodtojiev
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env faylida POSTGRES_PASSWORD yo'q}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is missing from .env}
     volumes:
       - postgres_data:/var/lib/postgresql
     healthcheck:
@@ -77,7 +77,7 @@ services:
       timeout: 5s
       retries: 10
 
-  # Baza va rasmlarning kunlik nusxasi. Serverda /var/www/shakhzodtojiev.uz/backups ichida turadi.
+  # Daily backup of the database and pictures. On the server it's kept in /var/www/shakhzodtojiev.uz/backups.
   backup:
     image: postgres:18
     logging: *logging
@@ -92,14 +92,14 @@ services:
       PGHOST: db
       PGUSER: shakhzodtojiev
       PGDATABASE: shakhzodtojiev
-      PGPASSWORD: ${POSTGRES_PASSWORD:?.env faylida POSTGRES_PASSWORD yo'q}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is missing from .env}
     volumes:
       - ./ops/backup.sh:/backup.sh:ro
-      # nocopy bo'lmasa, Docker bo'sh papkani postgres obrazidagi egalik bilan ochadi va Django unga yozolmaydi.
+      # Without nocopy, Docker creates the empty folder with the postgres image's ownership and Django can't write to it.
       - media:/media:ro,nocopy
       - ${BACKUP_DIR:-./backups}:/backups
     healthcheck:
-      # 26 soatdan yangi nusxa bo'lmasa, konteyner "unhealthy" bo'ladi.
+      # Without a copy newer than 26 hours the container turns "unhealthy".
       test: ["CMD-SHELL", "find /backups -name 'baza-*.dump' -mmin -1560 | grep -q ."]
       interval: 5m
       timeout: 5s
@@ -109,7 +109,7 @@ services:
       django:
         condition: service_healthy
 
-# Bazaga faqat Django va nusxa oluvchi yetadi, uning tarmog'i internetga chiqmaydi.
+# Only Django and the backup reach the database, and its network has no internet access.
 networks:
   web:
   data:

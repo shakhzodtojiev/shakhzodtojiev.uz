@@ -5,7 +5,7 @@ type Props = { params: Promise<{ uid: string; token: string }> };
 
 export const metadata = privateMetadata(accountCopy.en.resetTitle);
 
-// Har so'rovda yangidan chiziladi: cookie va nonce'ga bog'liq.
+// Rendered on every request: it depends on the cookie and the nonce.
 export const dynamic = "force-dynamic";
 
 export default function Page(props: Props) {

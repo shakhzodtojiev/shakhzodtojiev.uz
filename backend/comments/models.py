@@ -6,33 +6,33 @@ from portfolio.models import Post
 
 class CommentQuerySet(models.QuerySet):
     def shown(self):
-        """Bloklangan odamning izohlari ham ko'rinmaydi, blokdan chiqsa qaytadi."""
+        """A blocked member's comments are hidden too, and return once they are unblocked."""
         return self.filter(hidden=False, user__is_active=True).exclude(text="")
 
     def listed(self):
-        """Admin panelda turadiganlari: egasi o'chirgan izohning bo'sh o'rni u yerga chiqmaydi."""
+        """What the admin panel lists: the empty place of a comment deleted by its author isn't shown there."""
         return self.exclude(text="").exclude(user=None)
 
     def threads(self):
-        """Bosh izohlar. O'chirilgan izohning o'rni faqat tagida javob bo'lsa qoladi."""
+        """Top-level comments. A deleted comment keeps its place only when it has replies."""
         roots = self.filter(parent=None)
         answered = Comment.objects.shown().filter(parent=models.OuterRef("pk"))
         return roots.filter(models.Q(pk__in=roots.shown()) | models.Exists(answered))
 
 
 class Comment(models.Model):
-    """Maqola tagidagi izoh. Javob ham izoh, faqat `parent` bilan. Javobga javob yozilmaydi."""
+    """A comment under an article. A reply is a comment with a `parent`. Replies can't be replied to."""
 
     LIMIT = 2000
-    # Bitta sahifa cheksiz o'sib ketmasligi uchun.
+    # So that one page doesn't grow without end.
     REPLIES = 50
 
-    # O'chirishni bazaning o'zi bajaradi: sayt oldingi versiyaga qaytarilsa ham maqola va hisoblar o'chaveradi.
+    # The database itself cascades, so articles and accounts can still be deleted after a rollback.
     post = models.ForeignKey(Post, models.DB_CASCADE, related_name="comments", verbose_name="maqola")
-    # Hisob o'chirilsa, uning izohlari ham o'chadi, boshqalarning javobi esa qoladi: signals.py.
+    # Deleting an account deletes its comments, other people's replies stay: see signals.py.
     user = models.ForeignKey(User, models.DB_CASCADE, null=True, related_name="comments", verbose_name="kim yozgan")
     parent = models.ForeignKey("self", models.DB_CASCADE, null=True, related_name="replies", verbose_name="qaysi izohga")
-    # Bo'sh matn: izoh o'chirilgan, lekin tagida boshqalarning javobi bor, shuning uchun o'rni qolgan.
+    # Empty text: the comment was deleted, but others replied to it, so its place remains.
     text = models.TextField("izoh", max_length=LIMIT, blank=True)
     hidden = models.BooleanField(
         "yashirilgan", default=False, help_text="Belgi qo'yilsa, izoh saytda ko'rinmaydi, lekin shu yerda qoladi."
@@ -40,7 +40,7 @@ class Comment(models.Model):
     reviewed = models.BooleanField(
         "ko'rilgan",
         default=False,
-        # Oldingi versiyaga qaytilsa ham izoh yozilaveradi.
+        # Comments can still be written after a rollback to an older version.
         db_default=False,
         help_text="Faqat admin uchun belgi: yangi izohlarni eskisidan ajratadi.",
     )
@@ -63,12 +63,12 @@ class Comment(models.Model):
 
     @classmethod
     def lock(cls, **match):
-        """Javob yozish va izohni o'chirish bir vaqtga to'g'ri kelsa, ikkinchisi birinchisini kutadi."""
+        """When a reply and a deletion happen at once, the second waits for the first."""
         return cls.objects.select_for_update(of=["self"]).filter(**match).first()
 
     @transaction.atomic
     def remove(self):
-        """Matn har doim butunlay o'chadi. Tagidagi javoblar esa qoladi."""
+        """The text is always deleted for good. The replies under it stay."""
         if Comment.lock(pk=self.pk) is None:
             return
         if self.replies.exists():

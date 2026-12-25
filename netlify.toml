@@ -1,4 +1,4 @@
-# Sayt o'z serverida ishlaydi (ops/server.sh), Netlify kerak emas.
-# ignore buyrug'i 0 qaytarsa, Netlify yig'ishni boshlamay bekor qiladi.
+# The site runs on its own server (ops/server.sh), Netlify isn't used.
+# When the ignore command exits with 0, Netlify cancels the build before it starts.
 [build]
   ignore = "exit 0"

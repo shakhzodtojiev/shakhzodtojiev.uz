@@ -25,7 +25,7 @@ PAGE_SIZE = 12
 
 
 class ContentView(APIView):
-    """Til va yo'nalish har so'rovda bir xil o'qiladi: ?lang=en&topic=cloud"""
+    """Language and topic are read the same way in every request: ?lang=en&topic=cloud"""
 
     @property
     def context(self):
@@ -43,19 +43,19 @@ class ContentView(APIView):
         return self.by_topic(Project.objects.filter(published=True))
 
     def used_topics(self):
-        """Ostida hech narsa yo'q yo'nalish tugma bo'lib chiqmaydi."""
+        """A topic with nothing under it doesn't become a button."""
         posts = Q(post__in=Post.objects.visible())
         projects = Q(project__in=Project.objects.filter(published=True))
         return Topic.objects.filter(posts | projects).distinct()
 
 
 class SiteView(ContentView):
-    """Bosh sahifaga kerak hamma narsa, bitta so'rovda."""
+    """Everything the home page needs, in one request."""
 
     def get(self, request):
         profile = Profile.objects.first()
         if profile is None:
-            raise NotFound("Profil hali kiritilmagan.")
+            raise NotFound("The profile hasn't been filled in yet.")
 
         def posts(kind, count):
             return PostSerializer(self.posts(kind)[:count], many=True, context=self.context).data
@@ -111,7 +111,7 @@ class HealthView(APIView):
 
 
 def media(request, name):
-    """Rasm nomi hech qachon takrorlanmaydi, shuning uchun bir yilga keshlanadi."""
+    """Picture names never repeat, so they are cached for a year."""
     response = serve(request, name, document_root=settings.MEDIA_ROOT)
     response["Cache-Control"] = "public, max-age=31536000, immutable"
     return response

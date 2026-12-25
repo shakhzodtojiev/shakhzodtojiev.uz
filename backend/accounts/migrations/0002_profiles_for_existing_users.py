@@ -2,7 +2,7 @@ from django.db import migrations
 
 
 def add_profiles(apps, schema_editor):
-    """Oldin ochilgan hisoblarga (admin) profil ochadi. Admin profili yashirin boshlanadi."""
+    """Creates profiles for accounts that already existed (the admin). An admin's profile starts hidden."""
     User, Member = apps.get_model("auth", "User"), apps.get_model("accounts", "Member")
     for user in User.objects.filter(member=None):
         Member.objects.create(user=user, name=user.username[:60], public=not user.is_staff)

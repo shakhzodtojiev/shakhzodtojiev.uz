@@ -8,7 +8,7 @@ from .models import Comment
 
 @admin.register(Comment)
 class CommentAdmin(admin.ModelAdmin):
-    """Izohlarni ko'rish, yashirish va o'chirish. Birovning so'zi bu yerdan o'zgartirilmaydi."""
+    """View, hide and delete comments. Nobody's words are edited from here."""
 
     list_display = ["short", "writer", "post", "created_at", "reviewed", "hidden"]
     list_editable = ["reviewed", "hidden"]
@@ -28,7 +28,7 @@ class CommentAdmin(admin.ModelAdmin):
         return False
 
     def delete_model(self, request, comment):
-        """Saytdagidek: boshqalarning javobi o'chib ketmaydi."""
+        """Same as on the site: other people's replies aren't deleted."""
         comment.remove()
 
     def delete_queryset(self, request, comments):

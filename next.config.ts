@@ -1,17 +1,17 @@
 import type { NextConfig } from "next";
 
-// Build paytida o'qiladi: Docker ichida Django shu nom bilan turadi.
+// Read at build time: inside Docker, Django goes by this name.
 const django = new URL(process.env.DJANGO_API_URL ?? "http://django:8000").origin;
 
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
-  // Admin paneldan yuklangan rasmlar Django'da turadi.
+  // Pictures uploaded in the admin panel are served by Django.
   rewrites: async () => [{ source: "/media/:name", destination: `${django}/media/:name` }],
-  // Ikki til ikki alohida layout, umumiy 404 sahifasi shu bilan yoqiladi.
+  // The two languages have separate root layouts, this turns on a shared 404 page.
   experimental: {
     globalNotFound: true,
-    // Profil rasmi brauzerda kichrayadi, bu esa kichraymay qolgan holat uchun. Django 5 MB gacha oladi.
+    // Profile pictures are scaled down in the browser, this is for when that fails. Django accepts up to 5 MB.
     serverActions: { bodySizeLimit: "6mb" },
   },
 };

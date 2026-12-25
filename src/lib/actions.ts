@@ -18,10 +18,10 @@ export async function submitMessage(_: FormState, form: FormData): Promise<FormS
   const missing = (Object.keys(values) as Field[]).filter((field) => !values[field]);
   if (missing.length) return { missing, values };
 
-  // Odamga ko'rinmaydigan maydon. Uni faqat spam botlar to'ldiradi.
+  // A field people can't see. Only spam bots fill it in.
   if (read("website")) return { result: "sent", missing: [], values: empty };
 
-  // Haqiqiy manzilni serverdagi nginx X-Real-IP'ga yozadi.
+  // nginx on the server puts the real address in X-Real-IP.
   const ip = (await headers()).get("x-real-ip") ?? "0.0.0.0";
   try {
     const status = await sendMessage(values, ip);

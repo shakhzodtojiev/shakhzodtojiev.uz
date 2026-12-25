@@ -16,7 +16,7 @@ export const ACCOUNT: Record<Lang, Record<AccountPage, string>> = {
   en: { login: "/en/login", signup: "/en/signup", forgot: "/en/password", settings: "/en/settings", member: "/en/members" },
 };
 
-/** Maqola tagidan kirishga o'tgan odam o'sha maqolaga qaytadi. Boshqa manzil qabul qilinmaydi. */
+/** Someone who went to sign in from an article returns to that article. No other address is accepted. */
 export const safeNext = (value: unknown) =>
   typeof value === "string" && /^\/(maqolalar|en\/articles)\/[\w-]+$/.test(value) ? value : undefined;
 

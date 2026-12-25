@@ -22,7 +22,7 @@ CODE_TRIES = 5
 
 
 class Member(models.Model):
-    """Har foydalanuvchining profili. Login, email va parol Django'ning o'z hisobida turadi."""
+    """Every user's profile. Login, email and password stay in Django's own user model."""
 
     user = models.OneToOneField(User, models.CASCADE, verbose_name="hisob")
     name = models.CharField("ism", max_length=60)
@@ -49,7 +49,7 @@ class Member(models.Model):
 
     @property
     def shown_name(self):
-        """Izohda chiqadigan ism. Yashirin profilda ism o'rnida login turgan bo'lsa, u oshkor qilinmaydi."""
+        """The name shown on comments. If a hidden profile has its login in place of a name, it isn't revealed."""
         if self.public or self.name.lower() != self.user.username.lower():
             return self.name
         site = Profile.objects.first() if self.user.is_superuser else None
@@ -62,18 +62,18 @@ class Member(models.Model):
             self._square = square(self.avatar.file)
 
     def save(self, *args, **kwargs):
-        # Admin paneldan yuklangan rasm clean() da tekshirilgan va kesilgan bo'ladi.
+        # A picture uploaded in the admin panel was already checked and cropped in clean().
         if ready := self.__dict__.pop("_square", None):
             self.avatar.save("avatar.webp", ready, save=False)
         super().save(*args, **kwargs)
 
 
 class Session(models.Model):
-    """Saytga kirgan bitta qurilma. Kalitning o'zi emas, faqat izi saqlanadi."""
+    """One signed-in device. Only the hash of its key is stored, never the key."""
 
     user = models.ForeignKey(User, models.CASCADE, related_name="site_sessions", verbose_name="hisob")
     key_hash = models.CharField(max_length=64, unique=True, editable=False)
-    # Parol o'zgarsa, eski kirishlar shu orqali o'z-o'zidan bekor bo'ladi.
+    # This is what ends older sessions by itself when the password changes.
     password_mark = models.CharField(max_length=128, editable=False)
     device = models.CharField("qurilma", max_length=60, blank=True)
     created_at = models.DateTimeField("kirgan", auto_now_add=True)
@@ -97,7 +97,7 @@ class Session(models.Model):
 
     @classmethod
     def start(cls, user, device):
-        """Yangi kalit beradi. U faqat shu yerda ko'rinadi, keyin uni qayta olib bo'lmaydi."""
+        """Returns a new key. It is visible only here and can't be read again later."""
         cls.objects.filter(seen_at__lte=timezone.now() - settings.SITE_SESSION_AGE).delete()
         key = secrets.token_urlsafe(32)
         mark = user.get_session_auth_hash()
@@ -124,13 +124,13 @@ class Session(models.Model):
         return self.created_at > timezone.now() - FRESH
 
     def keep(self):
-        """Parolni o'zi almashtirgan qurilma tizimda qoladi. Yangi parol saqlanishidan oldin chaqiriladi."""
+        """Keeps the device that changed the password signed in. Call it before saving the new password."""
         self.password_mark = self.user.get_session_auth_hash()
         self.save(update_fields=["password_mark"])
 
 
 class Identity(models.Model):
-    """Hisobga paroldan tashqari kirish yo'li: Google, Telegram, GitHub yoki tasdiqlangan email."""
+    """A way in besides the password: Google, Telegram, GitHub or a confirmed email."""
 
     class Provider(models.TextChoices):
         GOOGLE = "google", "Google"
@@ -158,12 +158,12 @@ class Identity(models.Model):
 
 
 class EmailCode(models.Model):
-    """Emailga ketgan bir martalik kod. Kodning o'zi emas, izi saqlanadi."""
+    """A one-time code sent by email. Only its hash is stored, never the code."""
 
     flow_hash = models.CharField(max_length=64, unique=True)
     email = models.EmailField()
     code_hash = models.CharField(max_length=64)
-    # Bo'sh bo'lsa, bu kirish. To'la bo'lsa, shu hisob emailini tasdiqlayapti.
+    # Empty means a sign-in. Set means this account is confirming its email.
     user = models.ForeignKey(User, models.CASCADE, null=True)
     tries = models.PositiveSmallIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -181,11 +181,11 @@ class EmailCode(models.Model):
 
     @classmethod
     def redeem(cls, flow, code):
-        """Kod to'g'ri bo'lsa, yozuvni qaytaradi va o'chiradi. Besh xatodan keyin kod yaroqsiz."""
+        """Returns and deletes the row if the code is right. After five wrong tries the code is dead."""
         rows = cls.objects.filter(
             flow_hash=Session.hash(flow), tries__lt=CODE_TRIES, created_at__gt=timezone.now() - CODE_AGE
         )
-        # Sanoq tekshiruvdan oldin oshadi: bir vaqtda kelgan so'rovlar ham cheklovdan o'tib ketmaydi.
+        # The counter goes up before the check, so simultaneous requests can't slip past the limit.
         if not rows.update(tries=models.F("tries") + 1):
             return None
         row = cls.objects.select_related("user").get(flow_hash=Session.hash(flow))

@@ -35,9 +35,9 @@ export type PostPage = { items: Post[]; topics: Topic[]; page: number; pages: nu
 export type Site = {
   profile: { name: string; headline: string; title: string; intro: string; about: string; photo: Picture | null };
   links: { label: string; url: string }[];
-  /** Hamma yo'nalishlar */
+  /** All topics */
   fields: Topic[];
-  /** Ostida nimadir chiqqan yo'nalishlar */
+  /** Topics with something published under them */
   topics: Topic[];
   articles: Post[];
   news: Post[];
@@ -50,10 +50,10 @@ function url(path: string, params: Record<string, string | undefined>) {
   return `${API_URL}${path}?${query}`;
 }
 
-/** Admin paneldagi o'zgarish saytda bir daqiqa ichida ko'rinadi. */
+/** A change in the admin panel shows on the site within a minute. */
 async function read<T>(address: string): Promise<T> {
   const response = await fetch(address, { next: { revalidate: 60 } });
-  if (!response.ok) throw new Error(`Django ${response.status} qaytardi`);
+  if (!response.ok) throw new Error(`Django returned ${response.status}`);
   return response.json();
 }
 
@@ -66,7 +66,7 @@ export async function getPost(slug: string, lang: Lang, preview?: string): Promi
   const address = url(`/posts/${encodeURIComponent(slug)}/`, { lang, preview });
   const response = await fetch(address, preview ? { cache: "no-store" } : { next: { revalidate: 60 } });
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`Django ${response.status} qaytardi`);
+  if (!response.ok) throw new Error(`Django returned ${response.status}`);
   return response.json();
 }
 

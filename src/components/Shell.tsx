@@ -23,7 +23,7 @@ export async function Shell({ lang, children }: { lang: Lang; children: ReactNod
   return (
     <html lang={lang} data-theme={theme === "system" ? undefined : theme}>
       <head>
-        {/* Saytning o'z qorong'i ko'rinishi bor, Dark Reader ranglarni qayta bo'yamaydi. */}
+        {/* The site has its own dark look, so Dark Reader doesn't recolor it. */}
         <meta name="darkreader-lock" content="true" />
       </head>
       <body>

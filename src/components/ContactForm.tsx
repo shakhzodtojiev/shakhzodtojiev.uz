@@ -11,7 +11,7 @@ export function ContactForm({ lang }: { lang: Lang }) {
   const [state, action, pending] = useActionState(submitMessage, initial);
   const form = useRef<HTMLFormElement>(null);
 
-  // Xato chiqsa, kursor birinchi to'ldirilmagan maydonga o'tadi.
+  // On an error, focus moves to the first empty field.
   useEffect(() => {
     if (state.missing.length) form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
   }, [state]);

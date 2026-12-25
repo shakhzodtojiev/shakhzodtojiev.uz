@@ -1,4 +1,4 @@
-"""Boshlang'ich loyihalar yashiriladi: qaysi biri ko'rinishini egasi admin panelda tanlaydi."""
+"""Hides the first projects: the owner picks which ones to show in the admin panel."""
 
 from django.db import migrations
 

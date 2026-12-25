@@ -312,7 +312,7 @@ export const accountCopy: Record<Lang, typeof uz> = { uz, en };
 export function errorText(lang: Lang, field: string, code?: string) {
   if (!code) return undefined;
   const { errors } = accountCopy[lang];
-  // Kod manzil satridan ham keladi, shuning uchun faqat ro'yxatda bori olinadi.
+  // The code can also come from the address bar, so only known ones are accepted.
   const key = [`${field}.${code}`, code].find((name) => Object.hasOwn(errors, name));
   return errors[key ?? (field === "form" ? "failed" : "invalid")];
 }

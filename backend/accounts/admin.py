@@ -20,7 +20,7 @@ class MemberInline(admin.StackedInline):
 
 
 class LookInline(admin.TabularInline):
-    """Faqat ko'rish uchun: odam bu ro'yxatni shu payt o'zi ham o'zgartirayotgan bo'lishi mumkin."""
+    """Read only: the member may be changing this list at the same moment."""
 
     def has_add_permission(self, request, obj=None):
         return False
@@ -56,7 +56,7 @@ admin.site.unregister(User)
 
 @admin.register(User)
 class MemberAdmin(UserAdmin):
-    """Foydalanuvchini qidirish, tahrirlash, bloklash, parolini yangilash va o'chirish bitta joyda."""
+    """Search, edit, block, reset the password of and delete a user, all in one place."""
 
     list_display = ["photo", "username", "profile_name", "email", "role", "is_active", "shown", "date_joined", "seen"]
     list_display_links = ["photo", "username"]
@@ -81,7 +81,7 @@ class MemberAdmin(UserAdmin):
     ]
 
     def get_inlines(self, request, obj):
-        # Yangi hisobga profil o'zi ochiladi, uni keyingi sahifada to'ldirish mumkin.
+        # A new account gets its profile automatically, it can be filled in on the next page.
         return super().get_inlines(request, obj) if obj else []
 
     @admin.display(description="")
@@ -124,7 +124,7 @@ class MemberAdmin(UserAdmin):
         return format_html('<a href="{}?user__id__exact={}">{} ta izoh</a>', url, user.pk, count)
 
     def others(self, request, users):
-        """O'zini yoki boshqa adminni ro'yxatdan bir bosishda bloklab qo'yib bo'lmaydi."""
+        """Nobody can block themselves or another admin with one click in the list."""
         return users.filter(is_staff=False).exclude(pk=request.user.pk)
 
     @admin.action(description="Bloklash va saytdan chiqarish", permissions=["change"])
@@ -162,5 +162,5 @@ class MemberAdmin(UserAdmin):
         self.message_user(request, f"{count} ta qurilmadan chiqarildi.")
 
     def has_delete_permission(self, request, obj=None):
-        """Admin o'z hisobini o'chirib qo'yolmaydi, ro'yxatdan belgilasa ham."""
+        """Admins can't delete their own account, not even by ticking it in the list."""
         return obj != request.user and super().has_delete_permission(request, obj)

@@ -21,7 +21,7 @@ function apply(theme: Theme) {
     meta.content = barColor(theme, meta.media.includes("dark") ? "dark" : "light");
   });
 
-  // Tanlov cookie'da turadi: server sahifani birdan to'g'ri rangda yuboradi.
+  // The choice lives in a cookie, so the server sends the page in the right colors at once.
   const age = theme === "system" ? 0 : YEAR;
   const secure = location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${THEME_COOKIE}=${theme}; Path=/; Max-Age=${age}; SameSite=Lax${secure}`;

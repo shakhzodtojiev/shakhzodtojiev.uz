@@ -13,7 +13,7 @@ export async function editComment(_: FormState, form: FormData): Promise<FormSta
   return change(path(form), "PATCH", form, { text: read(form).values.text }, true);
 }
 
-/** O'z izohini o'chiradi. Admin bossa, begona izohni yashiradi. */
+/** Deletes your own comment. For an admin, hides someone else's. */
 export async function dropComment(_: FormState, form: FormData): Promise<FormState> {
   return change(path(form), "DELETE", form, undefined, true);
 }

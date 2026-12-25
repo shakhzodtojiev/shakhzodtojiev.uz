@@ -5,7 +5,7 @@ import { ACCOUNT, COMMENTS, safeNext, withNext, type Lang } from "@/lib/copy";
 
 type Finished = { key?: string; new?: boolean; linked?: string };
 
-/** Google, Telegram yoki GitHub odamni shu yerga qaytaradi. Kod bir marta ishlatiladi va hech qayerda qolmaydi. */
+/** Google, Telegram or GitHub sends the visitor back here. The code is used once and kept nowhere. */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ provider: string }> }) {
   const { provider } = await params;
   const query = request.nextUrl.searchParams;
@@ -24,7 +24,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   let answer: Answer<Finished>;
   try {
     answer = await call<Finished>(path, { method: "POST", body });
-    // Eskirgan kalit yangi kirishga xalaqit bermaydi.
+    // An expired key doesn't get in the way of a new sign-in.
     if (answer.status === 401) answer = await call<Finished>(path, { method: "POST", body, key: null });
   } catch (error) {
     console.error(error);

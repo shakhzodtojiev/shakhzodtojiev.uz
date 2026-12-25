@@ -1,4 +1,4 @@
-"""Login va ijtimoiy tarmoq nomlari qoidalari."""
+"""Rules for logins and social media handles."""
 
 import re
 import secrets
@@ -10,8 +10,8 @@ USERNAME = re.compile(r"[a-z][a-z0-9_]{2,29}")
 TELEGRAM = re.compile(r"[A-Za-z][A-Za-z0-9_]{3,31}")
 GITHUB = re.compile(r"[A-Za-z0-9](?:-?[A-Za-z0-9]){0,38}")
 
-# Bu nomlarni faqat sayt egasi (superuser) oladi: boshqa odam ular bilan o'zini sayt egasi yoki
-# yordam xizmati qilib ko'rsatishi mumkin.
+# Only the site owner (a superuser) can take these names: anyone else could use them to pose as
+# the owner or as support.
 RESERVED = {
     *("admin", "administrator", "moderator", "moder", "support", "yordam", "help", "info", "root", "system"),
     *("sayt", "site", "owner", "staff", "security", "official", "rasmiy", "api", "www", "mail", "null", "undefined"),
@@ -20,7 +20,7 @@ RESERVED = {
 
 
 def clean_username(value, user=None):
-    """Loginni kichik harfga o'tkazadi va band emasligini tekshiradi."""
+    """Lowercases the login and checks that it is free."""
     value = value.strip().lower()
     if user and value == user.username.lower():
         return user.username
@@ -33,7 +33,7 @@ def clean_username(value, user=None):
 
 
 def clean_handle(value, pattern, host):
-    """`@nom`, `nom` yoki to'liq havoladan faqat nomni oladi."""
+    """Takes just the handle from `@handle`, `handle` or a full link."""
     value = re.sub(rf"^(?:https?://)?(?:www\.)?{re.escape(host)}/", "", value.strip()).lstrip("@").rstrip("/")
     if value and not pattern.fullmatch(value):
         raise ValidationError("Nom noto'g'ri yozilgan.", "invalid")
@@ -49,7 +49,7 @@ def github(value):
 
 
 def free_username(handle=""):
-    """Tashqi xizmatdan kirgan odamga login: o'sha yerdagi nomi yoki tasodifiysi. Uni sozlamalarda almashtirsa bo'ladi."""
+    """A login for someone from a provider: their handle there, or a random one. Can be changed in settings."""
     base = re.sub(r"[^a-z0-9_]", "_", handle.lower())[:24]
     for name in (base, *(f"{base}_{secrets.randbelow(10**4):04}" for _ in range(5))):
         try:

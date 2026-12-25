@@ -1,4 +1,4 @@
-"""Sayt bilan ishlaydigan umumiy qismlar: kirish kaliti, cheklovlar va xato kodlari."""
+"""Shared parts of the site API: the session key, rate limits and error codes."""
 
 import hashlib
 
@@ -15,7 +15,7 @@ from .models import Session
 
 
 def text(request, name):
-    """So'rovdan faqat matn olinadi, boshqa turdagi qiymat bo'sh hisoblanadi."""
+    """Only text is taken from the request, a value of any other type counts as empty."""
     value = request.data.get(name) if isinstance(request.data, dict) else None
     return value.replace("\0", "") if isinstance(value, str) else ""
 
@@ -39,7 +39,7 @@ class SessionAuthentication(BaseAuthentication):
 
 
 class LoginThrottle(SimpleRateThrottle):
-    """Bir manzildan bitta hisobning parolini terib ko'rishga qarshi."""
+    """Stops guessing one account's password from one address."""
 
     scope = "login_name"
     everywhere = False
@@ -52,7 +52,7 @@ class LoginThrottle(SimpleRateThrottle):
 
 
 class LoginEverywhereThrottle(LoginThrottle):
-    """Ko'p manzildan terib ko'rishga qarshi. Chegarasi baland: begona odam egasining kirishini to'sib qo'yolmaydi."""
+    """Stops guessing from many addresses. The limit is high, so a stranger can't lock the owner out."""
 
     scope = "login_everywhere"
     everywhere = True
@@ -64,7 +64,7 @@ class ForgotThrottle(LoginThrottle):
 
 
 class AddressThrottle(SimpleRateThrottle):
-    """Bitta emailga ketma-ket xat yuborilmaydi."""
+    """One mailbox doesn't get letter after letter."""
 
     scope = "mail_address"
 
@@ -73,7 +73,7 @@ class AddressThrottle(SimpleRateThrottle):
 
 
 class DailyMailThrottle(SimpleRateThrottle):
-    """Bir manzil butun saytning kunlik xatlarini ishlatib qo'ymaydi."""
+    """One address can't use up the whole site's letters for the day."""
 
     scope = "mail_daily"
 
@@ -89,9 +89,9 @@ class AllMailThrottle(SimpleRateThrottle):
 
 
 def mail_allowed(request, view):
-    """Butun sayt bo'yicha kunlik chegara, pochta xizmati hisobni to'xtatib qo'ymasligi uchun.
+    """Daily limit for the whole site, so the mail provider doesn't suspend the account.
 
-    Faqat xat rostdan ketadigan joyda chaqiriladi, shunda bekor so'rovlar chegarani yemaydi.
+    Called only where a letter really goes out, so refused requests don't eat into the limit.
     """
     return AllMailThrottle().allow_request(request, view)
 
@@ -101,7 +101,7 @@ def mail_ready():
 
 
 def refuse(status=400, **errors):
-    """Matnni sayt o'z tilida yozadi, shuning uchun faqat kod qaytadi: {"errors": {"username": "taken"}}"""
+    """The site words the message in its own language, so only a code is returned: {"errors": {"username": "taken"}}"""
     return Response({"errors": errors}, status=status)
 
 
@@ -110,7 +110,7 @@ def first_code(error: ValidationError):
 
 
 class FirstRefusal:
-    """Birinchi rad etgan cheklovda to'xtaydi: rad etilgan so'rov qolgan sanoqlarni oshirmaydi."""
+    """Stops at the first limit that refuses: a refused request doesn't raise the other counters."""
 
     def check_throttles(self, request):
         for throttle in self.get_throttles():

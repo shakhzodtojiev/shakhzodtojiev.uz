@@ -1,4 +1,4 @@
-"""Yuklangan rasmni saytga tayyorlaydi: kichraytiradi, WebP qiladi, joylashuv kabi yashirin ma'lumotni o'chiradi."""
+"""Prepares an uploaded picture: scales it down, converts it to WebP and strips metadata such as location."""
 
 from io import BytesIO
 from uuid import uuid4
@@ -18,12 +18,12 @@ def check_size(file):
 
 
 def upload_to(instance, filename):
-    """Har rasm yangi nom oladi, shuning uchun brauzer uni bemalol keshlaydi."""
+    """Every picture gets a new name, so browsers can cache it safely."""
     return f"{uuid4().hex}.{filename.rsplit('.', 1)[-1].lower()}"
 
 
 def prepare(field_file):
-    """Faqat yangi yuklangan faylga tegadi va uning o'lchamini qaytaradi."""
+    """Touches only a newly uploaded file and returns its size."""
     if field_file._committed:
         return None
     image = Pillow.open(field_file)

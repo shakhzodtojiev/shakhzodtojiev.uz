@@ -24,10 +24,10 @@ class ApiTest(TestCase):
         cache.clear()
         media = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, media)
-        # Sekin xeshlash sinovlarni cho'zadi, xavfsizlikka aloqasi yo'q joyda kerak emas.
+        # Slow hashing only drags the tests out, it isn't needed where security isn't being tested.
         fast = ["django.contrib.auth.hashers.MD5PasswordHasher"]
         self.enterContext(override_settings(MEDIA_ROOT=media, PASSWORD_HASHERS=fast))
-        # Xatlar alohida oqimda ketadi, sinovda esa darrov.
+        # Letters are sent in a separate thread, in tests right away.
         self.enterContext(patch("accounts.mail.Thread", InlineThread))
         self.client = APIClient(headers={"X-Forwarded-For": "203.0.113.1"})
 
@@ -42,7 +42,7 @@ class ApiTest(TestCase):
         return self.call("post", "signup/", data | changes)
 
     def member(self, username="ali", **changes):
-        """Yangi hisob va uning kirish kaliti."""
+        """A new account and its session key."""
         key = self.signup(username, **changes).json()["key"]
         return User.objects.get(username=username), key
 

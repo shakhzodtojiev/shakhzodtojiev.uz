@@ -1,7 +1,7 @@
 [project]
 name = "shakhzodtojiev-backend"
 version = "0.1.0"
-description = "shakhzodtojiev.uz: API va admin panel"
+description = "shakhzodtojiev.uz: API and admin panel"
 requires-python = ">=3.13"
 dependencies = [
     "django>=6.1,<6.2",

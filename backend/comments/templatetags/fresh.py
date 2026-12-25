@@ -9,7 +9,7 @@ register = template.Library()
 
 @register.simple_tag(takes_context=True)
 def fresh(context):
-    """Admin panel bosh sahifasi uchun: ko'rilmagan izoh va xabarlar soni, havolasi bilan."""
+    """For the admin home page: the number of unseen comments and messages, with links."""
     user = context["request"].user
     rows = [
         ("comments.view_comment", Comment.objects.listed().filter(reviewed=False), "comments_comment", "reviewed", "yangi izoh"),

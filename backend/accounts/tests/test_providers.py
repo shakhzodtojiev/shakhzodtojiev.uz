@@ -144,7 +144,7 @@ class ProviderTests(ApiTest):
             fetch.return_value = {"id_token": token}
             data = {"flow": begun["flow"], "state": query["state"][0], "code": "c"}
             answer = self.call("post", "providers/google/finish/", data)
-            # Boshqa xizmat imzolagan javob Google o'rniga o'tmaydi.
+            # An answer signed by another provider doesn't pass as Google's.
             with self.assertRaises(ProviderError):
                 Telegram().claims(token)
         self.assertEqual((answer.status_code, answer.json()["new"]), (201, True))
@@ -220,7 +220,7 @@ class EmailCodeTests(ApiTest):
         _, key = self.member("ali", email="ali@example.com")
         flow = self.call("post", "me/code/", {"lang": "en"}, key).json()["flow"]
         self.assertIn("Your code", mail.outbox[-1].body)
-        # Tasdiqlash kodi bilan boshqa joyda kirib bo'lmaydi.
+        # A confirmation code can't be used to sign in elsewhere.
         self.assertRefused(self.confirm(flow, "000000"), code="wrong")
         done = self.call("post", "me/code/confirm/", {"flow": flow, "code": self.code()}, key)
         self.assertEqual(done.json(), {"linked": "email"})

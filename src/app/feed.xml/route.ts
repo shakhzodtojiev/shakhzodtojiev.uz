@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 const escape = (text: string) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
-/** Yangi maqola va yangiliklar o'zbek tilida. */
+/** New articles and news in Uzbek. */
 export async function GET() {
   const [{ profile }, articles, news] = await Promise.all([getSite("uz"), getPosts("article", "uz"), getPosts("news", "uz")]);
   const items = [...articles.items, ...news.items]

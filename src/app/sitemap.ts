@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
   const [{ projects }, articles, news] = await Promise.all([getSite("uz"), allPosts("article"), allPosts("news")]);
 
-  // Bo'sh bo'limlar qidiruvga berilmaydi.
+  // Empty sections aren't given to search engines.
   const sections: Section[] = ["home"];
   if (articles.length) sections.push("article");
   if (news.length) sections.push("news");

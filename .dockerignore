@@ -6,3 +6,5 @@ ops
 .env*
 *.md
 backups
+docs
+netlify.toml

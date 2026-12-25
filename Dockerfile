@@ -14,7 +14,7 @@ ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
-# Sayt fayllari root'niki, ishlayotgan jarayon faqat keshga yozadi.
+# The site's files belong to root, the running process writes only to the cache.
 RUN mkdir -p .next/cache && chown -R node:node .next/cache
 USER node
 EXPOSE 3000

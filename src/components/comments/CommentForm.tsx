@@ -10,16 +10,16 @@ import { useSay } from "./Said";
 type Props = {
   lang: Lang;
   slug: string;
-  /** Qaysi izohga javob */
+  /** The comment being replied to */
   parent?: number;
-  /** Tahrirlanayotgan izoh va uning hozirgi matni */
+  /** The comment being edited and its current text */
   edit?: { id: number; text: string };
-  /** Yopilishi mumkin bo'lgan forma: bajarilganda ham, bekor qilinganda ham chaqiriladi */
+  /** For a form that can be closed: called when it's done and when it's cancelled */
   onClose?: () => void;
   children?: ReactNode;
 };
 
-/** Yangi izoh, javob va tahrir uchun bitta forma. */
+/** One form for new comments, replies and edits. */
 export function CommentForm({ lang, slug, parent, edit, onClose, children }: Props) {
   const t = commentCopy[lang];
   const say = useSay();

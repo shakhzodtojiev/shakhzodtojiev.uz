@@ -13,7 +13,7 @@ export function PostMeta({ post, lang }: { post: Post; lang: Lang }) {
   );
 }
 
-/** `lead`: birinchisi rasmi bilan kattaroq chiqadi. */
+/** `lead`: the first one is shown larger, with its picture. */
 export function PostList({ posts, lang, lead = false }: { posts: Post[]; lang: Lang; lead?: boolean }) {
   return (
     <ol className={lead ? "posts posts-lead" : "posts"}>

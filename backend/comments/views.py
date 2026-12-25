@@ -16,14 +16,14 @@ from portfolio.models import Post
 
 from .models import Comment
 
-# Tarmoq uzilib, xuddi shu izoh qayta yuborilsa, ikkinchisi yozilmaydi.
+# If the network drops and the same comment is sent again, the second one isn't saved.
 SAME_WITHIN = timedelta(minutes=10)
 PAGE_SIZE = 20
 MODERATE = "comments.change_comment"
 
 
 def clean(request):
-    """Izoh matni va xato kodi. Ko'rinmaydigan belgilardan iborat matn bo'sh hisoblanadi."""
+    """The comment text and an error code. Text made only of invisible characters counts as empty."""
     value = re.sub(r"\n{3,}", "\n\n", text(request, "text").replace("\r\n", "\n")).strip()
     if not any(char.isprintable() and not char.isspace() for char in value):
         return "", "blank"
@@ -37,10 +37,10 @@ def articles():
 def author(user):
     member = user.member
     return {
-        # Hali ism qo'yilmagan yashirin profilda null keladi.
+        # null for a hidden profile that has no name yet.
         "name": member.shown_name,
         "avatar": reverse("media", args=[member.avatar.name]) if member.avatar else None,
-        # Yashirin profilning manzili va logini bu yerdan ham bilinmaydi.
+        # A hidden profile's address and login aren't revealed here either.
         "username": user.username if member.public else None,
         "owner": user.is_superuser,
     }
@@ -65,7 +65,7 @@ def row(comment, user):
 
 
 class CommentsView(MemberView):
-    """Bitta maqolaning izohlari: yangisi tepada, javoblar esa yozilgan tartibda."""
+    """One article's comments: newest first, replies in the order they were written."""
 
     permission_classes = [IsAuthenticatedOrReadOnly]
     throttle_scope = "comments"
@@ -74,7 +74,7 @@ class CommentsView(MemberView):
         return [] if self.request.method in SAFE_METHODS else super().get_throttles()
 
     def page(self, request, threads):
-        """?page=2 yoki ?with=15: 15-izoh turgan sahifa."""
+        """?page=2 or ?with=15: the page that holds comment 15."""
         pages = Paginator(threads.order_by("-pk"), PAGE_SIZE)
         wanted = request.query_params.get("with", "")
         found = Comment.objects.filter(pk=wanted).first() if wanted.isdecimal() else None
@@ -109,7 +109,7 @@ class CommentsView(MemberView):
         if wrong:
             return refuse(text=wrong)
         with transaction.atomic():
-            # Bir odamning bir vaqtda kelgan ikki so'rovi navbat bilan bajariladi.
+            # Two simultaneous requests from one person are handled one after the other.
             User.objects.select_for_update().filter(pk=request.user.pk).first()
             parent = None
             if number := text(request, "parent"):
@@ -120,13 +120,13 @@ class CommentsView(MemberView):
                     return refuse(form="full")
             same = {"post": post, "user": request.user, "parent": parent, "text": value}
             if not Comment.objects.filter(**same, created_at__gt=timezone.now() - SAME_WITHIN).exists():
-                # Adminning o'z gapi unga yangilik emas.
+                # An admin's own words aren't news to them.
                 Comment.objects.create(**same, reviewed=moderator(request.user))
         return Response(status=201)
 
 
 class CommentView(MemberView):
-    """O'z izohini tahrirlash va o'chirish. Admin begona izohni shu yerdan yashiradi."""
+    """Edit and delete your own comment. An admin hides other people's comments from here."""
 
     throttle_scope = "comments"
 
@@ -144,7 +144,7 @@ class CommentView(MemberView):
         if wrong:
             return refuse(text=wrong)
         if value != comment.text:
-            # Shu orada o'chirilgan yoki yashirilgan izoh tahrir bilan qaytib qolmaydi.
+            # A comment deleted or hidden in the meantime doesn't come back through an edit.
             alive = Comment.objects.filter(pk=pk, user=request.user, hidden=False)
             alive.update(text=value, edited_at=timezone.now(), reviewed=moderator(request.user))
         return Response(status=204)

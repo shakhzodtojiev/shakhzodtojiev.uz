@@ -11,7 +11,7 @@ import { Said } from "./Said";
 
 type Props = { lang: Lang; slug: string; path: string; place: Place };
 
-/** Maqola tagidagi izohlar: yozish formasi, keyin yangisidan boshlab izohlar. */
+/** Comments under an article: the form first, then the comments, newest first. */
 export async function Comments({ lang, slug, path, place }: Props) {
   const t = commentCopy[lang];
   const { me, data } = await getComments(slug, place);

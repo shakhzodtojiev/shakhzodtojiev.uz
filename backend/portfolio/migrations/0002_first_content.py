@@ -1,4 +1,4 @@
-"""Saytning boshlang'ich mazmuni. Keyin hammasi admin paneldan o'zgartiriladi."""
+"""The site's first content. Everything is changed in the admin panel afterwards."""
 
 from django.db import migrations
 
@@ -122,7 +122,7 @@ PROJECTS = [
         "repo_url": "https://github.com/shakhzodtojiev/telegram-custom-emoji-generator",
     },
     {
-        # Repoda hozircha faqat README bor, shuning uchun yashirin turadi.
+        # The repo has only a README for now, so it stays hidden.
         "name": "Cloud Nexus",
         "summary_uz": "Bulut arxitekturasi loyihasi",
         "summary_en": "A cloud architecture project",

@@ -5,8 +5,8 @@ from django.dispatch import receiver
 
 @receiver(pre_delete, sender=User)
 def remove_comments(sender, instance, **kwargs):
-    """Odam o'z hisobini o'chirsa ham, admin o'chirsa ham, yozganlari saytda qolmaydi."""
-    # Shu payt yozilayotgan izoh kutadi va hisob o'chgach yozilmaydi.
+    """Whether the member or an admin deletes the account, nothing they wrote stays on the site."""
+    # A comment being written at this moment waits, and isn't saved once the account is gone.
     User.objects.select_for_update().filter(pk=instance.pk).first()
     for comment in instance.comments.all():
         comment.remove()

@@ -29,9 +29,9 @@ export type Member = {
 export type Me = Member & {
   email: string;
   staff: boolean;
-  /** Izohlarda chiqadigan ism, hali qo'yilmagan bo'lsa null */
+  /** The name shown on comments, null if it isn't set yet */
   shown_name: string | null;
-  /** Admin panel manzili, faqat adminga keladi */
+  /** The admin panel address, sent only to an admin */
   admin: string | null;
   has_password: boolean;
   identities: Partial<Record<Method, string>>;
@@ -39,7 +39,7 @@ export type Me = Member & {
 
 export type Device = { id: number; device: string; created_at: string; seen_at: string; current: boolean };
 
-/** Xato matni emas, kodi keladi: { username: "taken" }. Matni accountCopy.ts da. */
+/** Errors arrive as codes, not text: { username: "taken" }. The wording is in accountCopy.ts. */
 export type Errors = Record<string, string>;
 export type Answer<T> = { status: number; data?: T; errors: Errors };
 
@@ -47,7 +47,7 @@ type Call = { method?: string; body?: Record<string, unknown> | FormData; key?: 
 
 export const getKey = async () => (await cookies()).get(KEY_COOKIE)?.value;
 
-/** Django'ga so'rov. `key: null` bo'lsa, kirilgan hisob nomidan emas. */
+/** A request to Django. With `key: null` it isn't made on behalf of the signed-in account. */
 export async function call<T>(path: string, { method = "GET", body, key }: Call = {}): Promise<Answer<T>> {
   const token = key === null ? undefined : (key ?? (await getKey()));
   const send = new Headers({ "X-Forwarded-For": (await headers()).get("x-real-ip") ?? "0.0.0.0" });
@@ -60,14 +60,14 @@ export async function call<T>(path: string, { method = "GET", body, key }: Call 
     body: body instanceof FormData ? body : body && JSON.stringify(body),
     cache: "no-store",
   });
-  if (response.status >= 500) throw new Error(`Django ${response.status} qaytardi: ${path}`);
+  if (response.status >= 500) throw new Error(`Django returned ${response.status}: ${path}`);
   if (response.status === 429) return { status: 429, errors: { form: "tooMany" } };
   const text = await response.text();
   const data = text ? JSON.parse(text) : undefined;
   return { status: response.status, data, errors: response.status === 400 ? (data?.errors ?? { form: "failed" }) : {} };
 }
 
-/** Kirgan odam. Kirmagan yoki kaliti eskirgan bo'lsa, null. */
+/** The signed-in member, or null when signed out or the key has expired. */
 export const getMe = cache(async (): Promise<Me | null> => {
   if (!(await getKey())) return null;
   const { status, data } = await call<Me>("/me/");
@@ -81,7 +81,7 @@ export const getMember = cache(async (username: string): Promise<Member | null> 
 
 export const getDevices = async () => (await call<Device[]>("/me/sessions/")).data ?? [];
 
-/** Kalitlari qo'yilgan kirish usullari. */
+/** The sign-in methods that have keys. */
 export const getMethods = async () =>
   (await call<Record<Method, boolean>>("/options/", { key: null })).data ?? { email: false, google: false, telegram: false, github: false };
 
@@ -100,7 +100,7 @@ export async function dropKey() {
 
 type Flow = "login_flow" | "login_next" | "code_flow";
 
-/** Boshlangan kirish (tashqi xizmat yoki email kodi) shu brauzerga bog'lanadi va 10 daqiqada eskiradi. */
+/** A started sign-in (a provider or an email code) is tied to this browser and expires in 10 minutes. */
 export async function saveFlow(name: Flow, value: string) {
   (await cookies()).set(name, value, { ...(await cookieOptions()), maxAge: 600 });
 }
@@ -130,7 +130,7 @@ const SYSTEMS: [RegExp, string][] = [
   [/Linux/, "Linux"],
 ];
 
-/** "Chrome, Mac" kabi nom, qurilmalar ro'yxatida ko'rinadi. */
+/** A name like "Chrome, Mac", shown in the list of devices. */
 export async function deviceName() {
   const agent = (await headers()).get("user-agent") ?? "";
   const find = (list: [RegExp, string][]) => list.find(([pattern]) => pattern.test(agent))?.[1];

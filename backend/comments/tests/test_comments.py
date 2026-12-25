@@ -233,7 +233,7 @@ class ChangingTests(CommentTest):
     def test_moderator_hides_from_the_site(self):
         self.vali.user_permissions.add(Permission.objects.get(codename="change_comment"))
         comment = self.add()
-        # Huquq qolgan, lekin odam endi xodim emas.
+        # The permission is still there, but the person is no longer staff.
         self.assertEqual(self.drop(comment, key=self.other).status_code, 404)
         User.objects.filter(pk=self.vali.pk).update(is_staff=True)
         self.assertEqual(self.change(comment, "boshqa", key=self.other).status_code, 404)
@@ -294,7 +294,7 @@ class AdminTests(CommentTest):
         self.assertContains(self.client.get(reverse(LIST) + "?reviewed__exact=0"), "Reklama matni")
         self.act("review")
         self.assertNotContains(self.client.get(home), "yangi izoh")
-        # Ko'rilgan izoh tahrirlansa, yana yangi bo'ladi.
+        # Editing a reviewed comment makes it new again.
         self.call("patch", f"comments/{self.comment.pk}/", {"text": "Boshqa reklama"}, key=self.key)
         self.assertContains(self.client.get(home), "1 ta yangi izoh")
         self.act("hide")
@@ -338,7 +338,7 @@ class AdminTests(CommentTest):
         self.assertEqual(self.read()["threads"], [])
 
     def test_the_database_itself_cleans_up(self):
-        """Oldingi versiyadagi kod izohlar borligini bilmaydi."""
+        """Code from an older version doesn't know that comments exist."""
         self.add("javob", key=self.other, parent=self.comment.pk)
         with connection.cursor() as cursor:
             cursor.execute("DELETE FROM portfolio_post WHERE id = %s", [self.post.pk])

@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-/** Sahifada faqat o'zimizning skriptlar ishlaydi: har so'rovga yangi nonce beriladi. */
+/** Only our own scripts run on a page: every request gets a new nonce. */
 export function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const dev = process.env.NODE_ENV === "development";
@@ -11,7 +11,7 @@ export function proxy(request: NextRequest) {
     "img-src 'self' data:",
     "object-src 'none'",
     "base-uri 'none'",
-    // JavaScript o'chiq brauzerda kirish formasi shu manzillarga o'tadi.
+    // With JavaScript off, the sign-in form goes to these addresses.
     "form-action 'self' https://accounts.google.com https://oauth.telegram.org https://github.com",
     "frame-ancestors 'none'",
   ].join("; ");

@@ -13,7 +13,7 @@ import { TopicFilter } from "./TopicFilter";
 
 function Latest({ kind, posts, lang, topic }: { kind: Kind; posts: Post[]; lang: Lang; topic?: string }) {
   const t = copy[lang];
-  // Yo'nalish tanlanganda bo'sh bo'lim chiqmaydi.
+  // With a topic selected, empty sections aren't shown.
   if (posts.length === 0 && topic) return null;
   return (
     <section aria-labelledby={kind}>
@@ -29,7 +29,7 @@ function Latest({ kind, posts, lang, topic }: { kind: Kind; posts: Post[]; lang:
 }
 
 export async function Home({ lang, searchParams }: { lang: Lang; searchParams: Promise<{ topic?: string }> }) {
-  // Build paytida Django ishlamaydi, sahifa birinchi so'rovda yig'iladi.
+  // Django isn't running during the build, so the page is built on the first request.
   await connection();
   const asked = (await searchParams).topic;
   let site = await getSite(lang);

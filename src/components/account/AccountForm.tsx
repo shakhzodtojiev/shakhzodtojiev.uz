@@ -15,10 +15,10 @@ type FormProps = {
   lang: Lang;
   action: Action;
   children: ReactNode;
-  /** Bajarilganda chiqadigan gap: { saved: "Saqlandi." } */
+  /** The message shown when it's done: { saved: "Saved." } */
   done?: Record<string, string>;
   className?: string;
-  /** Bajarilganda chaqiriladi, masalan formani yopish uchun */
+  /** Called when it's done, for example to close the form */
   onDone?: () => void;
 };
 
@@ -26,7 +26,7 @@ export function AccountForm({ lang, action, children, done, className = "", onDo
   const [state, submit, pending] = useActionState(action, { errors: {} });
   const form = useRef<HTMLFormElement>(null);
 
-  // Xato chiqsa, kursor birinchi xato maydonga o'tadi.
+  // On an error, focus moves to the first invalid field.
   useEffect(() => {
     if (Object.keys(state.errors).length) form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
     if (state.done) onDone?.();
@@ -58,7 +58,7 @@ type FieldProps = {
   autoComplete?: string;
   autoFocus?: boolean;
   inputMode?: "numeric" | "email" | "url";
-  /** Oldida o'zgarmas matn turadi: "t.me/" */
+  /** Fixed text in front of the field: "t.me/" */
   before?: string;
 };
 
@@ -121,7 +121,7 @@ export function Check({ name, label, checked }: { name: string; label: string; c
   const value = state.values ? state.values[name] === "on" : checked;
   return (
     <label className="check">
-      {/* Xatodan keyin ham odam qo'ygan belgi turadi. */}
+      {/* The box keeps the visitor's choice after an error. */}
       <input key={String(value)} type="checkbox" name={name} defaultChecked={value} />
       {label}
     </label>
@@ -130,7 +130,7 @@ export function Check({ name, label, checked }: { name: string; label: string; c
 
 type SubmitProps = { children: ReactNode; kind?: "main" | "quiet" | "danger" | "link"; name?: string; value?: string };
 
-/** Formaning birinchi tugmasi bo'lib turadi: maydonda Enter bosilsa, tasodifiy tugma bosilib ketmaydi. */
+/** Sits first in the form, so pressing Enter in a field doesn't trigger some other button. */
 export const NoEnter = () => <button type="submit" disabled hidden />;
 
 export function Submit({ children, kind = "main", name, value }: SubmitProps) {
@@ -141,7 +141,7 @@ export function Submit({ children, kind = "main", name, value }: SubmitProps) {
       className={kind}
       name={name}
       value={value}
-      // disabled qilinsa, klaviatura kursori yo'qoladi. Ikkinchi bosish shunchaki o'tmaydi.
+      // Using disabled would lose keyboard focus. A second press is simply ignored.
       aria-disabled={pending}
       onClick={(event) => pending && event.preventDefault()}
     >
@@ -155,11 +155,11 @@ type PickProps = {
   name: string;
   label: string;
   onPick: () => void;
-  /** Yuborishdan oldin topilgan xato kodi */
+  /** The code of an error found before sending */
   problem?: string;
 };
 
-/** Fayl tanlash tugmasi: klaviatura va ekran o'quvchi uchun oddiy fayl maydoni bo'lib qoladi. */
+/** A file button that stays a plain file input for keyboards and screen readers. */
 export function PickFile({ input, name, label, onPick, problem }: PickProps) {
   const { lang, state, pending } = useForm();
   const id = useId();

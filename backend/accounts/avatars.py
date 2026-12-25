@@ -1,4 +1,4 @@
-"""Foydalanuvchi yuklagan rasm: begona fayl, shuning uchun ochishdan oldin hajmi va turi tekshiriladi."""
+"""Pictures uploaded by members are untrusted, so size and type are checked before opening them."""
 
 import fcntl
 from contextlib import contextmanager
@@ -11,8 +11,8 @@ from PIL import Image, ImageOps
 SIDE = 512
 MAX_BYTES = 5 * 1024 * 1024
 FORMATS = ["JPEG", "PNG", "WEBP"]
-# Kichkina fayl xotirada yuzlab megabayt joy olishi mumkin. Oddiy JPEG kichraytirib ochiladi, unga ko'proq ruxsat.
-# MPO: ba'zi telefonlar JPEG ichiga ikkinchi rasmni ham qo'shadi.
+# A small file can take hundreds of megabytes in memory. A plain JPEG is opened scaled down, so it may be larger.
+# MPO: some phones put a second picture inside the JPEG.
 MAX_PIXELS = {"JPEG": 120_000_000, "MPO": 120_000_000}
 MAX_PIXELS_IN_MEMORY = 8_000_000
 MAX_PIXELS_PROGRESSIVE = 24_000_000
@@ -26,14 +26,14 @@ def limit(image):
 
 @contextmanager
 def one_at_a_time():
-    """Ikki jarayon bir vaqtda katta rasm ochib, konteyner xotirasini to'ldirib qo'ymaydi."""
+    """Keeps two processes from opening large pictures at once and filling the container's memory."""
     with open("/tmp/avatar.lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         yield
 
 
 def square(file):
-    """Rasmni kvadrat qilib kesadi va yashirin ma'lumotlarsiz WebP qaytaradi."""
+    """Crops the picture to a square and returns a WebP without hidden metadata."""
     if file.size > MAX_BYTES:
         raise ValidationError("Rasm 5 MB dan katta bo'lmasin.", "too_large")
     try:

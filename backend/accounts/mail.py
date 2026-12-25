@@ -1,4 +1,4 @@
-"""Kod va parolni tiklash xatlari. Pochta .env da sozlanmagan bo'lsa, hech narsa yuborilmaydi."""
+"""Sign-in code and password reset letters. Nothing is sent when mail isn't set up in .env."""
 
 import logging
 from threading import Thread
@@ -11,7 +11,7 @@ from django.utils.http import urlsafe_base64_encode
 
 log = logging.getLogger(__name__)
 
-# Foydalanuvchi yozgan matn (ismi) xatga qo'shilmaydi: birov begona odamga o'z gapini yubormasin.
+# Text written by a user (their name) never goes into a letter, so nobody can send a stranger their own words.
 RESET = {
     "uz": (
         "shakhzodtojiev.uz: parolni yangilash",
@@ -47,12 +47,12 @@ def deliver(subject, body, address):
     try:
         send_mail(subject, body, None, [address])
     except Exception as error:
-        # Xatoning matnida manzil bo'lishi mumkin, shuning uchun logga faqat turi yoziladi.
-        log.error("Xat ketmadi: %s", type(error).__name__)
+        # The error text may hold an address, so only its type is logged.
+        log.error("Letter not sent: %s", type(error).__name__)
 
 
 def send(subject, body, address):
-    # Javob vaqti hisob bor-yo'qligini bildirib qo'ymasligi uchun xat alohida ketadi.
+    # The letter goes out separately, so the response time doesn't reveal whether the account exists.
     Thread(target=deliver, args=(subject, body, address), daemon=True).start()
 
 

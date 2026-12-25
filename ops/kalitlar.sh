@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Google, Telegram, GitHub va email orqali kirish kalitlarini .env fayliga yozadi. Serverda qo'lda ishga tushiriladi:
+# Writes the Google, Telegram, GitHub and email sign-in keys to .env ("kalitlar" is Uzbek for "keys"). Run by hand on the server:
 #   bash /var/www/shakhzodtojiev.uz/src/ops/kalitlar.sh
-# Kerak bo'lmagan savolda Enter bosing: o'sha usul avvalgi holicha qoladi.
+# Press Enter to skip a question: that method stays as it was.
 set -euo pipefail
 cd "${SITE_DIR:-/var/www/shakhzodtojiev.uz}"
 
 changed=
 save() {
-  # Qiymat .env ichida bir tirnoq (') orasida turadi, shuning uchun unda ' bo'lolmaydi.
-  if [[ $2 == *"'"* ]]; then echo "Qiymatda ' belgisi bo'lmasin." >&2; exit 1; fi
+  # Values are single-quoted in .env, so they can't contain a '.
+  if [[ $2 == *"'"* ]]; then echo "The value can't contain a '." >&2; exit 1; fi
   local new
   new=$(mktemp .env.XXXXXX)
   { grep -v "^$1=" .env || true; printf "%s='%s'\n" "$1" "$2"; } > "$new"
@@ -17,15 +17,15 @@ save() {
   changed=1
 }
 ask() { local value; read -rp "$2: " value; printf -v "$1" '%s' "${value//[[:space:]]/}"; }
-# Maxfiy qiymat ekranda ko'rinmaydi.
-ask_secret() { local value; read -rsp "$2 (ko'rinmaydi): " value; echo; printf -v "$1" '%s' "${value//[[:space:]]/}"; }
+# A secret isn't shown on the screen.
+ask_secret() { local value; read -rsp "$2 (hidden): " value; echo; printf -v "$1" '%s' "${value//[[:space:]]/}"; }
 
 pair() {
   local id secret
   ask id "$1 Client ID"
-  if [ -z "$id" ]; then echo "  o'tkazib yuborildi"; return; fi
+  if [ -z "$id" ]; then echo "  skipped"; return; fi
   ask_secret secret "$1 Client Secret"
-  if [ -z "$secret" ]; then echo "  Secret kiritilmadi, o'tkazib yuborildi"; return; fi
+  if [ -z "$secret" ]; then echo "  No secret entered, skipped"; return; fi
   save "$2_CLIENT_ID" "$id"
   save "$2_CLIENT_SECRET" "$secret"
 }
@@ -39,10 +39,10 @@ echo
 echo "== GitHub (Settings, Developer settings, OAuth Apps)"
 pair GitHub GITHUB
 echo
-echo "== Email (xat yuboradigan Gmail)"
-ask mail "Gmail manzili"
+echo "== Email (the Gmail account that sends letters)"
+ask mail "Gmail address"
 if [ -n "$mail" ]; then
-  ask_secret password "16 belgili ilova paroli"
+  ask_secret password "16-character app password"
   if [ -n "$password" ]; then
     save EMAIL_HOST smtp.gmail.com
     save EMAIL_PORT 587
@@ -51,13 +51,13 @@ if [ -n "$mail" ]; then
   fi
 fi
 
-if [ -z "$changed" ]; then echo "Hech narsa o'zgarmadi."; exit 0; fi
+if [ -z "$changed" ]; then echo "Nothing changed."; exit 0; fi
 echo
-echo "== Sayt yangi kalitlar bilan qayta ishga tushyapti"
+echo "== Restarting the site with the new keys"
 (cd src && docker compose --env-file ../.env up -d --wait django)
 if [ -n "$mail" ]; then
-  echo "== Sinov xati yuborilyapti: $mail"
+  echo "== Sending a test letter: $mail"
   (cd src && docker compose --env-file ../.env exec -T django python manage.py sendtestemail "$mail") \
-    || echo "Xat ketmadi. Gmail manzili va ilova parolini tekshirib, skriptni yana ishga tushiring." >&2
+    || echo "The letter wasn't sent. Check the Gmail address and the app password, then run the script again." >&2
 fi
-echo "Tayyor. Ulangan usullar kirish sahifasida ko'rinadi."
+echo "Done. The connected methods now show on the sign-in page."

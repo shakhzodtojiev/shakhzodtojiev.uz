@@ -13,7 +13,7 @@ import { PostList, PostMeta, postPath } from "./PostList";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ preview?: string; izohlar?: string; izoh?: string }> };
 
-/** Bitta maqola yoki yangilik sahifasi: to'rtta manzil shu yerdan chiqadi. */
+/** A single article or news page: four routes render it. */
 export function postRoute(kind: Kind, lang: Lang) {
   const t = copy[lang];
 
@@ -32,7 +32,7 @@ export function postRoute(kind: Kind, lang: Lang) {
       description,
       robots: post.draft ? { index: false } : undefined,
       alternates: {
-        // Tarjimasi yo'q maqolaning asosiy manzili o'zbekchasi.
+        // The canonical address of an untranslated article is the Uzbek one.
         canonical: postPath(post, post.lang),
         languages: post.lang === lang && lang === "uz" ? undefined : { uz: postPath(post, "uz"), en: postPath(post, "en") },
       },

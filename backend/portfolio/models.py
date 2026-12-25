@@ -14,7 +14,7 @@ PREVIEW_SECONDS = 7 * 24 * 3600
 
 
 class ImageSize(models.Model):
-    """Rasm o'lchami oldindan ma'lum bo'lsa, sahifa yuklanayotganda sakramaydi."""
+    """Knowing the picture size in advance keeps the page from jumping while it loads."""
 
     cover = models.ImageField(
         "rasm",
@@ -38,7 +38,7 @@ class ImageSize(models.Model):
 
 
 class Profile(ImageSize):
-    """Sahifaning asosiy matni. Bitta yozuv bo'ladi."""
+    """The main text of the site. There is a single row."""
 
     name = models.CharField("ism", max_length=80)
     headline_uz = models.CharField("bosh sahifadagi katta gap", max_length=120, blank=True)
@@ -168,7 +168,7 @@ class Post(ImageSize):
     comments_open = models.BooleanField(
         "izoh yozish ochiq",
         default=True,
-        # Oldingi versiyaga qaytilsa ham yangi maqola saqlanadi.
+        # New articles can still be saved after a rollback to an older version.
         db_default=True,
         help_text="Belgi olinsa, yozilgan izohlar qoladi, yangisi qabul qilinmaydi. Yangiliklarga izoh yozilmaydi.",
     )
@@ -207,7 +207,7 @@ class Post(ImageSize):
 
 
 class Image(ImageSize):
-    """Maqola ichiga qo'yiladigan rasmlar."""
+    """Pictures used inside articles."""
 
     title = models.CharField("rasmda nima bor", max_length=140, help_text="Rasmni ko'rmaydiganlar uchun o'qiladi.")
     created_at = models.DateTimeField("yuklangan", auto_now_add=True)

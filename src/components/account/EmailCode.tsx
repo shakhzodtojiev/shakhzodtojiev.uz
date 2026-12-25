@@ -5,8 +5,8 @@ import type { Lang } from "@/lib/copy";
 import { Field, Submit, useForm } from "./AccountForm";
 
 /**
- * Emailga kod yuborish va uni tekshirish, bitta formaning ikki qadami.
- * `email` berilsa (sozlamalarda), kod faqat o'sha manzilga ketadi.
+ * Sending a code by email and checking it, two steps of one form.
+ * With `email` given (in settings), the code goes only to that address.
  */
 export function EmailSteps({ lang, email }: { lang: Lang; email?: string }) {
   const t = accountCopy[lang];

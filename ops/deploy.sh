@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Oxirgi commitni serverga yuboradi va ishga tushiradi. Kompyuterda ishlatiladi:
+# Sends the latest commit to the server and starts it. Run it on your computer:
 #   ./ops/deploy.sh my-server
 set -euo pipefail
 
-host=${1:?Server nomini yozing, masalan: ./ops/deploy.sh my-server}
+host=${1:?Give the server name, for example: ./ops/deploy.sh my-server}
 cd "$(dirname "$0")/.."
 
 if [ -n "$(git status --porcelain)" ]; then
-  echo "Commit qilinmagan o'zgarishlar bor, ular serverga ketmaydi."
+  echo "There are uncommitted changes, they won't be sent to the server."
 fi
 
-echo "== Kod yuborilyapti: $(git log -1 --format='%h %s')"
+echo "== Sending the code: $(git log -1 --format='%h %s')"
 git archive --format=tar HEAD | ssh "$host" '
   set -e
   sudo mkdir -p /var/www/shakhzodtojiev.uz

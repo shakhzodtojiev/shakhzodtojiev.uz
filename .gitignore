@@ -9,15 +9,15 @@ next-env.d.ts
 __pycache__/
 staticfiles/
 
-# Sozlamalar va parollar
+# Settings and passwords
 .env
 .env.*
 !.env.example
 
 .DS_Store
 
-# Baza nusxalari
+# Database backups
 backups/
 
-# Yuklangan rasmlar
+# Uploaded pictures
 backend/media/

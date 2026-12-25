@@ -3,7 +3,7 @@ import Markdown from "react-markdown";
 
 type Node = { type: string; value?: string; url?: string; children?: Node[] };
 
-/** Matndagi https://... manzillarni havolaga aylantiradi. */
+/** Turns https://... addresses in the text into links. */
 function autolink(node: Node) {
   if (!node.children || node.type === "link") return;
   node.children = node.children.flatMap((child) => {
@@ -12,7 +12,7 @@ function autolink(node: Node) {
     return child.value!.split(/(https?:\/\/[^\s<>]+)/).flatMap((part, i) => {
       if (i % 2 === 0) return part ? [{ type: "text", value: part }] : [];
       let url = part;
-      // Gap oxiridagi nuqta va ochilmagan qavs manzilga kirmaydi.
+      // A period at the end of a sentence and an unopened bracket aren't part of the address.
       while (/[.,:;!?'"”’»]$/.test(url) || (url.endsWith(")") && !url.includes("("))) url = url.slice(0, -1);
       const tail = part.slice(url.length);
       return [{ type: "link", url, children: [{ type: "text", value: url }] }, ...(tail ? [{ type: "text", value: tail }] : [])];
@@ -21,8 +21,8 @@ function autolink(node: Node) {
 }
 
 /**
- * Izohlar begona odamlardan keladi, shuning uchun qisqa matndan ulkan sahifa yasaydigan imkoniyatlar yo'q:
- * jadval va izohraqam (remark-gfm) ulanmagan, takror ishlatiladigan havola nomlari o'chirilgan.
+ * Comments come from strangers, so features that turn a short text into a huge page are left out:
+ * tables and footnotes (remark-gfm) aren't loaded, and reusable link references are turned off.
  */
 function small(this: { data: () => object }) {
   const data = this.data() as { micromarkExtensions?: object[] };
@@ -30,7 +30,7 @@ function small(this: { data: () => object }) {
   return autolink;
 }
 
-/** Ichma-ich iqtibos va ro'yxat 10 qavatdan oshmaydi: ">" dan 2000 tasi butun sahifani yiqitadi. */
+/** Nested quotes and lists stop at 10 levels: 2000 ">" characters would bring the whole page down. */
 const flatten = (text: string) =>
   text.replace(/^((?:[ \t]*(?:>|(?:[-*+]|\d{1,9}[.)])(?=[ \t]))){10})(?:[ \t]*(?:>|(?:[-*+]|\d{1,9}[.)])(?=[ \t])))+/gm, "$1");
 
@@ -40,7 +40,7 @@ const Link = ({ href, children }: { href?: string; children?: ReactNode }) => (
   </a>
 );
 
-/** Izohda matn, kod, ro'yxat va havola ishlaydi. Sarlavha oddiy gap, rasm esa havola bo'lib chiqadi. */
+/** Comments support text, code, lists and links. Headings become plain text and pictures become links. */
 function render(text: string) {
   return Markdown({
     children: flatten(text),
@@ -58,7 +58,7 @@ export function CommentText({ text }: { text: string }) {
   try {
     content = render(text);
   } catch {
-    // Bitta buzuq izoh maqolani yopib qo'ymaydi: u oddiy matn bo'lib chiqadi.
+    // One broken comment doesn't take the article down: it's shown as plain text.
     content = <p>{text}</p>;
   }
   return <div className="prose comment-text">{content}</div>;

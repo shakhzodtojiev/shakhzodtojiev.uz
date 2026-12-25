@@ -8,7 +8,7 @@ from .models import Member, Session
 
 
 def coded(check):
-    """Django tekshiruvining kodini API xatosiga o'tkazadi."""
+    """Turns the code of a Django validation error into an API error."""
 
     def run(value, *args):
         try:
@@ -24,7 +24,7 @@ def one_line(value):
 
 
 class CardSerializer(serializers.ModelSerializer):
-    """Hammaga ochiq profil. Email bu yerga hech qachon qo'shilmaydi."""
+    """The public profile. The email is never added here."""
 
     username = serializers.CharField(source="user.username")
     joined = serializers.DateTimeField(source="user.date_joined")

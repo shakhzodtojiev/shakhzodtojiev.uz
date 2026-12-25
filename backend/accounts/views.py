@@ -57,7 +57,7 @@ def lang(request):
 
 
 def weak(password, user):
-    """Parol zaif bo'lsa, sababining kodi."""
+    """The code of the reason when the password is weak."""
     try:
         validate_password(password, user)
     except ValidationError as error:
@@ -65,26 +65,26 @@ def weak(password, user):
 
 
 def confirm_email(user):
-    """Xat shu odamga yetib borgani isbotlandi. Boshqa hisobdagi xuddi shu tasdiq o'z joyida qoladi."""
+    """The letter provably reached this person. The same confirmation on another account stays where it is."""
     address = user.email.lower()
     if not address or user.identities.filter(provider="email", subject=address).exists():
         return True
     if Identity.objects.filter(provider="email", subject=address).exists():
         return False
-    # Email shu paytgacha tasdiqlanmagan edi: hisobni boshqa odam ochgan bo'lishi mumkin, uning yo'llari yopiladi.
+    # The email was unconfirmed until now: someone else may have opened the account, so their ways in are closed.
     user.identities.all().delete()
     Identity.objects.create(user=user, provider="email", subject=address, label=user.email)
     return True
 
 
 def other_ways(user, provider):
-    """Shu usul uzilsa ham hisobga kirish yo'li qoladimi."""
+    """Whether a way into the account remains once this method is removed."""
     ready = [name for name, item in providers.PROVIDERS.items() if item.ready] + ["email"] * mail_ready()
     return user.has_usable_password() or user.identities.filter(provider__in=ready).exclude(provider=provider).exists()
 
 
 def join(request, provider, person):
-    """Tasdiqlangan odamni o'z hisobiga kiritadi, hisobi bo'lmasa ochadi."""
+    """Signs the confirmed person in to their account, or opens one for them."""
     found = Identity.objects.select_related("user").filter(provider=provider, subject=person.subject).first()
     if found:
         if not found.user.is_active:
@@ -97,7 +97,7 @@ def join(request, provider, person):
     try:
         with transaction.atomic():
             user.save()
-            # Login tashqi xizmatdagi nomdan olingan, egasi rozi bo'lmaguncha profil yashirin turadi.
+            # The login came from the provider's handle, so the profile stays hidden until its owner agrees.
             name = (person.name.strip() or user.username)[:60]
             Member.objects.filter(user=user).update(name=name, public=False)
             Identity.objects.create(user=user, provider=provider, subject=person.subject, label=label(person))
@@ -111,7 +111,7 @@ def label(person):
 
 
 def connect(user, provider, person):
-    """Kirib turgan hisobga yangi kirish usulini ulaydi."""
+    """Links a new way in to the signed-in account."""
     owner = Identity.objects.filter(provider=provider, subject=person.subject).first()
     if owner and owner.user_id != user.pk:
         return refuse(form="linked_elsewhere")
@@ -141,7 +141,7 @@ class SignupView(PublicView):
         user = User(username=data["username"], email=data["email"], first_name=data["name"])
         if code := weak(data["password"], user):
             return refuse(password=code)
-        # Ism faqat profilda turadi, yuqorida u parolga o'xshashlikni tekshirish uchun kerak edi.
+        # The name lives only in the profile, above it was needed for the password similarity check.
         user.first_name = ""
         user.set_password(data["password"])
         try:
@@ -162,7 +162,7 @@ class LoginView(PublicView):
         user = authenticate(request, username=login, password=password)
         if user:
             return Response({"key": Session.start(user, device(request))})
-        # Bloklangani faqat parolni bilgan odamga aytiladi.
+        # Only someone who knows the password is told that the account is blocked.
         blocked = find_user(login)
         if blocked and not blocked.is_active and blocked.check_password(password):
             return refuse(form="blocked")
@@ -174,7 +174,7 @@ class ForgotView(PublicView):
     throttle_scope = "forgot"
 
     def post(self, request):
-        """Hisob topilmasa ham javob bir xil."""
+        """The answer is the same when no account is found."""
         user = find_user(text(request, "login"))
         if mail_ready() and user and user.is_active and user.email and mail_allowed(request, self):
             send_reset(user, lang(request))
@@ -202,7 +202,7 @@ class ResetView(PublicView):
 
 
 class CardView(PublicView):
-    """Ochiq profil. Yashirin va bloklangan hisob yo'qdek ko'rinadi."""
+    """The public profile. Hidden and blocked accounts look missing."""
 
     def get(self, request, username):
         if "\0" in username:
@@ -222,7 +222,7 @@ class ProviderStartView(PublicView):
 
 
 class ProviderFinishView(PublicView):
-    """Kirish ham, hisobga ulash ham shu yerda tugaydi. Qaysi biri ekani imzolangan yozuvda turadi."""
+    """Both signing in and linking to an account finish here. The signed record says which one it is."""
 
     authentication_classes = [SessionAuthentication]
     throttle_scope = "provider"
@@ -234,7 +234,7 @@ class ProviderFinishView(PublicView):
         try:
             person, owner = providers.finish(provider, text(request, "flow"), text(request, "state"), text(request, "code"))
         except providers.ProviderError as error:
-            log.warning("%s orqali kirish: %s", name, error)
+            log.warning("Sign-in with %s: %s", name, error)
             return refuse(form="provider")
         if owner is None:
             return join(request, name, person)
@@ -244,7 +244,7 @@ class ProviderFinishView(PublicView):
 
 
 class CodeView(PublicView):
-    """Emailga kirish kodini yuboradi."""
+    """Sends a sign-in code by email."""
 
     throttle_classes = [ScopedRateThrottle, DailyMailThrottle, AddressThrottle]
     throttle_scope = "code"
@@ -272,7 +272,7 @@ class ConfirmView(PublicView):
             return refuse(code="wrong")
         known = Identity.objects.filter(provider="email", subject=row.email).exists()
         if not known and User.objects.filter(email__iexact=row.email).exists():
-            # Bu emailni kimdir hisobiga yozgan, lekin tasdiqlamagan. Egasi parolni email orqali yangilab kira oladi.
+            # This email is on an account but was never confirmed. Its owner can get in by resetting the password.
             return refuse(form="unconfirmed")
         return join(request, "email", providers.Person(row.email, "", ""))
 
@@ -280,7 +280,7 @@ class ConfirmView(PublicView):
 class MeView(MemberView):
     def answer(self, request):
         data = MeSerializer(request.user.member).data
-        # Admin panel manzili faqat adminning o'ziga boradi.
+        # The admin panel address is sent only to an admin.
         data["admin"] = f"/{settings.ADMIN_PATH}/" if request.user.is_staff else None
         return Response(data)
 
@@ -318,13 +318,13 @@ class AvatarView(MemberView):
 
 
 class GuardedView(MemberView):
-    """Muhim o'zgarish oldidan joriy parol so'raladi: ochiq qolgan qurilmadan hisobni olib qo'yib bo'lmaydi."""
+    """Asks for the current password before a major change, so an unattended device can't take the account."""
 
     throttle_scope = "guarded"
 
     def wrong_password(self, request):
         if not request.user.has_usable_password():
-            # Paroli yo'q hisobda buning o'rniga yaqinda kirgan bo'lish talab qilinadi.
+            # An account without a password must have signed in recently instead.
             return None if request.auth.fresh else refuse(form="reauth")
         if not request.user.check_password(text(request, "current")):
             return refuse(current="wrong")
@@ -345,7 +345,7 @@ class AccountView(GuardedView):
         try:
             with transaction.atomic():
                 user.save(update_fields=["username", "email"])
-                # Yangi email hali tasdiqlanmagan, eskisi bilan endi kirib bo'lmaydi.
+                # The new email isn't confirmed yet, and the old one no longer signs in.
                 old.delete()
         except IntegrityError:
             return refuse(username="taken")
@@ -367,7 +367,7 @@ class PasswordView(GuardedView):
 
 
 class ConnectView(GuardedView):
-    """Google, Telegram yoki GitHub'ni ulashni boshlaydi (POST) yoki istalgan usulni uzadi (DELETE)."""
+    """Starts linking Google, Telegram or GitHub (POST) or removes any method (DELETE)."""
 
     def post(self, request, name):
         provider = providers.PROVIDERS.get(name)
@@ -385,7 +385,7 @@ class ConnectView(GuardedView):
 
 
 class MyCodeView(MemberView):
-    """O'z emailini tasdiqlash uchun kod."""
+    """A code for confirming your own email."""
 
     throttle_classes = [ScopedRateThrottle, DailyMailThrottle]
     throttle_scope = "code"
@@ -415,7 +415,7 @@ class RemoveView(GuardedView):
     def post(self, request):
         if wrong := self.wrong_password(request):
             return wrong
-        # Admin o'zini saytdan o'chirib, boshqaruvsiz qolmaydi.
+        # Admins can't delete themselves on the site and leave it without anyone in charge.
         if request.user.is_staff:
             return refuse(form="staff")
         request.user.delete()
@@ -428,7 +428,7 @@ class SessionsView(MemberView):
         return Response(SessionSerializer(sessions, many=True, context={"current": request.auth}).data)
 
     def delete(self, request):
-        """Shu qurilmadan boshqa hammasidan chiqaradi."""
+        """Signs out every device but this one."""
         Session.objects.filter(user=request.user).exclude(pk=request.auth.pk).delete()
         return Response(status=204)
 

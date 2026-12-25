@@ -6,11 +6,11 @@ import { ACCOUNT, type Lang } from "./copy";
 
 export type FormState = {
   errors: Errors;
-  /** Xato chiqsa, yozilgan matn yo'qolmaydi. Parol hech qachon qaytmaydi. */
+  /** Keeps what was typed when there's an error. A password is never sent back. */
   values?: Record<string, string>;
-  /** Nima bajarilgani: "saved", "sent" */
+  /** What was done: "saved", "sent" */
   done?: string;
-  /** Email kodi yuborilgan, endi uni kiritish kerak */
+  /** The email code was sent and now has to be entered */
   step?: "code";
 };
 
@@ -19,7 +19,7 @@ const SECRET = new Set(["password", "current", "code"]);
 export function read(form: FormData) {
   const values: Record<string, string> = {};
   for (const [name, value] of form) {
-    // $ bilan boshlanadiganlari React'ning o'z maydonlari.
+    // Names starting with $ are React's own fields.
     if (typeof value === "string" && !name.startsWith("$")) values[name] = SECRET.has(name) ? value : value.trim();
   }
   return { values, lang: (values.lang === "en" ? "en" : "uz") as Lang };
@@ -30,7 +30,7 @@ export const keep = (values: Record<string, string>) =>
 
 export const refused = (errors: Errors, values: Record<string, string>): FormState => ({ errors, values: keep(values) });
 
-/** Django javob bermasa, sahifa yiqilmaydi: forma "bajarilmadi" deydi. */
+/** If Django doesn't answer, the page doesn't crash: the form says it failed. */
 export async function ask<T = undefined>(...args: Parameters<typeof call>): Promise<Answer<T>> {
   try {
     return await call<T>(...args);
@@ -40,7 +40,7 @@ export async function ask<T = undefined>(...args: Parameters<typeof call>): Prom
   }
 }
 
-/** Kalit eskirgan bo'lsa, kirish sahifasiga qaytaradi. */
+/** Sends the visitor to the sign-in page when the key has expired. */
 export async function askAs<T = undefined>(lang: Lang, ...args: Parameters<typeof call>): Promise<Answer<T>> {
   const answer = await ask<T>(...args);
   if (answer.status === 401) {
@@ -54,8 +54,8 @@ export const failed = ({ status, errors }: Answer<unknown>): Errors | undefined 
   status < 300 ? undefined : Object.keys(errors).length ? errors : { form: "failed" };
 
 /**
- * Sozlamalar va izohlardagi formalar: xatoni qaytaradi yoki sahifani yangi qiymatlar bilan chizadi.
- * `stay`: kalit eskirgan bo'lsa ham sahifadan chiqarmaydi, yozilgan matn yo'qolmaydi.
+ * For the forms in settings and comments: returns the error, or renders the page with the new values.
+ * `stay`: doesn't leave the page even if the key has expired, so the typed text isn't lost.
  */
 export async function change(
   path: string,

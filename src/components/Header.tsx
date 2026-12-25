@@ -9,7 +9,7 @@ import { ThemeSwitch } from "./ThemeSwitch";
 
 type Props = { lang: Lang; section?: Section; alternate?: string };
 
-/** Django javob bermasa ham sahifa ochiladi, faqat "Kirish" ko'rinadi. */
+/** The page opens even if Django doesn't answer, it just shows "Sign in". */
 const signedIn = () => getMe().catch(() => null);
 
 export async function Header({ lang, section = "home", alternate }: Props) {

@@ -8,7 +8,7 @@ import { ask, askAs, change, failed, keep, read, refused, type FormState } from 
 
 type Entered = { key: string; new?: boolean };
 
-/** Izoh yozmoqchi bo'lib kirgan odam maqolaga qaytadi, qolganlar sozlamalariga: u yerda profili va chiqish tugmasi bor. */
+/** Someone who signed in to comment returns to the article, everyone else goes to settings, where their profile and the sign-out button are. */
 async function enter({ key, new: isNew }: Entered, lang: Lang, next?: string): Promise<never> {
   await saveKey(key);
   const back = safeNext(next);
@@ -26,7 +26,7 @@ export async function login(_: FormState, form: FormData): Promise<FormState> {
 
 export async function signup(_: FormState, form: FormData): Promise<FormState> {
   const { values, lang } = read(form);
-  // Odamga ko'rinmaydigan maydon. Uni faqat spam botlar to'ldiradi.
+  // A field people can't see. Only spam bots fill it in.
   if (values.website) return refused({ form: "failed" }, values);
   const { name, username, email, password } = values;
   const body = { name, username, email, password, device: await deviceName() };
@@ -56,7 +56,7 @@ export async function startProvider(_: FormState, form: FormData): Promise<FormS
   redirect(answer.data!.url);
 }
 
-/** Email orqali kirish. `do` bosilgan tugmadan keladi: kod yuborish, tekshirish yoki emailni o'zgartirish. */
+/** Sign-in by email. `do` comes from the pressed button: send a code, check it or change the email. */
 export async function emailLogin(_: FormState, form: FormData): Promise<FormState> {
   const { values, lang } = read(form);
   if (values.do === "back") return { errors: {}, values: keep(values) };
@@ -122,7 +122,7 @@ export async function savePassword(_: FormState, form: FormData): Promise<FormSt
   return change("/me/password/", "POST", form, { password, current });
 }
 
-/** `do` tugmaning o'zidan keladi: "connect:telegram" yoki "disconnect:github". */
+/** `do` comes from the button itself: "connect:telegram" or "disconnect:github". */
 export async function changeMethod(_: FormState, form: FormData): Promise<FormState> {
   const { values, lang } = read(form);
   const [what, provider] = (values.do ?? "").split(":");
@@ -137,7 +137,7 @@ export async function changeMethod(_: FormState, form: FormData): Promise<FormSt
   redirect(answer.data!.url);
 }
 
-/** Sozlamalardagi emailni tasdiqlash: shu ikki qadam, faqat o'z emailiga. */
+/** Confirming the email in settings: the same two steps, only for your own email. */
 export async function confirmEmail(_: FormState, form: FormData): Promise<FormState> {
   const { values, lang } = read(form);
   if (values.do === "check") {

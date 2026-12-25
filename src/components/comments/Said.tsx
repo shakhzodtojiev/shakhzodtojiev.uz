@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 
 const Context = createContext<(text: string) => void>(() => {});
 
-/** Nima bajarilganini aytadi: "Javobingiz chiqdi." Forma yopilgandan keyin ham xabar ko'rinadi. */
+/** Says what was done: "Your reply is up." The message stays visible after the form closes. */
 export const useSay = () => useContext(Context);
 
 export function Said({ children }: { children: ReactNode }) {

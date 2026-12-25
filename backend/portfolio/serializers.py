@@ -5,7 +5,7 @@ from .models import Link, Message, Post, Profile, Project, Topic
 
 
 class TranslatedField(serializers.Field):
-    """`<nom>_en` bo'sh bo'lsa, o'zbekchasini qaytaradi."""
+    """Returns the Uzbek text when `<name>_en` is empty."""
 
     def __init__(self, **kwargs):
         super().__init__(source="*", read_only=True, **kwargs)
@@ -69,7 +69,7 @@ class PostSerializer(serializers.ModelSerializer):
     cover = CoverField()
     topics = TopicSerializer(many=True)
     minutes = serializers.SerializerMethodField()
-    # Tarjima bo'lmasa matn o'zbekcha chiqadi, sahifa buni tilini belgilab aytadi.
+    # Without a translation the text is Uzbek, and the page marks its language.
     lang = serializers.SerializerMethodField()
 
     class Meta:

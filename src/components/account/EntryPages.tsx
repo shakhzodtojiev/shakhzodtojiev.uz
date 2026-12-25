@@ -17,7 +17,7 @@ type Query = { searchParams: Promise<Record<string, string | string[] | undefine
 export const privateMetadata = (title: string): Metadata => ({
   title: `${title}, shakhzodtojiev.uz`,
   robots: { index: false },
-  // Parolni tiklash manzilidagi kalit boshqa saytga o'tib ketmaydi, o'z formalarimiz esa ishlayveradi.
+  // The token in the reset address doesn't leak to other sites, while our own forms keep working.
   referrer: "same-origin",
 });
 
@@ -35,10 +35,10 @@ export function Frame({ lang, alternate, className, children }: { lang: Lang; al
   );
 }
 
-/** Kirgandan keyin qaytiladigan maqola. */
+/** The article to return to after signing in. */
 const Next = ({ to }: { to?: string }) => to && <input type="hidden" name="next" value={to} />;
 
-/** Google, Telegram, GitHub va email tugmalari. Kaliti qo'yilmagan usul chiqmaydi. */
+/** The Google, Telegram, GitHub and email buttons. A method without keys isn't shown. */
 async function OtherWays({ lang, email, next }: { lang: Lang; email: boolean; next?: string }) {
   const t = accountCopy[lang];
   const ready = await getMethods();

@@ -13,10 +13,10 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 
 COPY . .
-# Admin panelning CSS va JS fayllari. Baza kerak emas, kalit faqat shu buyruq uchun.
+# The admin panel's CSS and JS. No database is needed, and the key is only for this command.
 RUN DJANGO_SECRET_KEY=build python manage.py collectstatic --noinput
 
-# Rasmlar papkasi: Docker volume birinchi safar shu egalik bilan ochiladi.
+# The pictures folder: a Docker volume starts out with this ownership.
 RUN useradd --uid 10001 --no-create-home django && mkdir media && chown django: media
 USER django
 

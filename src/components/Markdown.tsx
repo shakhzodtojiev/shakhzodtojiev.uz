@@ -2,7 +2,7 @@ import ReactMarkdown from "react-markdown";
 import rehypeHighlight from "rehype-highlight";
 import remarkGfm from "remark-gfm";
 
-/** Matndagi HTML ishlamaydi, faqat Markdown. Sahifada bitta h1 bo'lishi uchun # ham h2 bo'ladi. */
+/** HTML in the text is ignored, only Markdown works. # also becomes an h2, so the page keeps a single h1. */
 export function Markdown({ text }: { text: string }) {
   return (
     <div className="prose">
