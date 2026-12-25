@@ -40,6 +40,14 @@ A change shows on the site within a minute.
 - **Later publishing:** set a future time in **Chiqish vaqti** (publishing time).
 - **Address:** it's made from the title. Don't change it after publishing, because old links would break.
 
+### Pictures inside an article
+
+1. Upload the picture under **Rasmlar** and describe what it shows.
+2. Save, then copy the Markdown line the panel gives you.
+3. Paste it into the article where the picture belongs.
+
+Pictures can be up to 10 MB. They are scaled down to 1600 pixels and their location data is removed. Animated pictures are kept as they are.
+
 ## Opening a community topic
 
 1. Open **Hamjamiyat** and add a new entry, or press **Yangi mavzu ochish** (open a new topic) on the community page of the site.
@@ -48,14 +56,6 @@ A change shows on the site within a minute.
 4. Tick **Saytda ko'rinsin** and save.
 
 Members write under it at once, and their words are moderated like any other comment. To end a discussion, untick **Izoh yozish ochiq**: everything written stays, nothing new is accepted.
-
-### Pictures inside an article
-
-1. Upload the picture under **Rasmlar** and describe what it shows.
-2. Save, then copy the Markdown line the panel gives you.
-3. Paste it into the article where the picture belongs.
-
-Pictures can be up to 10 MB. They are scaled down to 1600 pixels and their location data is removed. Animated pictures are kept as they are.
 
 ## Comments
 
