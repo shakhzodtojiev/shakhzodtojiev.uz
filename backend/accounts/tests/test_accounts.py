@@ -25,7 +25,7 @@ class SignupTests(ApiTest):
         self.member("ali")
         cases = {
             "username": [
-                *(("ALI", "taken"), ("admin", "reserved"), ("shakhzodtojiev", "reserved")),
+                *(("ALI", "taken"), ("admin", "taken"), ("shakhzodtojiev", "taken")),
                 *(("a", "invalid"), ("1ali", "invalid"), ("a li", "invalid")),
             ],
             "password": [("qisqa1", "password_too_short"), ("password123", "password_too_common"), ("83920175566", "password_entirely_numeric")],

@@ -26,9 +26,8 @@ def clean_username(value, user=None):
         return user.username
     if not USERNAME.fullmatch(value):
         raise ValidationError("Login lotin harfidan boshlansin, 3-30 ta harf, raqam yoki _ bo'lsin.", "invalid")
-    if value in RESERVED and not (user and user.is_superuser):
-        raise ValidationError("Bu nom sayt egasi uchun saqlangan.", "reserved")
-    if User.objects.filter(username__iexact=value).exists():
+    reserved = value in RESERVED and not (user and user.is_superuser)
+    if reserved or User.objects.filter(username__iexact=value).exists():
         raise ValidationError("Bu login band.", "taken")
     return value
 
