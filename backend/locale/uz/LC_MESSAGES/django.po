@@ -793,3 +793,6 @@ msgstr "Yangi parol qo'yildi"
 
 msgid "Password change successful"
 msgstr "Parol o'zgartirildi"
+
+msgid "- Select an option -"
+msgstr "- Tanlang -"

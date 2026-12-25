@@ -306,6 +306,10 @@ class AdminTests(CommentTest):
 
     def test_panel_speaks_uzbek(self):
         self.assertContains(self.client.get(reverse("admin:jsi18n")), "Hammasini tanlash")
+        page = self.client.get(reverse("admin:auth_user_changelist"))
+        self.assertContains(page, "- Tanlang -")
+        self.assertNotContains(page, "Select an option")
+        self.assertContains(page, "Saytni ko", count=1)
         self.client.logout()
         page = self.client.get(reverse("admin:login"))
         self.assertContains(page, 'value="Kirish"')
