@@ -28,15 +28,15 @@ Base address: `http://django:8000/api/v1` inside Docker, `http://localhost:8100/
 
 ### `GET /site/`
 
-Everything the home page needs. Optional `topic=<slug>` filters articles, news and projects.
+Everything the home page needs. Optional `topic=<slug>` filters articles, news, discussions and projects.
 
-Returns `profile`, `links`, `fields` (all topics), `topics` (only those with something published), up to 5 `articles`, up to 5 `news`, and all published `projects`.
+Returns `profile`, `links`, `fields` (all topics), `topics` (only those with something published), up to 5 `articles`, up to 5 `news`, up to 5 `discussions`, and all published `projects`.
 
 ### `GET /posts/`
 
-A page of 12 posts. Parameters: `kind=article|news`, `topic`, `page`. Returns `items`, `topics`, `page`, `pages`.
+A page of 12 posts. Parameters: `kind=article|news|discussion`, `topic`, `page`. Returns `items`, `topics`, `page`, `pages`.
 
-Each item has `slug`, `kind`, `title`, `summary`, `cover`, `topics`, `minutes` (reading time), `lang` (the language the text is really in) and `published_at`.
+Each item has `slug`, `kind`, `title`, `summary`, `cover`, `topics`, `minutes` (reading time), `lang` (the language the text is really in) and `published_at`. Community topics (`kind=discussion`) also have `comments` (how many show) and `active_at` (the latest comment, or the opening time), and the most recently active comes first.
 
 ### `GET /posts/<slug>/`
 
@@ -112,7 +112,7 @@ Guarded actions need the current password in `current`. An account without a pas
 
 ### `GET /posts/<slug>/comments/`
 
-Works without a key. Parameters: `page`, or `with=<comment id>` to get the page that holds a comment.
+Works for articles and community topics, news returns 404. No key is needed. Parameters: `page`, or `with=<comment id>` to get the page that holds a comment.
 
 Returns `open`, `count`, `page`, `pages` and up to 20 `threads`, newest first. Each comment has `id`, `author`, `text`, `created_at`, `edited`, `mine`, `can_hide`, and each thread also has `replies` in the order they were written. `author` and `text` are `null` for a deleted or hidden comment that still has replies.
 

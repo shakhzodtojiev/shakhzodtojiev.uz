@@ -15,12 +15,18 @@ async function allPosts(kind: Kind) {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
-  const [{ projects }, articles, news] = await Promise.all([getSite("uz"), allPosts("article"), allPosts("news")]);
+  const [{ projects }, articles, news, discussions] = await Promise.all([
+    getSite("uz"),
+    allPosts("article"),
+    allPosts("news"),
+    allPosts("discussion"),
+  ]);
 
   // Empty sections aren't given to search engines.
   const sections: Section[] = ["home"];
   if (articles.length) sections.push("article");
   if (news.length) sections.push("news");
+  if (discussions.length) sections.push("discussion");
   if (projects.length) sections.push("projects");
 
   const pair = (uz: string, en: string, lastModified?: string): MetadataRoute.Sitemap => {
@@ -31,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...sections.flatMap((section) => pair(PATHS.uz[section], PATHS.en[section])),
     ...pair(PRIVACY.uz, PRIVACY.en),
-    ...[...articles, ...news].flatMap((post): MetadataRoute.Sitemap =>
+    ...[...articles, ...news, ...discussions].flatMap((post): MetadataRoute.Sitemap =>
       post.lang === "en"
         ? pair(postPath(post, "uz"), postPath(post, "en"), post.published_at)
         : [{ url: SITE_URL + postPath(post, "uz"), lastModified: post.published_at }],

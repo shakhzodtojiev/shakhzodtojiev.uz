@@ -30,8 +30,8 @@ def clean(request):
     return value, "max_length" if len(value) > Comment.LIMIT else None
 
 
-def articles():
-    return Post.objects.visible().filter(kind=Post.Kind.ARTICLE)
+def commentable():
+    return Post.objects.visible().filter(kind__in=Post.WITH_COMMENTS)
 
 
 def author(user):
@@ -65,7 +65,7 @@ def row(comment, user):
 
 
 class CommentsView(MemberView):
-    """One article's comments: newest first, replies in the order they were written."""
+    """The comments of one article or community topic: newest first, replies in the order they were written."""
 
     permission_classes = [IsAuthenticatedOrReadOnly]
     throttle_scope = "comments"
@@ -84,7 +84,7 @@ class CommentsView(MemberView):
         return pages.get_page(request.query_params.get("page"))
 
     def get(self, request, slug):
-        post = get_object_or_404(articles(), slug=slug)
+        post = get_object_or_404(commentable(), slug=slug)
         comments = post.comments.select_related("user__member")
         page = self.page(request, comments.threads())
         roots = list(page.object_list)
@@ -102,7 +102,7 @@ class CommentsView(MemberView):
         )
 
     def post(self, request, slug):
-        post = get_object_or_404(articles(), slug=slug)
+        post = get_object_or_404(commentable(), slug=slug)
         if not post.comments_open:
             return refuse(form="closed")
         value, wrong = clean(request)

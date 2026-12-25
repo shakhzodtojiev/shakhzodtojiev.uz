@@ -25,7 +25,7 @@ Hisobingizga kirgan qurilmalar nomi va oxirgi faollik vaqti saqlanadi. Ularni so
 
 ## Izoh yoki xabar yozsangiz
 
-- **Izoh:** ismingiz bilan maqola tagida hammaga ko‘rinadi. Uni o‘zingiz tahrirlaysiz yoki o‘chirasiz.
+- **Izoh:** ismingiz bilan maqola yoki hamjamiyat mavzusi tagida hammaga ko‘rinadi. Uni o‘zingiz tahrirlaysiz yoki o‘chirasiz.
 - **Aloqa formasidagi xabar:** ismingiz, qoldirgan manzilingiz va matn menga keladi, saytda chiqmaydi. Ulardan faqat sizga javob yozish uchun foydalanaman.
 
 ## Cookie va server yozuvlari
@@ -66,7 +66,7 @@ The names of your signed-in devices and when they were last active are kept. You
 
 ## When you write a comment or a message
 
-- **Comment:** it appears under the article with your name, visible to everyone. You can edit or delete it.
+- **Comment:** it appears under the article or community topic with your name, visible to everyone. You can edit or delete it.
 - **Contact form message:** your name, the address you leave and the text reach me and are not shown on the site. I use them only to reply to you.
 
 ## Cookies and server records

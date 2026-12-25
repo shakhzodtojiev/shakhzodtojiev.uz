@@ -9,7 +9,8 @@ from django.urls import reverse
 from django.utils import timezone
 from PIL import Image as Pillow
 
-from portfolio.models import Image, Post, Project, Topic
+from comments.models import Comment
+from portfolio.models import Discussion, Image, Post, Project, Topic
 
 
 def post(title="Bulut haqida", topic=None, **fields):
@@ -93,6 +94,64 @@ class PostTests(TestCase):
 
     def test_reading_time(self):
         self.assertEqual(post(body_uz="so‘z " * 400).minutes("uz"), 3)
+
+
+class DiscussionTests(TestCase):
+    def setUp(self):
+        self.ali = User.objects.create_user("ali", password="tog-shamoli-42")
+
+    def topic(self, title, **fields):
+        return Discussion.objects.create(**{"title_uz": title, "body_uz": "Matn", "published": True, **fields})
+
+    def items(self, query=""):
+        return self.client.get(f"/api/v1/posts/?kind=discussion{query}").json()["items"]
+
+    def test_topics_have_their_own_list(self):
+        post("Maqola")
+        topic = self.topic("Qaysi bulut yaxshi?")
+        self.topic("Qoralama", published=False)
+        self.assertEqual((topic.kind, topic.path), ("discussion", "/hamjamiyat/qaysi-bulut-yaxshi"))
+        self.assertEqual([item["slug"] for item in self.items()], [topic.slug])
+        site = self.client.get("/api/v1/site/").json()
+        self.assertEqual([item["slug"] for item in site["discussions"]], [topic.slug])
+        self.assertEqual([item["slug"] for item in site["articles"]], ["maqola"])
+
+    def test_most_recently_active_topic_comes_first(self):
+        now = timezone.now()
+        old = self.topic("Eski", published_at=now - timedelta(days=9))
+        self.topic("Yangi", published_at=now - timedelta(days=1))
+        self.assertEqual([item["slug"] for item in self.items()], ["yangi", "eski"])
+        first = Comment.objects.create(post=old, user=self.ali, text="fikr")
+        Comment.objects.create(post=old, user=self.ali, text="javob", parent=first)
+        self.assertEqual([(item["slug"], item["comments"]) for item in self.items()], [("eski", 2), ("yangi", 0)])
+
+    def test_hidden_comments_do_not_count(self):
+        old = self.topic("Eski", published_at=timezone.now() - timedelta(days=9))
+        self.topic("Yangi", published_at=timezone.now() - timedelta(days=1))
+        Comment.objects.create(post=old, user=self.ali, text="reklama", hidden=True)
+        self.assertEqual([(item["slug"], item["comments"]) for item in self.items()], [("yangi", 0), ("eski", 0)])
+
+    def test_topics_follow_the_filter(self):
+        self.topic("Bulut").topics.add(Topic.objects.get(slug="cloud"))
+        self.topic("Boshqa")
+        self.assertEqual([item["slug"] for item in self.items("&topic=cloud")], ["bulut"])
+
+    def test_owner_opens_one_in_the_admin_panel(self):
+        self.client.force_login(User.objects.create_superuser("admin", password="tog-shamoli-42"))
+        article = post("Maqola")
+        fields = {"title_uz": "Savol", "body_uz": "Matn", "published": "on", "comments_open": "on"}
+        when = {"published_at_0": "2026-12-25", "published_at_1": "08:00:00"}
+        answer = self.client.post(reverse("admin:portfolio_discussion_add"), fields | when)
+        self.assertEqual(answer.status_code, 302, answer.content.decode()[-3000:])
+        topic = Post.objects.get(slug="savol")
+        self.assertEqual(topic.kind, "discussion")
+        talks, posts = reverse("admin:portfolio_discussion_changelist"), reverse("admin:portfolio_post_changelist")
+        self.assertContains(self.client.get(talks), "Savol")
+        self.assertNotContains(self.client.get(talks), ">Maqola</a>")
+        self.assertNotContains(self.client.get(posts), "Savol")
+        page = self.client.get(reverse("admin:portfolio_discussion_change", args=[topic.pk]))
+        self.assertContains(page, "/hamjamiyat/savol?preview=")
+        self.assertNotContains(self.client.get(reverse("admin:portfolio_post_change", args=[article.pk])), "Hamjamiyat mavzusi")
 
 
 class ImageTests(TestCase):

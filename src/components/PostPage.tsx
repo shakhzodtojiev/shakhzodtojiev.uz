@@ -11,9 +11,11 @@ import { JsonLd } from "./JsonLd";
 import { Markdown } from "./Markdown";
 import { PostList, PostMeta, postPath } from "./PostList";
 
+const SCHEMA: Record<Kind, string> = { article: "BlogPosting", news: "NewsArticle", discussion: "DiscussionForumPosting" };
+
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ preview?: string; izohlar?: string; izoh?: string }> };
 
-/** A single article or news page: four routes render it. */
+/** A single article, news item or community topic: six routes render it. */
 export function postRoute(kind: Kind, lang: Lang) {
   const t = copy[lang];
 
@@ -59,7 +61,7 @@ export function postRoute(kind: Kind, lang: Lang) {
         {!post.draft && (
           <JsonLd
             data={{
-              "@type": kind === "news" ? "NewsArticle" : "BlogPosting",
+              "@type": SCHEMA[kind],
               headline: post.title,
               inLanguage: post.lang,
               datePublished: post.published_at,
@@ -96,7 +98,7 @@ export function postRoute(kind: Kind, lang: Lang) {
               ))}
             </nav>
           )}
-          {kind === "article" && !post.draft && (
+          {kind !== "news" && !post.draft && (
             <Comments lang={lang} slug={post.slug} path={postPath(post, lang)} place={{ page: izohlar, izoh }} />
           )}
           {more.length > 0 && (

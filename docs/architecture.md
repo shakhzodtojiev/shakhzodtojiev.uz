@@ -76,7 +76,7 @@ src/
 
 backend/
   config/                Settings, root URLs
-  portfolio/             Home page, articles, news, projects, topics, pictures, messages
+  portfolio/             Home page, articles, news, community topics, projects, topics, pictures, messages
   accounts/              Members, sessions, sign-in methods, emails, user admin
   comments/              Comments and their moderation
   locale/uz/             Uzbek translations missing from Django

@@ -108,6 +108,14 @@ class ReadingTests(CommentTest):
             self.assertEqual(self.call("get", f"posts/{slug}/comments/").status_code, 404)
             self.assertEqual(self.write(slug=slug).status_code, 404)
 
+    def test_community_topics_have_comments(self):
+        self.article("savol", kind="discussion")
+        comment = self.add(slug="savol")
+        self.assertEqual(self.read(slug="savol")["count"], 1)
+        self.client.force_login(User.objects.create_superuser("boss", password=PASSWORD))
+        page = self.client.get(reverse("admin:comments_comment_change", args=[comment.pk]))
+        self.assertContains(page, f"/hamjamiyat/savol?izoh={comment.pk}")
+
     def test_reading_is_never_throttled(self):
         full = {"allow_request": lambda *args: False, "wait": lambda self: 60}
         with patch.multiple("accounts.api.ScopedRateThrottle", **full):

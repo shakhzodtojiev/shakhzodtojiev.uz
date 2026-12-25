@@ -7,6 +7,7 @@
 | Home | `/` | `/en` |
 | Articles | `/maqolalar`, `/maqolalar/<slug>` | `/en/articles`, `/en/articles/<slug>` |
 | News | `/yangiliklar`, `/yangiliklar/<slug>` | `/en/news`, `/en/news/<slug>` |
+| Community | `/hamjamiyat`, `/hamjamiyat/<slug>` | `/en/community`, `/en/community/<slug>` |
 | Projects | `/loyihalar` | `/en/projects` |
 | Sign in | `/kirish` | `/en/login` |
 | Sign up | `/royxat` | `/en/signup` |
@@ -19,7 +20,7 @@ Every page links to itself in the other language.
 
 ## Home
 
-A headline, a short introduction and a photo, then the latest articles, news and projects, an about section and the contact form. Topic buttons filter the page. A topic becomes a button only when something is published under it, and the projects section disappears when no project is shown.
+A headline, a short introduction and a photo, then the latest articles, news, community topics and projects, an about section and the contact form. Topic buttons filter the page. A topic becomes a button only when something is published under it, and the community and projects sections disappear while they are empty.
 
 ## Articles and news
 
@@ -30,20 +31,29 @@ A headline, a short introduction and a photo, then the latest articles, news and
 - Lists show 12 posts a page and can be filtered by topic.
 - A post without an English version still opens on the English side, in Uzbek, with a note and the right language mark for screen readers and search engines.
 
+## Community
+
+A place to exchange views. The owner opens a topic, and any member can write under it.
+
+- Only the owner opens topics, in the admin panel. The community page shows the owner a button for it.
+- A topic is written like an article: Markdown, both languages, drafts, preview links, scheduled opening and topic filters.
+- The list puts the most recently active topic first and shows how many comments each one has.
+- The link in the menu appears once the first topic is out. The owner sees it earlier.
+
 ## Projects
 
 Each project has a one-line summary, a description, its technologies, a status (running, open source, in progress) and links to the code and the live site. Every project is hidden until the owner publishes it.
 
 ## Comments
 
-Comments belong to articles, not to news.
+Comments belong to articles and community topics, not to news.
 
 - Members write comments and reply one level deep, edit and delete their own.
-- Visitors who aren't signed in get a link to sign in and come back to the same article.
+- Visitors who aren't signed in get a link to sign in and come back to the same page.
 - Text supports simple Markdown: code, lists, quotes and links. Tables, footnotes, headings and embedded pictures are left out on purpose.
 - A comment shows at once, without approval. An admin can hide any comment from the site or the admin panel.
 - Deleting a comment that has replies leaves an empty place, so the replies still make sense.
-- Comments can be closed for a single article.
+- Comments can be closed for a single article or topic.
 
 ## Accounts
 
@@ -73,5 +83,5 @@ Takes a name, a way to reply and a message. Messages arrive in the admin panel. 
 
 - Titles, descriptions, Open Graph pictures and links between the two languages on every public page.
 - Structured data for the person, articles and news.
-- `/sitemap.xml` lists only sections and posts that have content, `/robots.txt` points to it, and `/feed.xml` is an RSS feed of articles and news in Uzbek.
+- `/sitemap.xml` lists only sections, posts and community topics that have content, `/robots.txt` points to it, and `/feed.xml` is an RSS feed of articles and news in Uzbek.
 - Account pages and member profiles are kept out of search results.

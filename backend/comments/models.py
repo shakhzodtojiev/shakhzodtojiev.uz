@@ -21,14 +21,14 @@ class CommentQuerySet(models.QuerySet):
 
 
 class Comment(models.Model):
-    """A comment under an article. A reply is a comment with a `parent`. Replies can't be replied to."""
+    """A comment under an article or a community topic. A reply is a comment with a `parent`. Replies can't be replied to."""
 
     LIMIT = 2000
     # So that one page doesn't grow without end.
     REPLIES = 50
 
     # The database itself cascades, so articles and accounts can still be deleted after a rollback.
-    post = models.ForeignKey(Post, models.DB_CASCADE, related_name="comments", verbose_name="maqola")
+    post = models.ForeignKey(Post, models.DB_CASCADE, related_name="comments", verbose_name="maqola yoki mavzu")
     # Deleting an account deletes its comments, other people's replies stay: see signals.py.
     user = models.ForeignKey(User, models.DB_CASCADE, null=True, related_name="comments", verbose_name="kim yozgan")
     parent = models.ForeignKey("self", models.DB_CASCADE, null=True, related_name="replies", verbose_name="qaysi izohga")

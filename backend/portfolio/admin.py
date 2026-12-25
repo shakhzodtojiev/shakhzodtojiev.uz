@@ -2,9 +2,7 @@ from django.conf import settings
 from django.contrib import admin
 from django.utils.html import format_html
 
-from .models import Image, Link, Message, Post, Profile, Project, Topic
-
-SECTIONS = {Post.Kind.ARTICLE: "maqolalar", Post.Kind.NEWS: "yangiliklar"}
+from .models import Discussion, Image, Link, Message, Post, Profile, Project, Topic
 
 
 @admin.action(description="Saytda ko'rsatish")
@@ -82,12 +80,36 @@ class PostAdmin(admin.ModelAdmin):
         ("Vaqt va manzil", {"classes": ["collapse"], "fields": ["published_at", "slug"]}),
     ]
 
+    def get_queryset(self, request):
+        return super().get_queryset(request).exclude(kind=Post.Kind.DISCUSSION)
+
+    def formfield_for_choice_field(self, db_field, request, **kwargs):
+        if db_field.name == "kind":
+            kwargs["choices"] = [choice for choice in Post.Kind.choices if choice[0] != Post.Kind.DISCUSSION]
+        return super().formfield_for_choice_field(db_field, request, **kwargs)
+
     @admin.display(description="Ko'rib chiqish")
     def preview(self, post):
         if not post.pk:
             return "Avval saqlang, keyin shu yerda havola chiqadi."
-        url = f"{settings.SITE_URL}/{SECTIONS[post.kind]}/{post.slug}?preview={post.preview_token()}"
+        url = f"{settings.SITE_URL}{post.path}?preview={post.preview_token()}"
         return format_html('<a href="{}" target="_blank">Saytda qanday ko\'rinishini ochish</a>', url)
+
+
+@admin.register(Discussion)
+class DiscussionAdmin(PostAdmin):
+    list_display = ["title_uz", "published_at", "comments_open", "published"]
+    list_editable = ["comments_open", "published"]
+    list_filter = ["published", "comments_open", "topics"]
+    fieldsets = [
+        (None, {"fields": ["published", "preview", "title_uz", "body_uz", "topics", "comments_open"]}),
+        ("Inglizcha", {"classes": ["collapse"], "fields": ["title_en", "body_en"]}),
+        ("Qo'shimcha", {"classes": ["collapse"], "fields": ["summary_uz", "summary_en", "cover"]}),
+        ("Vaqt va manzil", {"classes": ["collapse"], "fields": ["published_at", "slug"]}),
+    ]
+
+    def get_queryset(self, request):
+        return admin.ModelAdmin.get_queryset(self, request).filter(kind=Post.Kind.DISCUSSION)
 
 
 @admin.register(Image)

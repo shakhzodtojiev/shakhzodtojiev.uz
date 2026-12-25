@@ -35,7 +35,7 @@ export async function Home({ lang, searchParams }: { lang: Lang; searchParams: P
   let site = await getSite(lang);
   const topic = site.topics.find(({ slug }) => slug === asked)?.slug;
   if (topic) site = await getSite(lang, topic);
-  const { profile, links, fields, topics, articles, news, projects } = site;
+  const { profile, links, fields, topics, articles, news, discussions, projects } = site;
   const t = copy[lang];
 
   return (
@@ -81,6 +81,18 @@ export async function Home({ lang, searchParams }: { lang: Lang; searchParams: P
           <Latest kind="article" posts={articles} lang={lang} topic={topic} />
           <Latest kind="news" posts={news} lang={lang} topic={topic} />
         </div>
+
+        {discussions.length > 0 && (
+          <section className="block" aria-labelledby="discussion">
+            <h2 id="discussion">{t.sections.discussion}</h2>
+            <PostList posts={discussions} lang={lang} />
+            {discussions.length === 5 && (
+              <Link className="all" href={topic ? `${PATHS[lang].discussion}?topic=${topic}` : PATHS[lang].discussion}>
+                {t.all.discussion}
+              </Link>
+            )}
+          </section>
+        )}
 
         {projects.length > 0 && (
           <section className="block" aria-labelledby="projects">

@@ -141,6 +141,11 @@ class Post(ImageSize):
     class Kind(models.TextChoices):
         ARTICLE = "article", "Maqola"
         NEWS = "news", "Yangilik"
+        DISCUSSION = "discussion", "Hamjamiyat mavzusi"
+
+    # Where each kind opens on the Uzbek side of the site.
+    SECTIONS = {"article": "maqolalar", "news": "yangiliklar", "discussion": "hamjamiyat"}
+    WITH_COMMENTS = [Kind.ARTICLE, Kind.DISCUSSION]
 
     kind = models.CharField("turi", max_length=10, choices=Kind, default=Kind.ARTICLE)
     title_uz = models.CharField("sarlavha", max_length=140)
@@ -192,6 +197,10 @@ class Post(ImageSize):
                 self.slug, number = f"{base}-{number}", number + 1
         super().save(*args, **kwargs)
 
+    @property
+    def path(self):
+        return f"/{self.SECTIONS[self.kind]}/{self.slug}"
+
     def minutes(self, lang):
         body = getattr(self, f"body_{lang}") or self.body_uz
         return max(1, ceil(len(body.split()) / WORDS_A_MINUTE))
@@ -204,6 +213,19 @@ class Post(ImageSize):
             return signing.loads(token, salt="preview", max_age=PREVIEW_SECONDS) == self.pk
         except signing.BadSignature:
             return False
+
+
+class Discussion(Post):
+    """A community topic. Only the owner opens one, members write under it."""
+
+    class Meta:
+        proxy = True
+        verbose_name = "mavzu"
+        verbose_name_plural = "hamjamiyat"
+
+    def save(self, *args, **kwargs):
+        self.kind = self.Kind.DISCUSSION
+        super().save(*args, **kwargs)
 
 
 class Image(ImageSize):

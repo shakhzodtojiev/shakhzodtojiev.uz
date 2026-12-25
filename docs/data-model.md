@@ -35,16 +35,18 @@ erDiagram
 | `repo_url`, `live_url` | Both optional |
 | `position`, `published` | Order on the page, and whether it shows at all |
 
-**Post**: an article or a news item.
+**Post**: an article, a news item or a community topic.
 
 | Field | Notes |
 | --- | --- |
-| `kind` | `article` or `news` |
+| `kind` | `article`, `news` or `discussion` |
 | `title`, `summary`, `body` | The body is Markdown |
 | `slug` | Made from the title when left empty, always unique |
 | `topics`, `cover` | Optional |
 | `published`, `published_at` | It shows when `published` is on and the time has come |
 | `comments_open` | Turning it off keeps old comments and refuses new ones |
+
+**Discussion**: the same table as Post, limited to `kind = discussion`. It exists only to give the community its own section in the admin panel (a Django proxy model).
 
 **Image**: a picture used inside an article. The admin panel gives the Markdown line to paste.
 
@@ -75,7 +77,7 @@ Every picture field also stores its width and height, so pages don't jump while 
 
 | Field | Notes |
 | --- | --- |
-| `post`, `user` | The article and the author |
+| `post`, `user` | The article or community topic, and the author |
 | `parent` | Set for a reply. Replies can't be replied to |
 | `text` | Up to 2000 characters. Empty means deleted, see below |
 | `hidden` | Hidden by an admin |

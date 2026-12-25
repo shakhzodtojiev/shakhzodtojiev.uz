@@ -27,6 +27,9 @@ export type Post = {
   minutes: number;
   lang: Lang;
   published_at: string;
+  /** Only in lists of community topics */
+  comments?: number;
+  active_at?: string;
 };
 
 export type FullPost = Post & { body: string; updated_at: string; draft: boolean };
@@ -41,6 +44,7 @@ export type Site = {
   topics: Topic[];
   articles: Post[];
   news: Post[];
+  discussions: Post[];
   projects: Project[];
 };
 

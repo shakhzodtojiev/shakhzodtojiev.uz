@@ -16,6 +16,7 @@ The first page of the panel shows how many new comments and unread messages are 
 | --- | --- | --- |
 | Bosh sahifa | Home page | Headline, introduction, about text and photo |
 | Maqola va yangiliklar | Articles and news | Write, preview and publish |
+| Hamjamiyat | Community | Open topics for discussion |
 | Loyihalar | Projects | Add projects and choose which ones show |
 | Yo'nalishlar | Topics | The filter buttons |
 | Rasmlar | Pictures | Upload pictures used inside articles |
@@ -39,6 +40,15 @@ A change shows on the site within a minute.
 - **Later publishing:** set a future time in **Chiqish vaqti** (publishing time).
 - **Address:** it's made from the title. Don't change it after publishing, because old links would break.
 
+## Opening a community topic
+
+1. Open **Hamjamiyat** and add a new entry, or press **Yangi mavzu ochish** (open a new topic) on the community page of the site.
+2. Write the question or thought as the title, and the details in the text.
+3. Tick the **Yo'nalishlar** (topics) it belongs to, so people can filter by them.
+4. Tick **Saytda ko'rinsin** and save.
+
+Members write under it at once, and their words are moderated like any other comment. To end a discussion, untick **Izoh yozish ochiq**: everything written stays, nothing new is accepted.
+
 ### Pictures inside an article
 
 1. Upload the picture under **Rasmlar** and describe what it shows.
@@ -52,7 +62,7 @@ Pictures can be up to 10 MB. They are scaled down to 1600 pixels and their locat
 - New comments are marked as not reviewed. Reviewing is a note for you only and changes nothing on the site.
 - **Hide** a comment with the tick in the list, with the action menu, or from the site with the **Yashirish** (hide) button under it. A hidden comment can be shown again.
 - **Delete** removes the text for good.
-- To stop new comments on one article, untick **Izoh yozish ochiq** (comments open) on that article.
+- To stop new comments on one article or topic, untick **Izoh yozish ochiq** (comments open) on it.
 - The panel never lets you edit someone else's words.
 
 ## Members

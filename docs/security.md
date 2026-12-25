@@ -34,7 +34,7 @@
 - Markdown never renders HTML. Comments also leave out features that turn a short text into a huge page, and nesting is limited.
 - Avatars are checked for size, type and pixel count before being opened, one at a time, then re-encoded without metadata.
 - Links in profiles must be `http` or `https`.
-- After signing in, visitors are sent back only to article addresses on this site.
+- After signing in, visitors are sent back only to article and community addresses on this site.
 
 ## Secrets
 
@@ -51,7 +51,7 @@
 | Profile details and photo | The public profile | Removed by the member |
 | Provider ID and display name | Signing in with Google, Telegram or GitHub | The method is removed |
 | Device names and last visits | The list of devices | Signed out, or 60 days without a visit |
-| Comments | Shown under articles | Deleted by the author or an admin |
+| Comments | Shown under articles and community topics | Deleted by the author or an admin |
 | Contact form messages | Replying | Deleted by the owner |
 | Addresses in server logs | Security | The logs rotate |
 

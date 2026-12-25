@@ -29,7 +29,7 @@ docker compose exec django python manage.py test
 pnpm build
 ```
 
-There are 129 backend tests. They cover sign-up and sign-in, sessions, providers (with signed test tokens), email codes, comments, publishing, pictures and the admin panel. They need the database container, and no test reaches the internet.
+There are 135 backend tests. They cover sign-up and sign-in, sessions, providers (with signed test tokens), email codes, comments, publishing, the community, pictures and the admin panel. They need the database container, and no test reaches the internet.
 
 ## Branches and commits
 

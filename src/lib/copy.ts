@@ -1,12 +1,12 @@
 export type Lang = "uz" | "en";
-export type Kind = "article" | "news";
+export type Kind = "article" | "news" | "discussion";
 export type Section = "home" | Kind | "projects";
 
 export const SITE_URL = "https://shakhzodtojiev.uz";
 
 export const PATHS: Record<Lang, Record<Section, string>> = {
-  uz: { home: "/", article: "/maqolalar", news: "/yangiliklar", projects: "/loyihalar" },
-  en: { home: "/en", article: "/en/articles", news: "/en/news", projects: "/en/projects" },
+  uz: { home: "/", article: "/maqolalar", news: "/yangiliklar", discussion: "/hamjamiyat", projects: "/loyihalar" },
+  en: { home: "/en", article: "/en/articles", news: "/en/news", discussion: "/en/community", projects: "/en/projects" },
 };
 
 export type AccountPage = "login" | "signup" | "forgot" | "settings" | "member";
@@ -16,9 +16,9 @@ export const ACCOUNT: Record<Lang, Record<AccountPage, string>> = {
   en: { login: "/en/login", signup: "/en/signup", forgot: "/en/password", settings: "/en/settings", member: "/en/members" },
 };
 
-/** Someone who went to sign in from an article returns to that article. No other address is accepted. */
+/** Someone who went to sign in from an article or a community topic returns there. No other address is accepted. */
 export const safeNext = (value: unknown) =>
-  typeof value === "string" && /^\/(maqolalar|en\/articles)\/[\w-]+$/.test(value) ? value : undefined;
+  typeof value === "string" && /^\/(maqolalar|hamjamiyat|en\/articles|en\/community)\/[\w-]+$/.test(value) ? value : undefined;
 
 export const withNext = (path: string, next?: string) => (next ? `${path}${path.includes("?") ? "&" : "?"}keyin=${next}` : path);
 
@@ -33,14 +33,19 @@ const uz = {
   language: "English",
   theme: "Ko‘rinish",
   themes: { system: "Tizim bo‘yicha", light: "Yorug‘", dark: "Qorong‘i" },
-  sections: { article: "Maqolalar", news: "Yangiliklar", projects: "Loyihalar" },
+  sections: { article: "Maqolalar", news: "Yangiliklar", discussion: "Hamjamiyat", projects: "Loyihalar" },
   empty: {
     article: "Birinchi maqola hali chiqmagan.",
     news: "Birinchi yangilik hali chiqmagan.",
+    discussion: "Birinchi mavzu hali ochilmagan.",
     projects: "Loyihalar hali qo‘shilmagan.",
   },
-  all: { article: "Hamma maqolalar", news: "Hamma yangiliklar" },
-  more: { article: "Boshqa maqolalar", news: "Boshqa yangiliklar" },
+  all: { article: "Hamma maqolalar", news: "Hamma yangiliklar", discussion: "Hamma mavzular" },
+  more: { article: "Boshqa maqolalar", news: "Boshqa yangiliklar", discussion: "Boshqa mavzular" },
+  community: "Mavzuni men ochaman, hisobi bor har kim fikrini yozishi mumkin.",
+  newTopic: "Yangi mavzu ochish",
+  comments: (n: number) => (n ? `${n} ta izoh` : "Hali izoh yo‘q"),
+  lastComment: (date: string) => `oxirgisi ${date}`,
   topics: "Yo‘nalishlar",
   allTopics: "Hammasi",
   minutes: (n: number) => `${n} daqiqa`,
@@ -82,14 +87,19 @@ const en: typeof uz = {
   language: "O‘zbekcha",
   theme: "Appearance",
   themes: { system: "Same as system", light: "Light", dark: "Dark" },
-  sections: { article: "Articles", news: "News", projects: "Projects" },
+  sections: { article: "Articles", news: "News", discussion: "Community", projects: "Projects" },
   empty: {
     article: "The first article isn’t out yet.",
     news: "No news yet.",
+    discussion: "No topic has been opened yet.",
     projects: "No projects here yet.",
   },
-  all: { article: "All articles", news: "All news" },
-  more: { article: "More articles", news: "More news" },
+  all: { article: "All articles", news: "All news", discussion: "All topics" },
+  more: { article: "More articles", news: "More news", discussion: "More topics" },
+  community: "I open the topics, and anyone with an account can join in.",
+  newTopic: "Open a new topic",
+  comments: (n: number) => (n ? `${n} ${n === 1 ? "comment" : "comments"}` : "No comments yet"),
+  lastComment: (date: string) => `latest on ${date}`,
   topics: "Topics",
   allTopics: "Everything",
   minutes: (n: number) => `${n} min read`,

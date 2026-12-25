@@ -83,6 +83,14 @@ class PostSerializer(serializers.ModelSerializer):
         return "en" if self.context["lang"] == "en" and post.title_en and post.body_en else "uz"
 
 
+class DiscussionSerializer(PostSerializer):
+    comments = serializers.IntegerField(source="comment_count")
+    active_at = serializers.DateTimeField()
+
+    class Meta(PostSerializer.Meta):
+        fields = [*PostSerializer.Meta.fields, "comments", "active_at"]
+
+
 class FullPostSerializer(PostSerializer):
     body = TranslatedField()
 

@@ -1,7 +1,8 @@
 from django.conf import settings
 from django.core.paginator import Paginator
 from django.db import connection
-from django.db.models import Q
+from django.db.models import Count, Max, OuterRef, Q, Subquery
+from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
 from django.views.static import serve
 from rest_framework import generics
@@ -10,8 +11,11 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
+from comments.models import Comment
+
 from .models import Link, Post, Profile, Project, Topic
 from .serializers import (
+    DiscussionSerializer,
     FullPostSerializer,
     LinkSerializer,
     MessageSerializer,
@@ -38,6 +42,18 @@ class ContentView(APIView):
     def posts(self, kind=None):
         posts = Post.objects.visible().prefetch_related("topics")
         return self.by_topic(posts.filter(kind=kind) if kind else posts)
+
+    def discussions(self):
+        """Community topics with the number of comments shown, the most recently active first."""
+        shown = Comment.objects.shown().filter(post=OuterRef("pk")).order_by().values("post")
+        return (
+            self.posts(Post.Kind.DISCUSSION)
+            .annotate(
+                comment_count=Coalesce(Subquery(shown.annotate(value=Count("pk")).values("value")), 0),
+                active_at=Coalesce(Subquery(shown.annotate(value=Max("created_at")).values("value")), "published_at"),
+            )
+            .order_by("-active_at", "-id")
+        )
 
     def projects(self):
         return self.by_topic(Project.objects.filter(published=True))
@@ -68,6 +84,7 @@ class SiteView(ContentView):
                 "topics": TopicSerializer(self.used_topics(), many=True, context=self.context).data,
                 "articles": posts(Post.Kind.ARTICLE, 5),
                 "news": posts(Post.Kind.NEWS, 5),
+                "discussions": DiscussionSerializer(self.discussions()[:5], many=True, context=self.context).data,
                 "projects": ProjectSerializer(self.projects(), many=True, context=self.context).data,
             }
         )
@@ -76,11 +93,13 @@ class SiteView(ContentView):
 class PostListView(ContentView):
     def get(self, request):
         kind = request.query_params.get("kind")
-        page = Paginator(self.posts(kind), PAGE_SIZE).get_page(request.query_params.get("page"))
+        talk = kind == Post.Kind.DISCUSSION
+        serializer = DiscussionSerializer if talk else PostSerializer
+        page = Paginator(self.discussions() if talk else self.posts(kind), PAGE_SIZE).get_page(request.query_params.get("page"))
         topics = Topic.objects.filter(post__in=Post.objects.visible().filter(kind=kind)).distinct()
         return Response(
             {
-                "items": PostSerializer(page.object_list, many=True, context=self.context).data,
+                "items": serializer(page.object_list, many=True, context=self.context).data,
                 "topics": TopicSerializer(topics, many=True, context=self.context).data,
                 "page": page.number,
                 "pages": page.paginator.num_pages,
