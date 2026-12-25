@@ -1,0 +1,4 @@
+# Sayt o'z serverida ishlaydi (ops/server.sh), Netlify kerak emas.
+# ignore buyrug'i 0 qaytarsa, Netlify yig'ishni boshlamay bekor qiladi.
+[build]
+  ignore = "exit 0"
