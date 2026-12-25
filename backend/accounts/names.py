@@ -10,7 +10,8 @@ USERNAME = re.compile(r"[a-z][a-z0-9_]{2,29}")
 TELEGRAM = re.compile(r"[A-Za-z][A-Za-z0-9_]{3,31}")
 GITHUB = re.compile(r"[A-Za-z0-9](?:-?[A-Za-z0-9]){0,38}")
 
-# Bu nomlar bilan kimdir o'zini sayt egasi yoki yordam xizmati qilib ko'rsatishi mumkin.
+# Bu nomlarni faqat sayt egasi (superuser) oladi: boshqa odam ular bilan o'zini sayt egasi yoki
+# yordam xizmati qilib ko'rsatishi mumkin.
 RESERVED = {
     *("admin", "administrator", "moderator", "moder", "support", "yordam", "help", "info", "root", "system"),
     *("sayt", "site", "owner", "staff", "security", "official", "rasmiy", "api", "www", "mail", "null", "undefined"),
@@ -25,7 +26,9 @@ def clean_username(value, user=None):
         return user.username
     if not USERNAME.fullmatch(value):
         raise ValidationError("Login lotin harfidan boshlansin, 3-30 ta harf, raqam yoki _ bo'lsin.", "invalid")
-    if value in RESERVED or User.objects.filter(username__iexact=value).exists():
+    if value in RESERVED and not (user and user.is_superuser):
+        raise ValidationError("Bu nom sayt egasi uchun saqlangan.", "reserved")
+    if User.objects.filter(username__iexact=value).exists():
         raise ValidationError("Bu login band.", "taken")
     return value
 

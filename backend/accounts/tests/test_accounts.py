@@ -24,7 +24,10 @@ class SignupTests(ApiTest):
     def test_bad_values_come_back_as_codes(self):
         self.member("ali")
         cases = {
-            "username": [("ALI", "taken"), ("admin", "taken"), ("a", "invalid"), ("1ali", "invalid"), ("a li", "invalid")],
+            "username": [
+                *(("ALI", "taken"), ("admin", "reserved"), ("shakhzodtojiev", "reserved")),
+                *(("a", "invalid"), ("1ali", "invalid"), ("a li", "invalid")),
+            ],
             "password": [("qisqa1", "password_too_short"), ("password123", "password_too_common"), ("83920175566", "password_entirely_numeric")],
             "email": [("email-emas", "invalid")],
             "name": [("  ", "blank"), ("a" * 61, "max_length")],
@@ -254,6 +257,19 @@ class GuardedTests(ApiTest):
         key = self.call("post", "login/", {"login": "shakhzod", "password": PASSWORD}).json()["key"]
         data = {"username": "shakhzod", "email": "men@example.com", "current": PASSWORD}
         self.assertEqual(self.call("patch", "me/account/", data, key).status_code, 204)
+
+    def test_only_the_owner_can_take_a_reserved_name(self):
+        owner = User.objects.create_superuser("shakhzod", "", PASSWORD)
+        helper = User.objects.create_user("yordamchi", "", PASSWORD, is_staff=True)
+        for user, code in ((helper, 400), (owner, 204)):
+            key = self.call("post", "login/", {"login": user.username, "password": PASSWORD}).json()["key"]
+            data = {"username": "ShakhzodTojiev", "email": "", "current": PASSWORD}
+            self.assertEqual(self.call("patch", "me/account/", data, key).status_code, code)
+        owner.refresh_from_db()
+        self.assertEqual(owner.username, "shakhzodtojiev")
+        self.assertEqual(
+            self.call("post", "login/", {"login": "shakhzodtojiev", "password": PASSWORD}).status_code, 200
+        )
 
     def test_password_change_keeps_this_device_only(self):
         _, key = self.member("ali")
