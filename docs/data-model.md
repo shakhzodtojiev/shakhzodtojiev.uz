@@ -1,0 +1,95 @@
+# Data model
+
+PostgreSQL 18, managed by Django migrations. Users are Django's own `auth_user` table. Everything else is below.
+
+Fields ending in `_uz` and `_en` hold the two languages. The API returns the Uzbek text when the English one is empty.
+
+```mermaid
+erDiagram
+  USER ||--|| MEMBER : has
+  USER ||--o{ SESSION : "is signed in on"
+  USER ||--o{ IDENTITY : "signs in with"
+  USER ||--o{ COMMENT : writes
+  POST ||--o{ COMMENT : has
+  COMMENT ||--o{ COMMENT : "is answered by"
+  POST }o--o{ TOPIC : "is about"
+  PROJECT }o--o{ TOPIC : "is about"
+```
+
+## `portfolio`
+
+**Profile**: the home page text. There is always exactly one row (`id = 1`, enforced by the database). Holds the name, the large headline, job title, short introduction, about text and a photo.
+
+**Link**: social and contact links, with a label, address and position.
+
+**Topic**: a subject such as Cloud or AI, used to filter articles and projects. Has a name, a `slug` for the address and a position.
+
+**Project**
+
+| Field | Notes |
+| --- | --- |
+| `name`, `summary`, `description` | Summary up to 120 characters, description up to 1200 |
+| `stack` | List of technologies (a PostgreSQL array) |
+| `topics` | Any number of topics |
+| `status` | `live`, `open` (open source) or `building` |
+| `repo_url`, `live_url` | Both optional |
+| `position`, `published` | Order on the page, and whether it shows at all |
+
+**Post**: an article or a news item.
+
+| Field | Notes |
+| --- | --- |
+| `kind` | `article` or `news` |
+| `title`, `summary`, `body` | The body is Markdown |
+| `slug` | Made from the title when left empty, always unique |
+| `topics`, `cover` | Optional |
+| `published`, `published_at` | It shows when `published` is on and the time has come |
+| `comments_open` | Turning it off keeps old comments and refuses new ones |
+
+**Image**: a picture used inside an article. The admin panel gives the Markdown line to paste.
+
+**Message**: a message from the contact form, with a name, a contact, the text and an `is_read` mark.
+
+Every picture field also stores its width and height, so pages don't jump while loading.
+
+## `accounts`
+
+**Member**: one per user, created automatically. Name, avatar, job, city, about, website, Telegram and GitHub handles, `public` (whether the profile is visible) and `seen_at`. Profiles of admins start hidden, and so do profiles created through a provider or an email code.
+
+**Session**: one signed-in device.
+
+| Field | Notes |
+| --- | --- |
+| `key_hash` | SHA-256 of the session key. The key itself is never stored |
+| `password_mark` | Derived from the password hash, so a password change ends the session |
+| `device` | For example "Chrome, Mac" |
+| `created_at`, `seen_at` | A session ends after 60 days without a visit |
+
+**Identity**: a way to sign in besides the password: `google`, `telegram`, `github` or `email`. `subject` is the provider's own ID for the person (or the email address). One subject belongs to one user, and a user has at most one identity per provider.
+
+**EmailCode**: a six-digit code sent by email. Only its hash is stored. It lives for 10 minutes and allows five tries. `user` is empty for a sign-in and set when a member confirms their email.
+
+## `comments`
+
+**Comment**
+
+| Field | Notes |
+| --- | --- |
+| `post`, `user` | The article and the author |
+| `parent` | Set for a reply. Replies can't be replied to |
+| `text` | Up to 2000 characters. Empty means deleted, see below |
+| `hidden` | Hidden by an admin |
+| `reviewed` | A mark for admins only, separates new comments from seen ones |
+| `created_at`, `edited_at` | |
+
+A comment shows on the site when it has text, isn't hidden and its author isn't blocked.
+
+## What happens on deletion
+
+| Deleted | Result |
+| --- | --- |
+| A comment without replies | The row is removed |
+| A comment with replies | Its text and author are erased, an empty place stays so the replies keep their context |
+| An account | Its profile, avatar file, sessions, sign-in methods and comments go. Other people's replies stay |
+| An article | Its comments go with it |
+| A replaced or removed avatar | The old file is deleted from disk |

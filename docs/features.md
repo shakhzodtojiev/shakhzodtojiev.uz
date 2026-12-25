@@ -1,0 +1,77 @@
+# Features
+
+## Pages
+
+| Page | Uzbek | English |
+| --- | --- | --- |
+| Home | `/` | `/en` |
+| Articles | `/maqolalar`, `/maqolalar/<slug>` | `/en/articles`, `/en/articles/<slug>` |
+| News | `/yangiliklar`, `/yangiliklar/<slug>` | `/en/news`, `/en/news/<slug>` |
+| Projects | `/loyihalar` | `/en/projects` |
+| Sign in | `/kirish` | `/en/login` |
+| Sign up | `/royxat` | `/en/signup` |
+| Password reset | `/parol`, `/parol/<uid>/<token>` | `/en/password`, `/en/password/<uid>/<token>` |
+| Settings | `/sozlamalar` | `/en/settings` |
+| Member profile | `/profil/<username>` | `/en/members/<username>` |
+| Privacy | `/maxfiylik` | `/en/privacy` |
+
+Every page links to itself in the other language.
+
+## Home
+
+A headline, a short introduction and a photo, then the latest articles, news and projects, an about section and the contact form. Topic buttons filter the page. A topic becomes a button only when something is published under it, and the projects section disappears when no project is shown.
+
+## Articles and news
+
+- Written in Markdown: headings, lists, tables, quotes, links, pictures and code with highlighting. HTML in the text is ignored.
+- Drafts are invisible to visitors. The admin panel gives a private preview link that works for 7 days.
+- A future date publishes the post by itself at that time.
+- Each post shows its reading time, topics and up to three more posts.
+- Lists show 12 posts a page and can be filtered by topic.
+- A post without an English version still opens on the English side, in Uzbek, with a note and the right language mark for screen readers and search engines.
+
+## Projects
+
+Each project has a one-line summary, a description, its technologies, a status (running, open source, in progress) and links to the code and the live site. Every project is hidden until the owner publishes it.
+
+## Comments
+
+Comments belong to articles, not to news.
+
+- Members write comments and reply one level deep, edit and delete their own.
+- Visitors who aren't signed in get a link to sign in and come back to the same article.
+- Text supports simple Markdown: code, lists, quotes and links. Tables, footnotes, headings and embedded pictures are left out on purpose.
+- A comment shows at once, without approval. An admin can hide any comment from the site or the admin panel.
+- Deleting a comment that has replies leaves an empty place, so the replies still make sense.
+- Comments can be closed for a single article.
+
+## Accounts
+
+Anyone can sign up. A member can sign in with a password, Google, Telegram, GitHub or an email code. Methods without keys stay hidden, see [Accounts and sign-in](accounts.md).
+
+In settings a member can change:
+
+- the profile: name, job, city, about, links and whether the profile is public
+- the photo, which is cropped to a square
+- the username and email
+- the password
+- the linked sign-in methods
+- the signed-in devices, one by one or all at once
+- the account itself, which can be deleted for good
+
+## Contact form
+
+Takes a name, a way to reply and a message. Messages arrive in the admin panel. An invisible field catches simple spam bots, and one address can send 5 messages an hour.
+
+## Design
+
+- A graphite and yellow palette with a light and a dark look. The visitor picks light, dark or same as system, and the choice is kept in a cookie so the page never flashes the wrong colors.
+- Works on phones and with a keyboard, with visible focus and labels for screen readers.
+- Most pages, including sign-in and settings, work without JavaScript.
+
+## Search engines and feeds
+
+- Titles, descriptions, Open Graph pictures and links between the two languages on every public page.
+- Structured data for the person, articles and news.
+- `/sitemap.xml` lists only sections and posts that have content, `/robots.txt` points to it, and `/feed.xml` is an RSS feed of articles and news in Uzbek.
+- Account pages and member profiles are kept out of search results.

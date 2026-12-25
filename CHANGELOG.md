@@ -1,0 +1,55 @@
+# Changelog
+
+Dates are when the change reached the repository.
+
+## 2026-12-25
+
+- English documentation for the whole project. Code comments and script messages are in English too.
+- Netlify no longer builds this repository.
+- Reserved usernames can be taken by the site owner, and look taken to everyone else.
+- The last English texts in the admin panel are translated to Uzbek.
+
+## 2026-12-24
+
+**Privacy page**
+- `/maxfiylik` and `/en/privacy` explain what the site stores and how to delete it.
+- Database copies made before an update are deleted after 14 days.
+- An update also recreates the backup container, so it picks up script changes.
+
+**Google sign-in and the Uzbek admin panel**
+- Sign-in with Google, without asking for the email address.
+- More than 270 admin texts translated to Uzbek.
+- The panel's first page counts new comments and unread messages.
+
+**Comments**
+- Members write, reply to, edit and delete comments under articles.
+- Admins hide comments from the site or the panel and close comments on an article.
+
+**Accounts**
+- Sign-up, sign-in, profiles, photos and settings.
+- Sign-in with Telegram, GitHub and email codes, once their keys are set.
+- A list of signed-in devices, password reset and account deletion.
+- Member management in the admin panel.
+- `ops/kalitlar.sh` sets the sign-in keys on the server.
+
+**Admin panel address**
+- The panel moved from `/admin/` to an address set on the server.
+
+**Portfolio**
+- Articles and news in Markdown, with drafts, preview links and scheduled publishing.
+- Topics, project list, picture uploads, RSS feed and sitemap.
+- Uploaded pictures are part of the daily backup.
+
+**Design**
+- Light and dark looks with a switch, in graphite and yellow.
+
+**Server**
+- Docker Compose deployment behind nginx with HTTPS, security headers and rate limits.
+- Daily database backups kept for 14 days.
+
+**Rebuild**
+- The site rebuilt from scratch with Next.js, Django and PostgreSQL in Docker, in Uzbek and English.
+
+## 2025-07-08
+
+- First version.

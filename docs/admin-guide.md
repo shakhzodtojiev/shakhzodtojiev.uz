@@ -1,0 +1,78 @@
+# Admin guide
+
+The admin panel is in Uzbek. This guide gives the Uzbek name of each section with its English meaning.
+
+## Opening it
+
+On your own computer the panel is at http://localhost:8100/admin/. On the server its address is the `ADMIN_PATH` value in `.env`, and `/admin/` returns 404. When you are signed in to the site as an admin, the settings page links to it.
+
+Sign in with your username or email and your password. The panel has its own sign-in: being signed in on the site doesn't open the panel, and the other way round.
+
+The first page of the panel shows how many new comments and unread messages are waiting.
+
+## Sections
+
+| Section | Meaning | What you do there |
+| --- | --- | --- |
+| Bosh sahifa | Home page | Headline, introduction, about text and photo |
+| Maqola va yangiliklar | Articles and news | Write, preview and publish |
+| Loyihalar | Projects | Add projects and choose which ones show |
+| Yo'nalishlar | Topics | The filter buttons |
+| Rasmlar | Pictures | Upload pictures used inside articles |
+| Havolalar | Links | Social and contact links |
+| Xabarlar | Messages | What came through the contact form |
+| Izohlar | Comments | Review, hide and delete |
+| Foydalanuvchilar | Users | Members and admins |
+
+A change shows on the site within a minute.
+
+## Publishing an article
+
+1. Open **Maqola va yangiliklar** and add a new entry.
+2. Pick the kind: **Maqola** (article) or **Yangilik** (news).
+3. Write the title, a short summary and the text in Markdown.
+4. Save. The entry is a draft until **Saytda ko'rinsin** (show on the site) is ticked.
+5. Open the entry again and use the **Ko'rib chiqish** (preview) link to see it as visitors will. The link works for 7 days for anyone who has it.
+6. Tick **Saytda ko'rinsin** and save.
+
+- **English version:** fill in the **Inglizcha** (English) section. Without it, the English side shows the Uzbek text.
+- **Later publishing:** set a future time in **Chiqish vaqti** (publishing time).
+- **Address:** it's made from the title. Don't change it after publishing, because old links would break.
+
+### Pictures inside an article
+
+1. Upload the picture under **Rasmlar** and describe what it shows.
+2. Save, then copy the Markdown line the panel gives you.
+3. Paste it into the article where the picture belongs.
+
+Pictures can be up to 10 MB. They are scaled down to 1600 pixels and their location data is removed. Animated pictures are kept as they are.
+
+## Comments
+
+- New comments are marked as not reviewed. Reviewing is a note for you only and changes nothing on the site.
+- **Hide** a comment with the tick in the list, with the action menu, or from the site with the **Yashirish** (hide) button under it. A hidden comment can be shown again.
+- **Delete** removes the text for good.
+- To stop new comments on one article, untick **Izoh yozish ochiq** (comments open) on that article.
+- The panel never lets you edit someone else's words.
+
+## Members
+
+Open **Foydalanuvchilar** and click a username. One page holds the account, the profile, the linked sign-in methods and the signed-in devices.
+
+The action menu above the list works on everyone ticked:
+
+| Action | Result |
+| --- | --- |
+| Bloklash va saytdan chiqarish | Blocks the account and signs it out. Its profile and comments disappear until it's unblocked. Staff accounts are skipped |
+| Blokdan chiqarish | Unblocks |
+| Profilini yashirish / ko'rsatish | Hides or shows the public profile |
+| Rasmini olib tashlash | Removes the photo |
+| Hamma qurilmadan chiqarish | Signs the member out everywhere |
+
+- **Reset a password:** use the password link on the member's page. All their devices are signed out.
+- **Change a username:** edit **Login** on the member's page and save.
+- **Your own account** can't be deleted from the panel, so the site is never left without an admin.
+
+## Reserved usernames
+
+Names that could be used to pose as the owner or as support, such as `admin`, `support` and `shakhzodtojiev`, look taken to everyone. Only a superuser can take one, in the site settings or in the panel. The list is `RESERVED` in `backend/accounts/names.py`.
