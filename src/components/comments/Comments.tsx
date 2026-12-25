@@ -17,7 +17,7 @@ export async function Comments({ lang, slug, path, place }: Props) {
   const { me, data } = await getComments(slug, place);
   const threads = data?.threads ?? [];
   const canWrite = Boolean(me && data?.open);
-  const pageLink = (page: number) => `${path}${page > 1 ? `?izohlar=${page}` : ""}${COMMENTS}`;
+  const pageLink = (page: number) => `${path}${page > 1 ? `?comments=${page}` : ""}${COMMENTS}`;
 
   function comment(item: Comment, canReply: boolean) {
     if (!item.author || item.text === null) return <p className="comment-gone">{t.gone}</p>;
@@ -88,12 +88,12 @@ export async function Comments({ lang, slug, path, place }: Props) {
         {threads.length > 0 && (
           <ol className="threads">
             {threads.map((thread) => (
-              <li key={thread.id} id={`izoh-${thread.id}`} tabIndex={-1}>
+              <li key={thread.id} id={`comment-${thread.id}`} tabIndex={-1}>
                 {comment(thread, canWrite && Boolean(thread.author))}
                 {thread.replies.length > 0 && (
                   <ol className="replies" aria-label={thread.author ? t.replies(thread.author.name ?? t.noName) : t.repliesGone}>
                     {thread.replies.map((reply) => (
-                      <li key={reply.id} id={`izoh-${reply.id}`} tabIndex={-1}>
+                      <li key={reply.id} id={`comment-${reply.id}`} tabIndex={-1}>
                         {comment(reply, false)}
                       </li>
                     ))}

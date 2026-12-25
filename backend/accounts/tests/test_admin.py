@@ -37,7 +37,7 @@ class AdminTests(ApiTest):
         for query in ("", "?q=ali", "?is_active__exact=1", "?member__public__exact=1"):
             self.assertContains(self.client.get(reverse(LIST) + query), "ali@example.com")
         page = self.client.get(reverse("admin:auth_user_change", args=[self.user.pk]))
-        self.assertContains(page, "/profil/ali")
+        self.assertContains(page, "/members/ali")
         self.assertContains(page, "Mening profilim")
         self.assertEqual(self.client.get(reverse("admin:auth_user_add")).status_code, 200)
 

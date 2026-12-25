@@ -58,7 +58,7 @@ async function OtherWays({ lang, email, next }: { lang: Lang; email: boolean; ne
         </AccountForm>
       ))}
       {withEmail && (
-        <Link className="quiet" href={withNext(`${ACCOUNT[lang].login}?usul=email`, next)}>
+        <Link className="quiet" href={withNext(`${ACCOUNT[lang].login}?method=email`, next)}>
           {t.with.email}
         </Link>
       )}
@@ -68,12 +68,12 @@ async function OtherWays({ lang, email, next }: { lang: Lang; email: boolean; ne
 }
 
 export async function LoginPage({ lang, searchParams }: { lang: Lang } & Query) {
-  const { xato, usul, keyin } = await searchParams;
-  const next = safeNext(keyin);
+  const { error: code, method, next: asked } = await searchParams;
+  const next = safeNext(asked);
   if (await getMe()) redirect(next ? next + COMMENTS : ACCOUNT[lang].settings);
   const t = accountCopy[lang];
-  const byEmail = usul === "email" && (await getMethods()).email;
-  const error = typeof xato === "string" ? errorText(lang, "form", xato) : undefined;
+  const byEmail = method === "email" && (await getMethods()).email;
+  const error = typeof code === "string" ? errorText(lang, "form", code) : undefined;
   return (
     <Frame lang={lang} alternate={ACCOUNT[otherLang(lang)].login} className="entry">
       <h1>{t.login}</h1>
@@ -114,7 +114,7 @@ export async function LoginPage({ lang, searchParams }: { lang: Lang } & Query) 
 }
 
 export async function SignupPage({ lang, searchParams }: { lang: Lang } & Query) {
-  const next = safeNext((await searchParams).keyin);
+  const next = safeNext((await searchParams).next);
   if (await getMe()) redirect(next ? next + COMMENTS : ACCOUNT[lang].settings);
   const t = accountCopy[lang];
   return (

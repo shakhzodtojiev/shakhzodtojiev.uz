@@ -17,7 +17,7 @@ RESET = {
         "shakhzodtojiev.uz: parolni yangilash",
         "“{username}” hisobi uchun yangi parol qo‘yish havolasi:\n{link}\n\n"
         "Havola bir soat ishlaydi. Buni siz so‘ramagan bo‘lsangiz, xatni o‘chirib tashlang, parolingiz o‘zgarmaydi.\n",
-        "/parol/{uid}/{token}",
+        "/password/{uid}/{token}",
     ),
     "en": (
         "shakhzodtojiev.uz: reset your password",

@@ -112,7 +112,7 @@ class MemberAdmin(UserAdmin):
     def open_profile(self, user):
         if not (user.pk and user.is_active and user.member.public):
             return "Hammadan yashirin."
-        url = f"{settings.SITE_URL}/profil/{user.username}"
+        url = f"{settings.SITE_URL}/members/{user.username}"
         return format_html('<a href="{}" target="_blank">{}</a>', url, url)
 
     @admin.display(description="Izohlari")

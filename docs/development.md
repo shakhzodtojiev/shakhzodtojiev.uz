@@ -60,7 +60,7 @@ Uzbek and English sit side by side in the `*Copy.ts` files, and TypeScript refus
 
 ## Conventions
 
-- Code, comments, commit messages and docs are in English. Page addresses and texts on the Uzbek side are in Uzbek.
+- Code, comments, commit messages and docs are in English. So are page addresses, with `/en` in front on the English side. Only the texts people read are in Uzbek.
 - Comments say why, not what.
 - The API returns codes, never sentences. A new code needs its wording in both languages.
 - Colors are CSS variables with a light and a dark value, defined at the top of `src/app/globals.css`.

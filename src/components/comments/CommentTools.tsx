@@ -98,11 +98,11 @@ function Dropped({ id, onGone }: { id: number; onGone: () => void }) {
 
   useEffect(() => {
     const item = here.current?.closest("li");
-    const places = [`izoh-${id}`, item?.nextElementSibling?.id, item?.previousElementSibling?.id, COMMENTS_TITLE];
+    const places = [`comment-${id}`, item?.nextElementSibling?.id, item?.previousElementSibling?.id, COMMENTS_TITLE];
     const path = location.pathname;
     return () => {
       // After "Cancel" or a move to another page, the comment wasn't deleted.
-      if (location.pathname !== path || document.querySelector(`#izoh-${id} > .comment .comment-tools`)) return;
+      if (location.pathname !== path || document.querySelector(`#comment-${id} > .comment .comment-tools`)) return;
       gone.current();
       for (const place of places) {
         const element = place && document.getElementById(place);

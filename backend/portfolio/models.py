@@ -144,7 +144,7 @@ class Post(ImageSize):
         DISCUSSION = "discussion", "Hamjamiyat mavzusi"
 
     # Where each kind opens on the Uzbek side of the site.
-    SECTIONS = {"article": "maqolalar", "news": "yangiliklar", "discussion": "hamjamiyat"}
+    SECTIONS = {"article": "articles", "news": "news", "discussion": "community"}
     WITH_COMMENTS = [Kind.ARTICLE, Kind.DISCUSSION]
 
     kind = models.CharField("turi", max_length=10, choices=Kind, default=Kind.ARTICLE)

@@ -50,7 +50,7 @@ class CommentAdmin(admin.ModelAdmin):
     def open_page(self, comment):
         if not comment.shown:
             return "Hammadan yashirin."
-        url = f"{settings.SITE_URL}{comment.post.path}?izoh={comment.pk}#izoh-{comment.pk}"
+        url = f"{settings.SITE_URL}{comment.post.path}?comment={comment.pk}#comment-{comment.pk}"
         return format_html('<a href="{}" target="_blank">Saytda ochish</a>', url)
 
     @admin.action(description="Ko'rilgan deb belgilash", permissions=["change"])

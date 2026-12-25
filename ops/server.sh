@@ -42,7 +42,7 @@ if ! grep -q '^BACKUP_DIR=' .env; then echo "BACKUP_DIR=$PWD/backups" >> .env; f
 # The admin panel isn't at plain /admin/ but at an address that can't be guessed.
 if ! grep -q '^ADMIN_PATH=' .env; then echo "ADMIN_PATH=boshqaruv-$(openssl rand -hex 4)" >> .env; fi
 admin_path=$(sed -n 's/^ADMIN_PATH=//p' .env | tail -n 1)
-if [[ ! $admin_path =~ ^[a-z0-9-]+$ || $admin_path =~ ^(en|api|media|maqolalar|hamjamiyat|yangiliklar|loyihalar|django-static|auth|kirish|royxat|parol|sozlamalar|profil|maxfiylik)$ ]]; then
+if [[ ! $admin_path =~ ^[a-z0-9-]+$ || $admin_path =~ ^(en|api|media|django-static|auth|articles|news|community|projects|login|signup|password|settings|members|privacy|maqolalar|yangiliklar|hamjamiyat|loyihalar|kirish|royxat|parol|sozlamalar|profil|maxfiylik)$ ]]; then
   echo "ADMIN_PATH in .env is invalid: use lowercase letters, digits and hyphens, and not the name of a site page." >&2
   exit 1
 fi

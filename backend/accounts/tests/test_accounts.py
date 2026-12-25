@@ -297,7 +297,7 @@ class ResetTests(ApiTest):
         return self.call("post", "forgot/", {"login": login, "lang": "uz"})
 
     def link(self):
-        return re.search(r"/parol/([^/]+)/(\S+)", mail.outbox[-1].body).groups()
+        return re.search(r"/password/([^/]+)/(\S+)", mail.outbox[-1].body).groups()
 
     def test_answer_is_the_same_for_unknown_accounts(self):
         self.member("ali", email="ali@example.com")

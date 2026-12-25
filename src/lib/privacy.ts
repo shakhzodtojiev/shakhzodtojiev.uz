@@ -1,7 +1,7 @@
 import type { Lang } from "./copy";
 
 /** When the site starts storing something new about people, this text is updated in the same change. */
-export const PRIVACY: Record<Lang, string> = { uz: "/maxfiylik", en: "/en/privacy" };
+export const PRIVACY: Record<Lang, string> = { uz: "/privacy", en: "/en/privacy" };
 
 export const privacy: Record<Lang, { title: string; lead: string; updated: string; agree: [string, string]; text: string }> = {
   uz: {

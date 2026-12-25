@@ -13,7 +13,7 @@ async function enter({ key, new: isNew }: Entered, lang: Lang, next?: string): P
   await saveKey(key);
   const back = safeNext(next);
   if (back) redirect(back + COMMENTS);
-  redirect(ACCOUNT[lang].settings + (isNew ? "?yangi" : ""));
+  redirect(ACCOUNT[lang].settings + (isNew ? "?new" : ""));
 }
 
 export async function login(_: FormState, form: FormData): Promise<FormState> {

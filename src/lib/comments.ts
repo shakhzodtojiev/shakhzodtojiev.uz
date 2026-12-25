@@ -16,14 +16,14 @@ export type Thread = Comment & { replies: Comment[] };
 type Comments = { open: boolean; count: number; threads: Thread[]; page: number; pages: number };
 
 /** Which page to open: its number, or the one holding this comment */
-export type Place = { page?: string; izoh?: string };
+export type Place = { page?: string; comment?: string };
 
 /** The article opens even if the comments fail to load. */
-export async function getComments(slug: string, { page, izoh }: Place) {
+export async function getComments(slug: string, { page, comment }: Place) {
   try {
     const me = await getMe();
     // With an expired key, Django wouldn't return the comments either.
-    const query = new URLSearchParams({ page: String(page ?? 1), with: String(izoh ?? "") });
+    const query = new URLSearchParams({ page: String(page ?? 1), with: String(comment ?? "") });
     const { data } = await call<Comments>(`/posts/${encodeURIComponent(slug)}/comments/?${query}`, me ? {} : { key: null });
     return { me, data };
   } catch (error) {

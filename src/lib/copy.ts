@@ -4,26 +4,27 @@ export type Section = "home" | Kind | "projects";
 
 export const SITE_URL = "https://shakhzodtojiev.uz";
 
+/** The words are the same in both languages, only /en is added. next.config.ts redirects the old Uzbek addresses. */
 export const PATHS: Record<Lang, Record<Section, string>> = {
-  uz: { home: "/", article: "/maqolalar", news: "/yangiliklar", discussion: "/hamjamiyat", projects: "/loyihalar" },
+  uz: { home: "/", article: "/articles", news: "/news", discussion: "/community", projects: "/projects" },
   en: { home: "/en", article: "/en/articles", news: "/en/news", discussion: "/en/community", projects: "/en/projects" },
 };
 
 export type AccountPage = "login" | "signup" | "forgot" | "settings" | "member";
 
 export const ACCOUNT: Record<Lang, Record<AccountPage, string>> = {
-  uz: { login: "/kirish", signup: "/royxat", forgot: "/parol", settings: "/sozlamalar", member: "/profil" },
+  uz: { login: "/login", signup: "/signup", forgot: "/password", settings: "/settings", member: "/members" },
   en: { login: "/en/login", signup: "/en/signup", forgot: "/en/password", settings: "/en/settings", member: "/en/members" },
 };
 
 /** Someone who went to sign in from an article or a community topic returns there. No other address is accepted. */
 export const safeNext = (value: unknown) =>
-  typeof value === "string" && /^\/(maqolalar|hamjamiyat|en\/articles|en\/community)\/[\w-]+$/.test(value) ? value : undefined;
+  typeof value === "string" && /^(\/en)?\/(articles|community)\/[\w-]+$/.test(value) ? value : undefined;
 
-export const withNext = (path: string, next?: string) => (next ? `${path}${path.includes("?") ? "&" : "?"}keyin=${next}` : path);
+export const withNext = (path: string, next?: string) => (next ? `${path}${path.includes("?") ? "&" : "?"}next=${next}` : path);
 
-export const COMMENTS = "#izohlar";
-export const COMMENTS_TITLE = "izohlar-sarlavha";
+export const COMMENTS = "#comments";
+export const COMMENTS_TITLE = "comments-title";
 
 export const otherLang = (lang: Lang): Lang => (lang === "uz" ? "en" : "uz");
 

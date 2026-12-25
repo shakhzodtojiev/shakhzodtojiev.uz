@@ -114,7 +114,7 @@ class ReadingTests(CommentTest):
         self.assertEqual(self.read(slug="savol")["count"], 1)
         self.client.force_login(User.objects.create_superuser("boss", password=PASSWORD))
         page = self.client.get(reverse("admin:comments_comment_change", args=[comment.pk]))
-        self.assertContains(page, f"/hamjamiyat/savol?izoh={comment.pk}")
+        self.assertContains(page, f"/community/savol?comment={comment.pk}")
 
     def test_reading_is_never_throttled(self):
         full = {"allow_request": lambda *args: False, "wait": lambda self: 60}
@@ -285,7 +285,7 @@ class AdminTests(CommentTest):
         for query in ("", "?q=ali", "?q=bulut", "?hidden__exact=0", f"?user__id__exact={self.ali.pk}"):
             self.assertContains(self.client.get(reverse(LIST) + query), "Reklama matni")
         page = self.client.get(reverse("admin:comments_comment_change", args=[self.comment.pk]))
-        self.assertContains(page, f"/maqolalar/bulut?izoh={self.comment.pk}#izoh-{self.comment.pk}")
+        self.assertContains(page, f"/articles/bulut?comment={self.comment.pk}#comment-{self.comment.pk}")
         self.assertEqual(self.client.get(reverse("admin:comments_comment_add")).status_code, 403)
         self.assertContains(self.client.get(reverse("admin:auth_user_change", args=[self.ali.pk])), "1 ta izoh")
         self.assertContains(self.client.get(reverse("admin:portfolio_post_change", args=[self.post.pk])), "Izoh yozish ochiq")

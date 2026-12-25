@@ -110,7 +110,7 @@ class DiscussionTests(TestCase):
         post("Maqola")
         topic = self.topic("Qaysi bulut yaxshi?")
         self.topic("Qoralama", published=False)
-        self.assertEqual((topic.kind, topic.path), ("discussion", "/hamjamiyat/qaysi-bulut-yaxshi"))
+        self.assertEqual((topic.kind, topic.path), ("discussion", "/community/qaysi-bulut-yaxshi"))
         self.assertEqual([item["slug"] for item in self.items()], [topic.slug])
         site = self.client.get("/api/v1/site/").json()
         self.assertEqual([item["slug"] for item in site["discussions"]], [topic.slug])
@@ -150,7 +150,7 @@ class DiscussionTests(TestCase):
         self.assertNotContains(self.client.get(talks), ">Maqola</a>")
         self.assertNotContains(self.client.get(posts), "Savol")
         page = self.client.get(reverse("admin:portfolio_discussion_change", args=[topic.pk]))
-        self.assertContains(page, "/hamjamiyat/savol?preview=")
+        self.assertContains(page, "/community/savol?preview=")
         self.assertNotContains(self.client.get(reverse("admin:portfolio_post_change", args=[article.pk])), "Hamjamiyat mavzusi")
 
 
@@ -207,7 +207,7 @@ class ImageTests(TestCase):
         item = Post.objects.get(slug="admindan")
         self.assertEqual((item.published, item.cover_width), (True, 500))
         page = self.client.get(reverse("admin:portfolio_post_change", args=[item.pk]))
-        self.assertContains(page, "/yangiliklar/admindan?preview=")
+        self.assertContains(page, "/news/admindan?preview=")
         bad = SimpleUploadedFile("a.svg", b"<svg onload='alert(1)'/>", "image/svg+xml")
         page = self.client.post(reverse("admin:portfolio_image_add"), {"title": "Yomon", "cover": bad})
         self.assertEqual((page.status_code, Image.objects.count()), (200, 0))

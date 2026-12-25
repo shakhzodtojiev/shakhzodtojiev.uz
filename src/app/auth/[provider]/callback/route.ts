@@ -32,12 +32,12 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
 
   const { data, errors } = answer;
-  if (answer.status < 300 && data?.linked) redirect(`${ACCOUNT[lang].settings}?ulandi=${data.linked}`);
+  if (answer.status < 300 && data?.linked) redirect(`${ACCOUNT[lang].settings}?linked=${data.linked}`);
   if (answer.status < 300 && data?.key) {
     await saveKey(data.key);
     if (next) redirect(next + COMMENTS);
-    redirect(ACCOUNT[lang].settings + (data.new ? "?yangi" : ""));
+    redirect(ACCOUNT[lang].settings + (data.new ? "?new" : ""));
   }
   const code = errors.form ?? "provider";
-  redirect(signedIn ? `${ACCOUNT[lang].settings}?xato=${code}` : withNext(`${ACCOUNT[lang].login}?xato=${code}`, next));
+  redirect(signedIn ? `${ACCOUNT[lang].settings}?error=${code}` : withNext(`${ACCOUNT[lang].login}?error=${code}`, next));
 }

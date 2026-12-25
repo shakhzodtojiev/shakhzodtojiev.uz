@@ -101,9 +101,9 @@ export async function SettingsPage({ lang, searchParams }: Props) {
   const [query, ready] = await Promise.all([searchParams, getMethods()]);
   const profile = `${ACCOUNT[lang].member}/${me.username}`;
 
-  const linked = PROVIDERS.includes(query.ulandi as Provider) ? t.linked[query.ulandi as Provider] : undefined;
-  const error = typeof query.xato === "string" ? errorText(lang, "form", query.xato) : undefined;
-  const welcome = query.yangi !== undefined ? (me.public ? t.welcome : t.welcomeHidden) : undefined;
+  const linked = PROVIDERS.includes(query.linked as Provider) ? t.linked[query.linked as Provider] : undefined;
+  const error = typeof query.error === "string" ? errorText(lang, "form", query.error) : undefined;
+  const welcome = query.new !== undefined ? (me.public ? t.welcome : t.welcomeHidden) : undefined;
   const good = linked ?? welcome;
 
   return (

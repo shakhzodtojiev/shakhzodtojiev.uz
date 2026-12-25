@@ -5,8 +5,11 @@ Dates are when the change reached the repository.
 ## 2026-12-25
 
 **Community**
-- `/hamjamiyat` and `/en/community`: the owner opens topics, members discuss them in comments.
+- `/community` and `/en/community`: the owner opens topics, members discuss them in comments.
 - Topics have their own section in the admin panel, and a place on the home page.
+
+**Addresses**
+- Page addresses use English words in both languages: `/articles` and `/en/articles`. The old Uzbek ones redirect to them.
 
 **Also**
 - English documentation for the whole project. Code comments and script messages are in English too.
@@ -17,7 +20,7 @@ Dates are when the change reached the repository.
 ## 2026-12-24
 
 **Privacy page**
-- `/maxfiylik` and `/en/privacy` explain what the site stores and how to delete it.
+- `/privacy` and `/en/privacy` explain what the site stores and how to delete it.
 - Database copies made before an update are deleted after 14 days.
 - An update also recreates the backup container, so it picks up script changes.
 

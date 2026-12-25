@@ -13,7 +13,7 @@ import { PostList, PostMeta, postPath } from "./PostList";
 
 const SCHEMA: Record<Kind, string> = { article: "BlogPosting", news: "NewsArticle", discussion: "DiscussionForumPosting" };
 
-type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ preview?: string; izohlar?: string; izoh?: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ preview?: string; comments?: string; comment?: string }> };
 
 /** A single article, news item or community topic: six routes render it. */
 export function postRoute(kind: Kind, lang: Lang) {
@@ -53,7 +53,7 @@ export function postRoute(kind: Kind, lang: Lang) {
     const post = await find(props);
     if (post.kind !== kind) permanentRedirect(postPath(post, lang));
     const [{ profile }, { items }] = await Promise.all([getSite(lang), getPosts(kind, lang)]);
-    const { izohlar, izoh } = await props.searchParams;
+    const { comments, comment } = await props.searchParams;
     const more = items.filter(({ slug }) => slug !== post.slug).slice(0, 3);
 
     return (
@@ -99,7 +99,7 @@ export function postRoute(kind: Kind, lang: Lang) {
             </nav>
           )}
           {kind !== "news" && !post.draft && (
-            <Comments lang={lang} slug={post.slug} path={postPath(post, lang)} place={{ page: izohlar, izoh }} />
+            <Comments lang={lang} slug={post.slug} path={postPath(post, lang)} place={{ page: comments, comment }} />
           )}
           {more.length > 0 && (
             <section className="more" aria-labelledby="more">
