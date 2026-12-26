@@ -14,7 +14,7 @@ The site runs on one server with Docker, nginx and certbot. Other sites live on 
 
 nginx's file is `/etc/nginx/sites-enabled/shakhzodtojiev.uz`. It is written again from `ops/nginx.conf` on every deploy, so change it in the repo and not on the server.
 
-`my-server` in the commands below is a host name from `~/.ssh/config`.
+`my-server` in the commands below stands for your server: use its host name from `~/.ssh/config`.
 
 ## First install
 
