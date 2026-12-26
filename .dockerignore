@@ -7,4 +7,5 @@ ops
 *.md
 backups
 docs
+content
 netlify.toml

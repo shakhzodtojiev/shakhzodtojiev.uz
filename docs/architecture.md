@@ -85,9 +85,12 @@ backend/
   courses/               Courses: articles in order as lessons, with their quizzes
   locale/uz/             Uzbek translations missing from Django
 
+content/lessons/         Lessons written as files, one folder each
+
 ops/
   deploy.sh              Sends the latest commit to the server, run on a computer
   server.sh              Builds, starts and publishes the site, run on the server
+  add-lesson.sh          Publishes a lesson from content/lessons, run on the server
   kalitlar.sh            Asks for the sign-in keys and writes them to .env
   backup.sh              The loop inside the backup container
   nginx.conf             The site's nginx config

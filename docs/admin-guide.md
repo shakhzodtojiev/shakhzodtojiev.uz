@@ -83,6 +83,23 @@ A lesson is an ordinary article, with its own address and comments. A course onl
 - **One article or quiz** belongs to one lesson only.
 - **Deleting a course** keeps its articles and quizzes.
 
+### Adding a lesson from the repository
+
+A lesson can also be written as files. Each folder in `content/lessons` is one lesson, and the folder's name becomes its address:
+
+| File | What it holds |
+| --- | --- |
+| `uz.md`, `en.md` | The text in Uzbek and English |
+| `lesson.json` | The course, the place in it, topics, titles, summaries and the quiz. `*` marks the right answer in `options_uz` |
+
+On the server, in the folder with the code, this publishes the lesson and its quiz:
+
+```bash
+bash ops/add-lesson.sh build-your-own-docker-image
+```
+
+It adds everything or nothing, and it stops if the course already has a lesson in that place. After that the lesson is edited in the admin panel. A later change to the files doesn't reach the site.
+
 ## Opening a community topic
 
 1. Open **Hamjamiyat** and add a new entry, or press **Yangi mavzu ochish** (open a new topic) on the community page of the site.

@@ -1,0 +1,109 @@
+{
+  "course": "docker-from-zero",
+  "position": 2,
+  "topics": [
+    "cloud"
+  ],
+  "title_uz": "Docker, 2-dars: o‘z image’ingiz",
+  "title_en": "Docker, lesson 2: build your own image",
+  "summary_uz": "Dockerfile yozamiz, Python’dagi kichik saytdan image yig‘amiz va uni ishga tushiramiz.",
+  "summary_en": "Write a Dockerfile, build an image from a small Python site and start it.",
+  "quiz": {
+    "title_uz": "Docker, 2-dars testi",
+    "title_en": "Docker, lesson 2 quiz",
+    "summary_uz": "O‘z image’ingizni yig‘ish darsi bo‘yicha 5 ta savol.",
+    "summary_en": "5 questions about building your own image.",
+    "questions": [
+      {
+        "text_uz": "`docker build -t notes .` buyrug‘ining oxiridagi nuqta nimani bildiradi?",
+        "options_uz": [
+          "Buyruq tugaganini",
+          "*Fayllar shu papkadan olinishini",
+          "Image’ning versiyasini",
+          "Hamma image’lar yig‘ilishini"
+        ],
+        "explanation_uz": "Docker image’ga ko‘chiriladigan fayllarni va Dockerfile’ni shu papkadan qidiradi.",
+        "text_en": "What does the dot at the end of `docker build -t notes .` mean?",
+        "options_en": [
+          "The command ends there",
+          "The files are taken from this folder",
+          "The version of the image",
+          "Every image gets built"
+        ],
+        "explanation_en": "Docker looks in this folder for the Dockerfile and for the files to copy into the image."
+      },
+      {
+        "text_uz": "`app.py` ni o‘zgartirdingiz, sahifa esa eskicha turibdi. Nima qilasiz?",
+        "options_uz": [
+          "Brauzerni almashtiraman",
+          "docker start notes",
+          "docker logs notes",
+          "*Image’ni qayta yig‘ib, yangi konteyner ochaman"
+        ],
+        "explanation_uz": "Image ichida kodning eski nusxasi turibdi. Eski konteynerni qayta yoqish ham uni yangilamaydi.",
+        "text_en": "You changed `app.py`, but the page still looks the same. What do you do?",
+        "options_en": [
+          "Switch to another browser",
+          "docker start notes",
+          "docker logs notes",
+          "Build the image again and start a new container"
+        ],
+        "explanation_en": "The image still holds the old copy of the code. Starting the old container again doesn't update it either."
+      },
+      {
+        "text_uz": "`CMD` qatoridagi buyruq qachon bajariladi?",
+        "options_uz": [
+          "*Konteyner ishga tushganda",
+          "Image yig‘ilayotganda",
+          "Image internetdan yuklanganda",
+          "Konteyner o‘chirilganda"
+        ],
+        "explanation_uz": "Yig‘ish paytida RUN bajariladi, CMD esa har safar konteyner ishga tushganda.",
+        "text_en": "When does the command in the `CMD` line run?",
+        "options_en": [
+          "When a container starts",
+          "While the image is being built",
+          "When the image is downloaded",
+          "When the container is deleted"
+        ],
+        "explanation_en": "RUN happens during the build. CMD happens each time a container starts."
+      },
+      {
+        "text_uz": "Flask’ni `--host=0.0.0.0` siz ishga tushirdingiz. Port `-p` bilan ochilgan, sahifa esa ochilmaydi. Nega?",
+        "options_uz": [
+          "Flask parol so‘raydi",
+          "8000-port taqiqlangan",
+          "*Flask faqat konteyner ichidan kelgan so‘rovlarga javob beradi",
+          "Image noto‘g‘ri yig‘ilgan"
+        ],
+        "explanation_uz": "Odatda Flask 127.0.0.1 ni tinglaydi, konteyner ichida bu konteynerning o‘zi. 0.0.0.0 tashqaridan kelgan so‘rovlarni ham qabul qiladi.",
+        "text_en": "You started Flask without `--host=0.0.0.0`. The port is open with `-p`, but the page doesn't load. Why?",
+        "options_en": [
+          "Flask asks for a password",
+          "Port 8000 is not allowed",
+          "Flask answers only requests from inside the container",
+          "The image was built wrong"
+        ],
+        "explanation_en": "By default Flask listens on 127.0.0.1, and inside a container that is the container itself. 0.0.0.0 accepts requests from outside too."
+      },
+      {
+        "text_uz": "`.env` faylini nega `.dockerignore` ga yozamiz?",
+        "options_uz": [
+          "Yig‘ish shusiz ishlamaydi",
+          "Fayl hajmi juda katta",
+          "*Parollar image ichiga tushib qolmasligi uchun",
+          "Docker uni o‘qiy olmaydi"
+        ],
+        "explanation_uz": "Image’ni olgan odam ichidagi hamma faylni ko‘ra oladi, shuning uchun maxfiy narsalar unga tushmasin.",
+        "text_en": "Why do we put `.env` in `.dockerignore`?",
+        "options_en": [
+          "The build doesn't work without it",
+          "The file is too big",
+          "So that passwords don't end up in the image",
+          "Docker can't read it"
+        ],
+        "explanation_en": "Anyone who gets the image can see every file in it, so keep secrets out."
+      }
+    ]
+  }
+}
