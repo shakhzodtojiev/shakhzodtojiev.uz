@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { getSite, type Post } from "@/lib/api";
 import { copy, PATHS, SITE_URL, type Kind, type Lang } from "@/lib/copy";
 import { ContactForm } from "./ContactForm";
+import { CourseList } from "./CourseList";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { JsonLd } from "./JsonLd";
@@ -36,7 +37,7 @@ export async function Home({ lang, searchParams }: { lang: Lang; searchParams: P
   let site = await getSite(lang);
   const topic = site.topics.find(({ slug }) => slug === asked)?.slug;
   if (topic) site = await getSite(lang, topic);
-  const { profile, links, fields, topics, articles, news, discussions, quizzes, projects } = site;
+  const { profile, links, fields, topics, articles, news, discussions, courses, quizzes, projects } = site;
   const t = copy[lang];
 
   return (
@@ -82,6 +83,18 @@ export async function Home({ lang, searchParams }: { lang: Lang; searchParams: P
           <Latest kind="article" posts={articles} lang={lang} topic={topic} />
           <Latest kind="news" posts={news} lang={lang} topic={topic} />
         </div>
+
+        {courses.length > 0 && (
+          <section className="block" aria-labelledby="course">
+            <h2 id="course">{t.sections.course}</h2>
+            <CourseList courses={courses} lang={lang} />
+            {courses.length === 5 && (
+              <Link className="all" href={PATHS[lang].course}>
+                {t.all.course}
+              </Link>
+            )}
+          </section>
+        )}
 
         {discussions.length > 0 && (
           <section className="block" aria-labelledby="discussion">

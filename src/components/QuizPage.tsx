@@ -7,6 +7,7 @@ import { copy, otherLang, PATHS, SITE_URL, type Lang } from "@/lib/copy";
 import { quizCopy } from "@/lib/quizCopy";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { LessonNav, LessonPlaceLine } from "./LessonNav";
 import { Markdown } from "./Markdown";
 import { QuizForm } from "./QuizForm";
 import { quizPath } from "./QuizList";
@@ -56,6 +57,7 @@ export function quizRoute(lang: Lang) {
         <main className="reading" id="main">
           {quiz.draft && <p className="notice-bar">{t.draft}</p>}
           <header lang={quiz.lang === lang ? undefined : quiz.lang}>
+            {quiz.lesson && <LessonPlaceLine lesson={quiz.lesson} lang={lang} />}
             <h1>{quiz.title}</h1>
             {quiz.summary && <p className="reading-lead">{quiz.summary}</p>}
             <p className="meta" lang={lang}>
@@ -76,9 +78,13 @@ export function quizRoute(lang: Lang) {
             path={quiz.draft && preview ? `${path}?${new URLSearchParams({ preview })}` : path}
             questions={quiz.questions.map(({ id, text, options }) => ({ id: String(id), options, text: <Markdown text={text} /> }))}
           />
-          <p className="quiz-all">
-            <Link href={PATHS[lang].quiz}>{quizCopy[lang].all}</Link>
-          </p>
+          {quiz.lesson ? (
+            <LessonNav lesson={quiz.lesson} lang={lang} after="quiz" />
+          ) : (
+            <p className="quiz-all">
+              <Link href={PATHS[lang].quiz}>{quizCopy[lang].all}</Link>
+            </p>
+          )}
         </main>
         <div className="band">
           <Footer lang={lang} />

@@ -31,7 +31,7 @@ There are two Docker networks. `web` joins the site and Django. `data` joins Dja
 - **The site owns the words, the API owns the rules.** Django returns error codes such as `{"errors": {"username": "taken"}}`. The wording in both languages lives in `src/lib/*Copy.ts`.
 - **Forms work without JavaScript.** Sign-in, sign-up, settings, quizzes and the contact form are server actions on plain HTML forms. Replying to, editing and deleting comments needs JavaScript.
 - **The site outlives a slow or stopped backend where it can.** An article opens even if its comments fail to load, and a form reports a failure instead of crashing the page. The page content itself comes from Django and is cached for 60 seconds.
-- **An older version keeps working with a newer database.** Columns added later have database defaults and cascades run inside PostgreSQL, so most rollbacks need only the previous code.
+- **An older version keeps working with a newer database.** Columns added later have database defaults and almost all cascades run inside PostgreSQL, so most rollbacks need only the previous code.
 
 ## What a request goes through
 
@@ -72,6 +72,7 @@ src/
   lib/copy.ts            Site texts and the addresses of all pages
   lib/accountCopy.ts     Texts and error messages for accounts
   lib/commentCopy.ts     Texts and error messages for comments
+  lib/courseCopy.ts      Texts for courses and lessons
   lib/quizCopy.ts        Texts for quizzes
   lib/privacy.ts         The privacy page
 
@@ -81,6 +82,7 @@ backend/
   accounts/              Members, sessions, sign-in methods, emails, user admin
   comments/              Comments and their moderation
   quizzes/               Quizzes and their questions
+  courses/               Courses: articles in order as lessons, with their quizzes
   locale/uz/             Uzbek translations missing from Django
 
 ops/

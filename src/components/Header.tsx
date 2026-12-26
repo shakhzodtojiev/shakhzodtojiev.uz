@@ -13,7 +13,7 @@ type Props = { lang: Lang; section?: Section; alternate?: string };
 const signedIn = () => getMe().catch(() => null);
 
 export async function Header({ lang, section = "home", alternate }: Props) {
-  const [{ profile, projects, discussions, quizzes }, me] = await Promise.all([getSite(lang), signedIn()]);
+  const [{ profile, projects, discussions, courses, quizzes }, me] = await Promise.all([getSite(lang), signedIn()]);
   const t = copy[lang];
   const other = otherLang(lang);
   // The owner sees the community link before the first topic is out.
@@ -21,10 +21,11 @@ export async function Header({ lang, section = "home", alternate }: Props) {
     projects: projects.length > 0,
     article: true,
     news: true,
+    course: courses.length > 0,
     quiz: quizzes.length > 0,
     discussion: discussions.length > 0 || me?.staff,
   };
-  const sections = (["projects", "article", "news", "quiz", "discussion"] as const).filter((s) => shown[s]);
+  const sections = (["projects", "article", "news", "course", "quiz", "discussion"] as const).filter((s) => shown[s]);
 
   return (
     <header className="top">

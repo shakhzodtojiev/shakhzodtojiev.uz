@@ -15,6 +15,11 @@ erDiagram
   POST }o--o{ TOPIC : "is about"
   QUIZ ||--o{ QUESTION : has
   QUIZ }o--o{ TOPIC : "is about"
+  COURSE ||--o{ LESSON : has
+  COURSE }o--o{ TOPIC : "is about"
+  COURSE }o--o| QUIZ : "ends with"
+  LESSON |o--|| POST : "is written in"
+  LESSON |o--o| QUIZ : "is checked by"
   PROJECT }o--o{ TOPIC : "is about"
 ```
 
@@ -88,6 +93,21 @@ Every picture field also stores its width and height, so pages don't jump while 
 
 Visitors' answers and scores aren't stored.
 
+## `courses`
+
+**Course**: a title, summary, topics, address and publishing time, the same fields as a post, and an optional final `quiz`. It shows only when at least one of its lessons is published.
+
+**Lesson**
+
+| Field | Notes |
+| --- | --- |
+| `course` | The course it belongs to |
+| `post` | The article with the text. An article can be one lesson only |
+| `quiz` | Optional. A quiz can belong to one lesson only |
+| `position` | Order inside the course |
+
+These relations are kept by Django, not by PostgreSQL cascades. After a rollback to a version without courses, an article or quiz used in a lesson can be edited but not deleted.
+
 ## `comments`
 
 **Comment**
@@ -110,5 +130,7 @@ A comment shows on the site when it has text, isn't hidden and its author isn't 
 | A comment without replies | The row is removed |
 | A comment with replies | Its text and author are erased, an empty place stays so the replies keep their context |
 | An account | Its profile, avatar file, sessions, sign-in methods and comments go. Other people's replies stay |
-| An article | Its comments go with it |
+| An article | Its comments go with it, and it leaves its course |
+| A quiz | Its questions go with it. The lesson or course that used it stays, without a quiz |
+| A course | Its lessons are removed from it. The articles and quizzes stay |
 | A replaced or removed avatar | The old file is deleted from disk |

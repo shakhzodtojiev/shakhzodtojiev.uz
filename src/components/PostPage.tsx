@@ -8,6 +8,7 @@ import { Comments } from "./comments/Comments";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { JsonLd } from "./JsonLd";
+import { LessonNav, LessonPlaceLine } from "./LessonNav";
 import { Markdown } from "./Markdown";
 import { PostList, PostMeta, postPath } from "./PostList";
 
@@ -54,7 +55,8 @@ export function postRoute(kind: Kind, lang: Lang) {
     if (post.kind !== kind) permanentRedirect(postPath(post, lang));
     const [{ profile }, { items }] = await Promise.all([getSite(lang), getPosts(kind, lang)]);
     const { comments, comment } = await props.searchParams;
-    const more = items.filter(({ slug }) => slug !== post.slug).slice(0, 3);
+    // A lesson leads to the next lesson instead of other articles.
+    const more = post.lesson ? [] : items.filter(({ slug }) => slug !== post.slug).slice(0, 3);
 
     return (
       <>
@@ -77,6 +79,7 @@ export function postRoute(kind: Kind, lang: Lang) {
           {post.draft && <p className="notice-bar">{t.draft}</p>}
           <article lang={post.lang === lang ? undefined : post.lang}>
             <header>
+              {post.lesson && <LessonPlaceLine lesson={post.lesson} lang={lang} />}
               <h1>{post.title}</h1>
               {post.summary && <p className="reading-lead">{post.summary}</p>}
               <PostMeta post={post} lang={lang} />
@@ -89,6 +92,7 @@ export function postRoute(kind: Kind, lang: Lang) {
             {post.cover && <img className="cover" src={post.cover.url} width={post.cover.width} height={post.cover.height} alt="" />}
             <Markdown text={post.body} />
           </article>
+          {post.lesson && <LessonNav lesson={post.lesson} lang={lang} after="article" />}
           {post.topics.length > 0 && (
             <nav className="topics" aria-label={t.topics}>
               {post.topics.map(({ slug, name }) => (

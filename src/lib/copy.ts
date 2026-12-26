@@ -1,6 +1,6 @@
 export type Lang = "uz" | "en";
 export type Kind = "article" | "news" | "discussion";
-export type Section = "home" | Kind | "quiz" | "projects";
+export type Section = "home" | Kind | "course" | "quiz" | "projects";
 
 export const SITE_URL = "https://shakhzodtojiev.uz";
 
@@ -11,6 +11,7 @@ export const PATHS: Record<Lang, Record<Section, string>> = {
     article: "/articles",
     news: "/news",
     discussion: "/community",
+    course: "/lessons",
     quiz: "/quizzes",
     projects: "/projects",
   },
@@ -19,6 +20,7 @@ export const PATHS: Record<Lang, Record<Section, string>> = {
     article: "/en/articles",
     news: "/en/news",
     discussion: "/en/community",
+    course: "/en/lessons",
     quiz: "/en/quizzes",
     projects: "/en/projects",
   },
@@ -48,15 +50,16 @@ const uz = {
   language: "English",
   theme: "Ko‘rinish",
   themes: { system: "Tizim bo‘yicha", light: "Yorug‘", dark: "Qorong‘i" },
-  sections: { article: "Maqolalar", news: "Yangiliklar", discussion: "Hamjamiyat", quiz: "Testlar", projects: "Loyihalar" },
+  sections: { article: "Maqolalar", news: "Yangiliklar", discussion: "Hamjamiyat", course: "Darslar", quiz: "Testlar", projects: "Loyihalar" },
   empty: {
     article: "Birinchi maqola hali chiqmagan.",
     news: "Birinchi yangilik hali chiqmagan.",
     discussion: "Birinchi mavzu hali ochilmagan.",
+    course: "Birinchi kurs hali chiqmagan.",
     quiz: "Birinchi test hali chiqmagan.",
     projects: "Loyihalar hali qo‘shilmagan.",
   },
-  all: { article: "Hamma maqolalar", news: "Hamma yangiliklar", discussion: "Hamma mavzular", quiz: "Hamma testlar" },
+  all: { article: "Hamma maqolalar", news: "Hamma yangiliklar", discussion: "Hamma mavzular", course: "Hamma kurslar", quiz: "Hamma testlar" },
   more: { article: "Boshqa maqolalar", news: "Boshqa yangiliklar", discussion: "Boshqa mavzular" },
   community: "Mavzuni men ochaman, hisobi bor har kim fikrini yozishi mumkin.",
   newTopic: "Yangi mavzu ochish",
@@ -103,15 +106,16 @@ const en: typeof uz = {
   language: "O‘zbekcha",
   theme: "Appearance",
   themes: { system: "Same as system", light: "Light", dark: "Dark" },
-  sections: { article: "Articles", news: "News", discussion: "Community", quiz: "Quizzes", projects: "Projects" },
+  sections: { article: "Articles", news: "News", discussion: "Community", course: "Lessons", quiz: "Quizzes", projects: "Projects" },
   empty: {
     article: "The first article isn’t out yet.",
     news: "No news yet.",
     discussion: "No topic has been opened yet.",
+    course: "The first course isn’t out yet.",
     quiz: "The first quiz isn’t out yet.",
     projects: "No projects here yet.",
   },
-  all: { article: "All articles", news: "All news", discussion: "All topics", quiz: "All quizzes" },
+  all: { article: "All articles", news: "All news", discussion: "All topics", course: "All courses", quiz: "All quizzes" },
   more: { article: "More articles", news: "More news", discussion: "More topics" },
   community: "I open the topics, and anyone with an account can join in.",
   newTopic: "Open a new topic",

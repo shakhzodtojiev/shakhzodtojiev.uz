@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { connection } from "next/server";
+import { coursePath } from "@/components/CourseList";
 import { postPath } from "@/components/PostList";
 import { quizPath } from "@/components/QuizList";
-import { getPosts, getQuizzes, getSite } from "@/lib/api";
+import { getCourses, getPosts, getQuizzes, getSite } from "@/lib/api";
 import { PATHS, SITE_URL, type Kind, type Lang, type Section } from "@/lib/copy";
 import { PRIVACY } from "@/lib/privacy";
 
@@ -16,11 +17,12 @@ const allPosts = (kind: Kind) => every((page) => getPosts(kind, "en", undefined,
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
-  const [{ projects }, articles, news, discussions, quizzes] = await Promise.all([
+  const [{ projects }, articles, news, discussions, { items: courses }, quizzes] = await Promise.all([
     getSite("uz"),
     allPosts("article"),
     allPosts("news"),
     allPosts("discussion"),
+    getCourses("en"),
     every((page) => getQuizzes("en", undefined, page)),
   ]);
 
@@ -29,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (articles.length) sections.push("article");
   if (news.length) sections.push("news");
   if (discussions.length) sections.push("discussion");
+  if (courses.length) sections.push("course");
   if (quizzes.length) sections.push("quiz");
   if (projects.length) sections.push("projects");
 
@@ -47,6 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...sections.flatMap((section) => pair(PATHS.uz[section], PATHS.en[section])),
     ...pair(PRIVACY.uz, PRIVACY.en),
     ...[...articles, ...news, ...discussions].flatMap((post) => entry(post, (lang) => postPath(post, lang))),
+    ...courses.flatMap((course) => entry(course, (lang) => coursePath(course, lang))),
     ...quizzes.flatMap((quiz) => entry(quiz, (lang) => quizPath(quiz, lang))),
   ];
 }

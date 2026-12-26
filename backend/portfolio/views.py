@@ -12,6 +12,8 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from comments.models import Comment
+from courses.models import Course
+from courses.serializers import CourseSerializer, place
 from quizzes.models import Quiz
 from quizzes.serializers import QuizSerializer
 
@@ -63,6 +65,10 @@ class ContentView(APIView):
     def quizzes(self):
         return self.by_topic(Quiz.objects.visible().prefetch_related("topics", "questions"))
 
+    def courses(self):
+        shown = Count("lessons", filter=Q(lessons__post__in=Post.objects.visible()), distinct=True)
+        return self.by_topic(Course.objects.visible().annotate(lesson_count=shown).prefetch_related("topics"))
+
     def topic_data(self, topics):
         return TopicSerializer(topics, many=True, context=self.context).data
 
@@ -71,7 +77,8 @@ class ContentView(APIView):
         posts = Q(post__in=Post.objects.visible())
         projects = Q(project__in=Project.objects.filter(published=True))
         quizzes = Q(quiz__in=Quiz.objects.visible())
-        return Topic.objects.filter(posts | projects | quizzes).distinct()
+        courses = Q(course__in=Course.objects.visible())
+        return Topic.objects.filter(posts | projects | quizzes | courses).distinct()
 
 
 class SiteView(ContentView):
@@ -94,6 +101,7 @@ class SiteView(ContentView):
                 "articles": posts(Post.Kind.ARTICLE, 5),
                 "news": posts(Post.Kind.NEWS, 5),
                 "discussions": DiscussionSerializer(self.discussions()[:5], many=True, context=self.context).data,
+                "courses": CourseSerializer(self.courses()[:5], many=True, context=self.context).data,
                 "quizzes": QuizSerializer(self.quizzes()[:5], many=True, context=self.context).data,
                 "projects": ProjectSerializer(self.projects(), many=True, context=self.context).data,
             }
@@ -123,7 +131,13 @@ class PostView(ContentView):
         visible = Post.objects.visible().filter(pk=post.pk).exists()
         if not visible and not post.opens_with(request.query_params.get("preview", "")):
             raise NotFound
-        return Response({**FullPostSerializer(post, context=self.context).data, "draft": not visible})
+        return Response(
+            {
+                **FullPostSerializer(post, context=self.context).data,
+                "draft": not visible,
+                "lesson": place(self.context, post=post),
+            }
+        )
 
 
 class MessageCreateView(generics.CreateAPIView):

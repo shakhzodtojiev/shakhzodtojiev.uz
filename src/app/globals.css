@@ -1176,6 +1176,118 @@ main {
   font-weight: 650;
 }
 
+/* Courses and lessons */
+
+.lessons {
+  margin-top: 2.5rem;
+  counter-reset: lesson;
+}
+
+.lessons li {
+  position: relative;
+  padding-block: 1.5rem;
+  padding-left: 3.25rem;
+  border-top: 1px solid var(--line);
+  counter-increment: lesson;
+}
+
+.lessons li::before {
+  content: counter(lesson);
+  position: absolute;
+  left: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-stretch: 108%;
+  line-height: 1;
+}
+
+.lessons h3 {
+  font-size: 1.3125rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.lessons h3 a {
+  text-decoration: underline 2px transparent;
+  transition: text-decoration-color 0.15s;
+}
+
+.lessons h3 a:hover {
+  text-decoration-color: var(--yellow);
+}
+
+.lessons li > p:not(.meta) {
+  margin-top: 0.375rem;
+  color: var(--ink-soft);
+}
+
+.lesson-final {
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.lesson-final p {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+}
+
+.lesson-final .cta {
+  margin-top: 1.25rem;
+}
+
+.lesson-place {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--ink-soft);
+}
+
+.lesson-place a {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.lesson-nav {
+  margin-top: 3rem;
+}
+
+.lesson-nav ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.lesson-nav li a {
+  display: block;
+  height: 100%;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--field-edge);
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.lesson-nav li a:hover {
+  border-color: var(--ink);
+}
+
+.lesson-nav li span {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.lesson-nav li b {
+  display: block;
+  margin-top: 0.25rem;
+  font-weight: 650;
+}
+
+.lesson-next {
+  text-align: right;
+}
+
 /* Sign-in, sign-up and password reset */
 
 .entry {

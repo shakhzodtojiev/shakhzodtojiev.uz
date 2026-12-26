@@ -4,6 +4,7 @@ from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 
+from courses.serializers import place
 from portfolio.models import Topic
 from portfolio.views import PAGE_SIZE, ContentView
 
@@ -38,7 +39,13 @@ class OneQuizView(ContentView):
 class QuizView(OneQuizView):
     def get(self, request, slug):
         quiz = self.find(slug)
-        return Response({**FullQuizSerializer(quiz, context=self.context).data, "draft": self.draft})
+        return Response(
+            {
+                **FullQuizSerializer(quiz, context=self.context).data,
+                "draft": self.draft,
+                "lesson": place(self.context, quiz=quiz),
+            }
+        )
 
 
 class QuizCheckView(OneQuizView):

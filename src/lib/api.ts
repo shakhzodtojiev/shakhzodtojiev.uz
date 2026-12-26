@@ -43,8 +43,43 @@ export type QuizItem = {
   published_at: string;
 };
 
+export type CourseItem = {
+  slug: string;
+  title: string;
+  summary: string;
+  topics: Topic[];
+  /** How many lessons are out */
+  lessons: number;
+  lang: Lang;
+  published_at: string;
+};
+
+export type EntryLink = { slug: string; title: string; lang: Lang };
+
+export type Course = Omit<CourseItem, "lessons"> & {
+  draft: boolean;
+  quiz: EntryLink | null;
+  lessons: (EntryLink & { summary: string; minutes: number; draft: boolean; quiz: EntryLink | null })[];
+};
+
+/** Where an article or a quiz stands in its course */
+export type LessonPlace = {
+  course: EntryLink;
+  number: number;
+  total: number;
+  article: EntryLink;
+  previous: EntryLink | null;
+  next: EntryLink | null;
+  quiz: EntryLink | null;
+  final: EntryLink | null;
+};
+
 /** The right answers aren't here: they come only after the quiz is handed in. */
-export type Quiz = Omit<QuizItem, "questions"> & { draft: boolean; questions: { id: number; text: string; options: string[] }[] };
+export type Quiz = Omit<QuizItem, "questions"> & {
+  draft: boolean;
+  lesson: LessonPlace | null;
+  questions: { id: number; text: string; options: string[] }[];
+};
 export type QuizPage = { items: QuizItem[]; topics: Topic[]; page: number; pages: number };
 export type QuizResult = {
   score: number;
@@ -52,7 +87,7 @@ export type QuizResult = {
   questions: { id: number; correct: number; explanation: string }[];
 };
 
-export type FullPost = Post & { body: string; updated_at: string; draft: boolean };
+export type FullPost = Post & { body: string; updated_at: string; draft: boolean; lesson: LessonPlace | null };
 export type PostPage = { items: Post[]; topics: Topic[]; page: number; pages: number };
 
 export type Site = {
@@ -65,6 +100,7 @@ export type Site = {
   articles: Post[];
   news: Post[];
   discussions: Post[];
+  courses: CourseItem[];
   quizzes: QuizItem[];
   projects: Project[];
 };
@@ -90,7 +126,9 @@ export const getPosts = (kind: Kind, lang: Lang, topic?: string, page?: string) 
 export const getQuizzes = (lang: Lang, topic?: string, page?: string) =>
   read<QuizPage>(url("/quizzes/", { lang, topic, page }));
 
-/** One article or quiz. A draft is never cached, so the owner sees every change at once. */
+export const getCourses = (lang: Lang) => read<{ items: CourseItem[] }>(url("/courses/", { lang }));
+
+/** One article, quiz or course. A draft is never cached, so the owner sees every change at once. */
 async function one<T>(address: string, preview?: string): Promise<T | null> {
   const response = await fetch(address, preview ? { cache: "no-store" } : { next: { revalidate: 60 } });
   if (response.status === 404) return null;
@@ -103,6 +141,9 @@ export const getPost = (slug: string, lang: Lang, preview?: string) =>
 
 export const getQuiz = (slug: string, lang: Lang, preview?: string) =>
   one<Quiz>(url(`/quizzes/${encodeURIComponent(slug)}/`, { lang, preview }), preview);
+
+export const getCourse = (slug: string, lang: Lang, preview?: string) =>
+  one<Course>(url(`/courses/${encodeURIComponent(slug)}/`, { lang, preview }), preview);
 
 /** The result, or the numbers of the questions left unanswered. */
 export async function checkQuiz(

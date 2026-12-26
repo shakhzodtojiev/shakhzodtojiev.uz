@@ -2,6 +2,13 @@
 
 Dates are when the change reached the repository.
 
+## 2026-12-27
+
+**Lessons**
+- `/lessons` and `/en/lessons`: courses made of articles in a set order. A lesson shows its place in the course, its quiz and the way to the next lesson.
+- A lesson's quiz leads back to the lesson and on to the next one. A course can end with a final quiz.
+- The owner puts a course together on one page of the admin panel. The section shows on the site once a course has a published lesson.
+
 ## 2026-12-26
 
 **Quizzes**

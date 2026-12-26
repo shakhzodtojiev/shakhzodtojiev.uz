@@ -17,6 +17,7 @@ The first page of the panel shows how many new comments and unread messages are 
 | Bosh sahifa | Home page | Headline, introduction, about text and photo |
 | Maqola va yangiliklar | Articles and news | Write, preview and publish |
 | Hamjamiyat | Community | Open topics for discussion |
+| Kurslar | Courses | Put articles in order as lessons |
 | Testlar | Quizzes | Write quizzes for visitors |
 | Loyihalar | Projects | Add projects and choose which ones show |
 | Yo'nalishlar | Topics | The filter buttons |
@@ -67,6 +68,20 @@ Pictures can be up to 10 MB. They are scaled down to 1600 pixels and their locat
 
 - **English version:** translate the title and every question. The answers go in the same order, without `*`. Until everything is translated, the English side says the quiz is in Uzbek.
 - **A quiz without questions** doesn't show on the site, even when it's ticked.
+
+## Making a course
+
+A lesson is an ordinary article, with its own address and comments. A course only puts articles in order.
+
+1. Write the lessons as articles, and their quizzes under **Testlar**.
+2. Open **Kurslar** and add a new entry. Write the title and a short summary.
+3. Under **Darslar** (lessons), pick an article on each line, and its quiz if it has one. Lessons follow the **Tartib** (order) number.
+4. Save, look at the course with the **Ko'rib chiqish** (preview) link, then tick **Saytda ko'rinsin** and save.
+
+- **Lessons that aren't out yet** can already be in the course. Visitors see each one when its article is published.
+- **Yakuniy test** (final quiz) is offered after the last lesson that is out, so fill it in when all lessons are published.
+- **One article or quiz** belongs to one lesson only.
+- **Deleting a course** keeps its articles and quizzes.
 
 ## Opening a community topic
 

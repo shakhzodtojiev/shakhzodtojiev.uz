@@ -28,9 +28,9 @@ Base address: `http://django:8000/api/v1` inside Docker, `http://localhost:8100/
 
 ### `GET /site/`
 
-Everything the home page needs. Optional `topic=<slug>` filters articles, news, discussions, quizzes and projects.
+Everything the home page needs. Optional `topic=<slug>` filters articles, news, discussions, courses, quizzes and projects.
 
-Returns `profile`, `links`, `fields` (all topics), `topics` (only those with something published), up to 5 `articles`, up to 5 `news`, up to 5 `discussions`, up to 5 `quizzes`, and all published `projects`.
+Returns `profile`, `links`, `fields` (all topics), `topics` (only those with something published), up to 5 `articles`, up to 5 `news`, up to 5 `discussions`, up to 5 `courses`, up to 5 `quizzes`, and all published `projects`.
 
 ### `GET /posts/`
 
@@ -42,19 +42,29 @@ Each item has `slug`, `kind`, `title`, `summary`, `cover`, `topics`, `minutes` (
 
 One post with its `body` (Markdown), `updated_at` and `draft`. A draft or a scheduled post returns 404 unless `preview=<token>` is given. The admin panel makes these tokens, and they work for 7 days.
 
+`lesson` is `null`, or the article's place in its course: `course`, `number`, `total`, `article`, `previous`, `next`, `quiz` and `final` (the final quiz, only on the last lesson). Each link in it has `slug`, `title` and `lang`.
+
 ### `GET /quizzes/`
 
 A page of 12 quizzes. Parameters: `topic`, `page`. Returns `items`, `topics`, `page`, `pages`. Each item has `slug`, `title`, `summary`, `topics`, `questions` (how many), `lang` and `published_at`.
 
 ### `GET /quizzes/<slug>/`
 
-One quiz. `questions` is a list of `id`, `text` (Markdown) and `options`. It says nothing about which option is right. Drafts open with `preview=<token>`, as posts do.
+One quiz. `questions` is a list of `id`, `text` (Markdown) and `options`. It says nothing about which option is right. Drafts open with `preview=<token>`, as posts do. `lesson` is the same as in a post, for a quiz that belongs to a lesson.
 
 ### `POST /quizzes/<slug>/check/`
 
 Body: `{"answers": {"<question id>": <place of the option, from 0>}}`. Returns `score`, `total` and, for each question, `id`, `correct` and `explanation`. Nothing is stored.
 
 When a question has no valid answer, it returns 400 with `{"errors": {"<question id>": "missing"}}` and gives no right answers away.
+
+### `GET /courses/`
+
+Every published course that has at least one published lesson, in `items`. Each has `slug`, `title`, `summary`, `topics`, `lessons` (how many are out), `lang` and `published_at`.
+
+### `GET /courses/<slug>/`
+
+One course. `lessons` is a list in order, with `slug`, `title`, `summary`, `minutes`, `lang`, `draft` and `quiz`. `quiz` on the course itself is the final quiz. Drafts open with `preview=<token>` and list their unpublished lessons too.
 
 ### `POST /messages/`
 
