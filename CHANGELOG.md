@@ -8,7 +8,7 @@ Dates are when the change reached the repository.
 - `/open-source` and `/en/open-source`: a page for each program, with what it does, which paid programs it takes the place of, tested installation steps, a quiz and a place for a video lesson.
 - The owner adds programs in the admin panel, or as files in `content/open-source` with `ops/add-program.sh`. The section shows on the site once the first program is published.
 - A quiz that belongs to a program leads back to it.
-- The first page is about Nextcloud.
+- The first pages are about Nextcloud and Vaultwarden.
 
 **Lessons**
 - `/lessons` and `/en/lessons`: courses made of articles in a set order. A lesson shows its place in the course, its quiz and the way to the next lesson.

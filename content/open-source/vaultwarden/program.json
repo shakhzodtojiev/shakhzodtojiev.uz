@@ -1,0 +1,110 @@
+{
+  "title_uz": "Vaultwarden",
+  "title_en": "Vaultwarden",
+  "summary_uz": "Parollaringiz uchun o‘z omboringiz: har bir saytga boshqa kuchli parol, siz esa bittasini eslab qolasiz.",
+  "summary_en": "Your own vault for passwords: a different strong one for every site, and you remember just one.",
+  "replaces": "1Password, LastPass, Dashlane",
+  "license": "AGPL-3.0",
+  "repo_url": "https://github.com/dani-garcia/vaultwarden",
+  "tested_version": "1.38.0",
+  "tested_at": "2026-12-27",
+  "topics": ["cloud"],
+  "quiz": {
+    "title_uz": "Vaultwarden testi",
+    "title_en": "Vaultwarden quiz",
+    "summary_uz": "Parollarni o‘z serveringizda saqlash haqida 5 ta savol.",
+    "summary_en": "5 questions about keeping passwords on your own server.",
+    "questions": [
+      {
+        "text_uz": "Asosiy parolingizni unutdingiz. Nima bo‘ladi?",
+        "options_uz": [
+          "Vaultwarden yangisini emailga yuboradi",
+          "Server egasi uni bazadan o‘qib beradi",
+          "*Ombor ochilmaydi, parolni tiklab bo‘lmaydi",
+          "Bitwarden kompaniyasi tiklab beradi"
+        ],
+        "explanation_uz": "Ombor shu parol bilan shifrlangan. Shuning uchun uni qog‘ozga yozib, ishonchli joyda saqlang.",
+        "text_en": "You forgot your master password. What happens?",
+        "options_en": [
+          "Vaultwarden emails you a new one",
+          "The owner of the server reads it from the database",
+          "The vault doesn't open, and the password can't be recovered",
+          "The Bitwarden company recovers it"
+        ],
+        "explanation_en": "The vault is encrypted with that password. So write it on paper and keep it in a safe place."
+      },
+      {
+        "text_uz": "Compose faylida `caddy` nima uchun kerak?",
+        "options_uz": [
+          "*HTTPS’ni ta’minlaydi, usiz hisob ochib bo‘lmaydi",
+          "Parollarni saqlaydi",
+          "Kuchli parol yasaydi",
+          "Zaxira nusxa oladi"
+        ],
+        "explanation_uz": "Vaultwarden `http://` manzilda hisob ochishga ruxsat bermaydi, hatto o‘z kompyuteringizda ham.",
+        "text_en": "What is `caddy` for in the Compose file?",
+        "options_en": [
+          "It provides HTTPS, and you can't create an account without it",
+          "It stores the passwords",
+          "It makes strong passwords",
+          "It makes the backups"
+        ],
+        "explanation_en": "Vaultwarden doesn't let you create an account at an `http://` address, not even on your own computer."
+      },
+      {
+        "text_uz": "Serverda hamma o‘z hisobini ochib bo‘ldi. Endi nima qilasiz?",
+        "options_uz": [
+          "Hech narsa, hammasi tayyor",
+          "docker compose down -v ni bajarasiz",
+          "ADDRESS ni localhost ga qaytarasiz",
+          "*SIGNUPS=false qilib, qayta ishga tushirasiz"
+        ],
+        "explanation_uz": "Aks holda manzilni topgan begona odam ham serveringizda hisob ochib oladi.",
+        "text_en": "Everyone has made their account on the server. What do you do now?",
+        "options_en": [
+          "Nothing, it's all done",
+          "Run docker compose down -v",
+          "Set ADDRESS back to localhost",
+          "Set SIGNUPS=false and start it again"
+        ],
+        "explanation_en": "Otherwise a stranger who finds the address can make an account on your server too."
+      },
+      {
+        "text_uz": "Notanish saytda brauzer “ulanish xavfsiz emas” deb ogohlantirdi. Nima qilasiz?",
+        "options_uz": [
+          "“Advanced” orqali davom etasiz, localhost’da ham shunday qilgan edik",
+          "*Davom etmaysiz va parol yozmaysiz",
+          "Parolni tezroq yozib, sahifani yopasiz",
+          "Boshqa brauzerda ochib, parolni o‘sha yerda yozasiz"
+        ],
+        "explanation_uz": "O‘z kompyuteringizda sertifikatni Caddy yasagan edi, sababi ma’lum. Boshqa saytda bu kimdir o‘rtaga tushganining belgisi bo‘lishi mumkin.",
+        "text_en": "An unfamiliar site makes the browser warn that the connection isn't private. What do you do?",
+        "options_en": [
+          "Go on through “Advanced”, as we did on localhost",
+          "Don't go on and don't type a password",
+          "Type the password quickly and close the page",
+          "Open it in another browser and type the password there"
+        ],
+        "explanation_en": "On your own computer the certificate was made by Caddy, so the reason was known. On another site it can mean that someone is in the middle."
+      },
+      {
+        "text_uz": "Nega har bir saytga boshqa parol qo‘yish kerak?",
+        "options_uz": [
+          "Saytlar bir xil parolni qabul qilmaydi",
+          "Shunda sayt tezroq ochiladi",
+          "*Bitta sayt buzilsa, qolgan hisoblaringizga o‘sha parol to‘g‘ri kelmaydi",
+          "Parol menejeri bitta parolni saqlay olmaydi"
+        ],
+        "explanation_uz": "O‘g‘irlangan login va parol boshqa saytlarda ham sinab ko‘riladi. Parol har joyda boshqa bo‘lsa, bu ish bermaydi.",
+        "text_en": "Why should every site have a different password?",
+        "options_en": [
+          "Sites don't accept the same password",
+          "It makes the site open faster",
+          "If one site is broken into, that password doesn't fit your other accounts",
+          "A password manager can't keep just one password"
+        ],
+        "explanation_en": "Stolen logins and passwords are tried on other sites as well. When each site has its own, that doesn't work."
+      }
+    ]
+  }
+}

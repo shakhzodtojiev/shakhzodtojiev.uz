@@ -108,7 +108,7 @@ Write `caddy-data:` in the `volumes` list at the end and run `docker compose up 
 
 ### Backups
 
-A backup has two parts: the database and the files. To keep them in step, first put Nextcloud into maintenance mode:
+A backup has two parts: the database and the files. To keep them in step, first put Nextcloud into maintenance mode. The commands are for a Linux or macOS terminal, on Windows run them inside WSL:
 
 ```bash
 docker compose exec -u www-data app php occ maintenance:mode --on

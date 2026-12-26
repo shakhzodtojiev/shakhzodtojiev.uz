@@ -108,7 +108,7 @@ Oxiridagi `volumes` ro‘yxatiga `caddy-data:` qatorini yozing va `docker compos
 
 ### Zaxira nusxa
 
-Nusxa ikki qismdan iborat: baza va fayllar. Ular bir-biriga mos bo‘lishi uchun avval Nextcloud’ni texnik holatga o‘tkazamiz:
+Nusxa ikki qismdan iborat: baza va fayllar. Ular bir-biriga mos bo‘lishi uchun avval Nextcloud’ni texnik holatga o‘tkazamiz. Buyruqlar Linux va macOS terminali uchun, Windows’da ularni WSL ichida bajaring:
 
 ```bash
 docker compose exec -u www-data app php occ maintenance:mode --on
