@@ -188,5 +188,95 @@
     "text_uz": "Tadbir xaritasini tahrirlashda Tab bosilsa, kursor keyingi maydonga o‘tmay qoladi. JavaScript va brauzerda sinash kerak, savolni o‘zbekcha bersa bo‘ladi.",
     "title_en": "Fix the focus that gets lost when working with the keyboard",
     "text_en": "When you edit an event map, pressing Tab doesn’t take you to the next field. It takes JavaScript and testing in a browser, and you can ask questions in Uzbek."
+  },
+  {
+    "kind": "translation",
+    "project": "Atrium",
+    "url": "https://github.com/AlveBy/atrium/issues/16",
+    "easy": true,
+    "title_uz": "Atrium boshqaruv panelining o‘zbekchasini tekshiring",
+    "text_uz": "Atrium bir nechta ko‘p tilli saytni bitta paneldan boshqaradi. O‘zbekcha matni mashina tarjimasi. Bir yoki ikki faylni tabiiy tilga keltirsangiz ham qabul qilinadi.",
+    "title_en": "Review the Uzbek texts of the Atrium admin panel",
+    "text_en": "Atrium runs many multilingual sites from one panel. Its Uzbek texts are a machine translation. Making one or two files read naturally is already welcome."
+  },
+  {
+    "kind": "translation",
+    "project": "AURA Switcher",
+    "url": "https://github.com/klbk/aura-switcher-app/issues/6",
+    "easy": true,
+    "title_uz": "AURA Switcher menyusining o‘zbekchasini o‘qib chiqing",
+    "text_uz": "Noto‘g‘ri klaviatura tilida yozilgan matnni tuzatadigan dastur. Ro‘yxatdan o‘zbek tilini ochib, g‘alati gaplarni GitHub’ning o‘zida to‘g‘rilaysiz. 10–15 daqiqalik ish.",
+    "title_en": "Proofread the Uzbek menu of AURA Switcher",
+    "text_en": "This program fixes text typed in the wrong keyboard layout. Open Uzbek in the list and correct odd phrases right on GitHub. It takes 10 to 15 minutes."
+  },
+  {
+    "kind": "translation",
+    "project": "NotepadRR",
+    "url": "https://github.com/0xymg/notepadrr/issues/22",
+    "easy": true,
+    "title_uz": "NotepadRR matn muharririning 12 ta so‘zini tarjima qiling",
+    "text_uz": "NotepadRR Mac va Linux uchun matn muharriri. Namunadagi 12 qatorni o‘zbekchaga o‘girasiz, dasturlash bilish shart emas. Avval izohda o‘zbek tilini olganingizni yozing.",
+    "title_en": "Translate 12 labels of the NotepadRR text editor",
+    "text_en": "NotepadRR is a text editor for Mac and Linux. You translate 12 rows of a sample into Uzbek, no programming needed. First say in a comment that you are taking Uzbek."
+  },
+  {
+    "kind": "translation",
+    "project": "Multi-Model Orchestra",
+    "url": "https://github.com/yatuk/multi-model-orchestra/issues/5",
+    "easy": true,
+    "title_uz": "Tanishuv sahifasining o‘zbekchasini tekshirib bering",
+    "text_uz": "Multi-Model Orchestra dasturlash ishini bir nechta sun’iy intellekt modeliga bo‘lib beradi. O‘zbekcha README faylini model tarjima qilgan, uni o‘zbek tilida gapiradigan odam o‘qib chiqishi kerak.",
+    "title_en": "Check the Uzbek version of a README",
+    "text_en": "Multi-Model Orchestra splits coding work between several AI models. A model translated its Uzbek README, and an Uzbek speaker needs to read it through."
+  },
+  {
+    "kind": "translation",
+    "project": "Hadistweb",
+    "url": "https://github.com/udienz/hadistweb/issues/41",
+    "easy": true,
+    "title_uz": "Hadis o‘qish saytining o‘zbekcha tugmalarini tekshiring",
+    "text_uz": "Hadistweb’da hadislar arabcha matni va tarjimasi bilan o‘qiladi. Sayt tugmalari va menyusining o‘zbekchasini sun’iy intellekt yozgan, hali hech kim tekshirmagan. Bir nechta xatoni topsangiz ham foyda.",
+    "title_en": "Check the Uzbek buttons of a hadith reading site",
+    "text_en": "Hadistweb shows hadiths in Arabic with translations. AI wrote the Uzbek texts of its buttons and menu, and nobody has checked them yet. Finding even a few mistakes helps."
+  },
+  {
+    "kind": "translation",
+    "project": "Craftrix Game Kit",
+    "url": "https://github.com/Feruzbek1619/craftrix-game-kit/issues/4",
+    "easy": true,
+    "title_uz": "O‘yinlardagi halol reklama haqidagi qo‘llanmani tarjima qiling",
+    "text_uz": "Craftrix Game Kit kichik jamoalarga telefon o‘yinlarini chiqarishga yordam beradi. Bitta qo‘llanmani lotin yozuvida o‘zbekchaga o‘girasiz. Bir qismini tarjima qilsangiz ham qabul qilinadi.",
+    "title_en": "Translate a guide on fair ads in games",
+    "text_en": "Craftrix Game Kit helps small teams release mobile games. You translate one guide into Uzbek in Latin script. A partial translation is accepted too."
+  },
+  {
+    "kind": "translation",
+    "project": "Trustwork",
+    "url": "https://github.com/Contribuda/trustwork/issues/31",
+    "easy": false,
+    "title_uz": "Qurilish sohasi platformasining o‘zbekchasini tekshiring",
+    "text_uz": "Trustwork qurilish sohasidagi yangilik, tadbir va hamkorlarni bir joyga yig‘adi. O‘zbekcha matnini, ayniqsa qurilish atamalarini, sohani biladigan odam ko‘rib chiqishi kerak.",
+    "title_en": "Review the Uzbek texts of a construction platform",
+    "text_en": "Trustwork gathers news, events and partners in construction. Someone who knows the field needs to review its Uzbek texts, above all the building terms."
+  },
+  {
+    "kind": "text",
+    "project": "Alifbo",
+    "url": "https://github.com/azakapro/alifbo/issues/12",
+    "easy": false,
+    "title_uz": "Kirillcha matnning to‘g‘ri lotinchasini yozib bering",
+    "text_uz": "Alifbo o‘zbekcha matnni kirill, amaldagi lotin va yangi lotin yozuvi orasida o‘giradi. Uni sinash uchun ochiq manbadan olingan haqiqiy matn va uning to‘g‘ri yozilishi kerak.",
+    "title_en": "Write the correct Latin spelling of a Cyrillic text",
+    "text_en": "Alifbo converts Uzbek text between Cyrillic, the current Latin and the new Latin script. To test it, the project needs real paragraphs from open sources with their correct spelling."
+  },
+  {
+    "kind": "code",
+    "project": "UzTraffic",
+    "url": "https://github.com/Behruzbek007/uztraffic/issues/85",
+    "easy": false,
+    "title_uz": "Telegramda ulashilgan havolaga sarlavha va rasm qo‘shing",
+    "text_uz": "Svetoforlarni sinaydigan loyihaning boshqaruv sahifasi ulashilganda matn ham, rasm ham chiqmaydi. HTML’ga bir nechta teg qo‘shiladi, savolni o‘zbekcha bersa bo‘ladi.",
+    "title_en": "Add a title and an image to a shared link",
+    "text_en": "When the dashboard of this traffic light project is shared, neither text nor an image shows. You add a few HTML tags, and you can ask questions in Uzbek."
   }
 ]

@@ -5,7 +5,7 @@ Dates are when the change reached the repository.
 ## 2026-12-27
 
 **Contributing**
-- `/contribute` and `/en/contribute`: open tasks in other people's open source projects for someone who knows Uzbek, with a filter by kind. The first list has 19.
+- `/contribute` and `/en/contribute`: open tasks in other people's open source projects for someone who knows Uzbek, with a filter by kind. The list has 28.
 - A new `tasks` container asks GitHub four times a day whether they are still open, and collects new ones for the owner to look through.
 - A guide to the first contribution, with a quiz. Articles can now be published from `content/articles` with `ops/add-article.sh`.
 - Readers can write a page about a program: `CONTRIBUTING.md`, a template in `content/open-source/_template`, issue and pull request forms. The writer's name shows on the page, and GitHub checks the files on every pull request.
