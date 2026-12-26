@@ -3,11 +3,12 @@ name = "shakhzodtojiev-backend"
 version = "0.1.0"
 description = "shakhzodtojiev.uz: API and admin panel"
 requires-python = ">=3.13"
+license = "MIT"
 dependencies = [
     "django>=6.1,<6.2",
     "djangorestframework>=3.18,<3.19",
     "gunicorn>=27,<28",
-    "pillow>=12,<13",
+    "pillow>=13,<14",
     "pyjwt[crypto]>=2.10,<3",
     "psycopg[binary]>=3.3,<4",
     "whitenoise>=6.12,<7",
