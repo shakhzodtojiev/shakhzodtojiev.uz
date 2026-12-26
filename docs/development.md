@@ -31,6 +31,8 @@ pnpm build
 
 There are 135 backend tests. They cover sign-up and sign-in, sessions, providers (with signed test tokens), email codes, comments, publishing, the community, pictures and the admin panel. They need the database container, and no test reaches the internet.
 
+GitHub runs the same checks on every push to `master` and on every pull request, see `.github/workflows/checks.yml`. It builds the server's own Docker images, runs the backend tests, looks for missing migrations and opens the main pages. The run makes its own random passwords and needs no secrets. A failed run doesn't touch the live site, because deploying is always a separate step.
+
 ## Branches and commits
 
 There is one branch, `master`, and all work goes to it. A push doesn't deploy anything, see [Deployment](deployment.md#updating).

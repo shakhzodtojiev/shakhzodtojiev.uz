@@ -1,0 +1,55 @@
+name: Checks
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push makes the older run pointless.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Random values for this run only. The server's own .env never comes here.
+      - name: Create .env
+        run: |
+          {
+            echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)"
+            echo "DJANGO_SECRET_KEY=$(openssl rand -hex 50)"
+            echo "DJANGO_SECURE_COOKIES=0"
+          } > .env
+
+      # The same images as on the server. The site's build checks the types too.
+      - name: Build
+        run: docker compose build
+
+      - name: Start
+        run: docker compose up -d --wait
+
+      - name: Backend tests
+        run: docker compose exec -T django python manage.py test
+
+      - name: No missing migrations
+        run: docker compose exec -T django python manage.py makemigrations --check --dry-run
+
+      - name: Pages open
+        run: |
+          for page in / /en /articles /en/community /login /privacy /feed.xml /sitemap.xml; do
+            curl -fsS -o /dev/null -w "%{http_code} $page\n" "http://127.0.0.1:3100$page"
+          done
+
+      - name: Logs
+        if: failure()
+        run: docker compose logs --tail 100

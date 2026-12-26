@@ -7,6 +7,7 @@ Dates are when the change reached the repository.
 - Pillow, the picture library, moved from 12.3 to 13.0. The older version has a memory flaw (CVE-2026-112403) that a crafted JPEG uploaded as a profile picture could reach.
 - The code is under the MIT License. The owner's photo and texts are not.
 - Deployment commands use a neutral server name.
+- GitHub builds the project and runs the tests on every push and pull request.
 
 ## 2026-12-25
 
