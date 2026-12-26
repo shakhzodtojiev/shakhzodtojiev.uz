@@ -1,0 +1,109 @@
+{
+  "course": "docker-from-zero",
+  "position": 3,
+  "topics": [
+    "cloud"
+  ],
+  "title_uz": "Docker, 3-dars: ma’lumotni saqlab qolish",
+  "title_en": "Docker, lesson 3: keep your data",
+  "summary_uz": "Volume ulaymiz: konteyner o‘chsa ham eslatmalar joyida qoladi. Kod yozish uchun esa o‘z papkamizni ulaymiz.",
+  "summary_en": "Attach a volume, so the notes stay when the container is deleted, and your own folder for writing code.",
+  "quiz": {
+    "title_uz": "Docker, 3-dars testi",
+    "title_en": "Docker, lesson 3 quiz",
+    "summary_uz": "Volume va bind mount bo‘yicha 5 ta savol.",
+    "summary_en": "5 questions about volumes and bind mounts.",
+    "questions": [
+      {
+        "text_uz": "Volume ulanmagan konteynerni `docker rm` bilan o‘chirdingiz. Uning ichiga yozilgan fayl nima bo‘ladi?",
+        "options_uz": [
+          "Image ichiga ko‘chadi",
+          "Kompyuterdagi joriy papkaga saqlanadi",
+          "*Konteyner bilan birga o‘chib ketadi",
+          "Keyingi konteynerda yana paydo bo‘ladi"
+        ],
+        "explanation_uz": "Har bir konteynerning o‘z fayl tizimi bor va u konteyner bilan birga o‘chadi.",
+        "text_en": "You deleted a container that had no volume with `docker rm`. What happens to a file written inside it?",
+        "options_en": [
+          "It moves into the image",
+          "It is saved to the current folder on your computer",
+          "It is deleted with the container",
+          "It appears again in the next container"
+        ],
+        "explanation_en": "Every container has its own file system, and it is deleted with the container."
+      },
+      {
+        "text_uz": "`-v notes-data:/app/data` yozuvidagi `notes-data` nima?",
+        "options_uz": [
+          "*Volume’ning nomi",
+          "Konteynerning nomi",
+          "Konteyner ichidagi papka",
+          "Image’ning nomi"
+        ],
+        "explanation_uz": "Chapda volume’ning nomi, o‘ngda u konteyner ichida qaysi papka bo‘lib ko‘rinishi yoziladi.",
+        "text_en": "What is `notes-data` in `-v notes-data:/app/data`?",
+        "options_en": [
+          "The name of the volume",
+          "The name of the container",
+          "A folder inside the container",
+          "The name of the image"
+        ],
+        "explanation_en": "The left side is the name of the volume, the right side is the folder it appears as inside the container."
+      },
+      {
+        "text_uz": "Kod yozyapsiz va har bir o‘zgarish darhol ko‘rinishini xohlaysiz. Nima ulaysiz?",
+        "options_uz": [
+          "Yangi nomli volume",
+          "Ikkinchi port",
+          "Boshqa image",
+          "*Kod turgan papkani, ya’ni bind mount"
+        ],
+        "explanation_uz": "Bind mount’da konteyner image’dagi nusxani emas, kompyuteringizdagi fayllarning o‘zini ko‘radi.",
+        "text_en": "You are writing code and want to see every change right away. What do you attach?",
+        "options_en": [
+          "A volume with a new name",
+          "A second port",
+          "Another image",
+          "The folder with the code, as a bind mount"
+        ],
+        "explanation_en": "With a bind mount the container sees the files on your computer, not the copy in the image."
+      },
+      {
+        "text_uz": "Konteynerni `-v note-data:/app/data` bilan ochdingiz, volume’ning asl nomi esa `notes-data` edi. Nima bo‘ladi?",
+        "options_uz": [
+          "Docker xato berib to‘xtaydi",
+          "*Yangi bo‘sh volume yaratiladi",
+          "Docker nomni o‘zi tuzatadi",
+          "Eski volume o‘chib ketadi"
+        ],
+        "explanation_uz": "Bunday nomli volume bo‘lmasa, Docker uni ogohlantirmasdan yaratadi. Eski ma’lumot esa notes-data ichida turibdi.",
+        "text_en": "You started a container with `-v note-data:/app/data`, but the volume is really called `notes-data`. What happens?",
+        "options_en": [
+          "Docker stops with an error",
+          "A new empty volume is created",
+          "Docker corrects the name itself",
+          "The old volume is deleted"
+        ],
+        "explanation_en": "When there is no volume with that name, Docker creates one without a warning. The old data is still in notes-data."
+      },
+      {
+        "text_uz": "Qaysi buyruq volume’dagi ma’lumotni butunlay o‘chiradi?",
+        "options_uz": [
+          "docker stop notes",
+          "docker rm notes",
+          "*docker volume rm notes-data",
+          "docker volume inspect notes-data"
+        ],
+        "explanation_uz": "docker stop va docker rm volume’ga tegmaydi, docker volume inspect esa faqat ma’lumot beradi.",
+        "text_en": "Which command deletes the data in a volume for good?",
+        "options_en": [
+          "docker stop notes",
+          "docker rm notes",
+          "docker volume rm notes-data",
+          "docker volume inspect notes-data"
+        ],
+        "explanation_en": "docker stop and docker rm don't touch volumes, and docker volume inspect only shows information."
+      }
+    ]
+  }
+}

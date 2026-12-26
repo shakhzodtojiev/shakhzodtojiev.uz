@@ -90,7 +90,7 @@ A lesson can also be written as files. Each folder in `content/lessons` is one l
 | File | What it holds |
 | --- | --- |
 | `uz.md`, `en.md` | The text in Uzbek and English |
-| `lesson.json` | The course, the place in it, topics, titles, summaries and the quiz. `*` marks the right answer in `options_uz` |
+| `lesson.json` | The course, the place in it, topics, titles, summaries and the quiz. `*` marks the right answer in `options_uz`. The last lesson can name the course's final quiz in `final_quiz` |
 
 On the server, in the folder with the code, this publishes the lesson and its quiz:
 

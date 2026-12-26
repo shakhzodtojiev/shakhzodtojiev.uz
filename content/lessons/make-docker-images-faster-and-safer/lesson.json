@@ -1,0 +1,109 @@
+{
+  "course": "docker-from-zero",
+  "position": 5,
+  "topics": [
+    "cloud"
+  ],
+  "title_uz": "Docker, 5-dars: tez va xavfsiz image",
+  "title_en": "Docker, lesson 5: a faster, safer image",
+  "summary_uz": "Image’ni haqiqiy serverga tayyorlaymiz: kesh, ikki bosqichli yig‘ish, oddiy foydalanuvchi va parollar.",
+  "summary_en": "Get the image ready for a real server: the cache, two build stages, an ordinary user and passwords.",
+  "quiz": {
+    "title_uz": "Docker, 5-dars testi",
+    "title_en": "Docker, lesson 5 quiz",
+    "summary_uz": "Yaxshi image yig‘ish bo‘yicha 5 ta savol.",
+    "summary_en": "5 questions about building a good image.",
+    "questions": [
+      {
+        "text_uz": "Nega `requirements.txt` koddan oldin, alohida ko‘chiriladi?",
+        "options_uz": [
+          "*Kod o‘zgarganda kutubxonalar qayta o‘rnatilmasligi uchun",
+          "Docker faqat shu tartibni qabul qiladi",
+          "Image’ning hajmi kichrayishi uchun",
+          "Parollar tushib qolmasligi uchun"
+        ],
+        "explanation_uz": "Bir qadam o‘zgarsa, undan keyingi hammasi qaytadan bajariladi. Shuning uchun kam o‘zgaradigan fayl yuqorida turadi.",
+        "text_en": "Why is `requirements.txt` copied separately, before the code?",
+        "options_en": [
+          "So that the libraries aren't installed again when the code changes",
+          "Docker accepts only this order",
+          "To make the image smaller",
+          "To keep passwords out"
+        ],
+        "explanation_en": "When one step changes, every step after it runs again. That's why the file that rarely changes goes first."
+      },
+      {
+        "text_uz": "Yig‘ish paytida qadam yonida `CACHED` turibdi. Bu nima degani?",
+        "options_uz": [
+          "Qadamda xato chiqdi",
+          "Fayl internetdan yuklandi",
+          "*Docker tayyor qatlamni oldi, qadam qayta bajarilmadi",
+          "Qadam image’dan olib tashlandi"
+        ],
+        "explanation_uz": "Qadam ham, u ishlatadigan fayllar ham o‘zgarmagan bo‘lsa, Docker oldingi natijani qaytadan ishlatadi.",
+        "text_en": "During a build a step is marked `CACHED`. What does that mean?",
+        "options_en": [
+          "The step had an error",
+          "The file was downloaded from the internet",
+          "Docker took the finished layer, the step didn't run again",
+          "The step was removed from the image"
+        ],
+        "explanation_en": "When neither the step nor the files it uses have changed, Docker reuses the earlier result."
+      },
+      {
+        "text_uz": "Dockerfile’da ikkita `FROM` bor. Tayyor image’ga nima tushadi?",
+        "options_uz": [
+          "Ikkala bosqichdagi hamma narsa",
+          "Faqat birinchi bosqich",
+          "Faqat umumiy fayllar",
+          "*Ikkinchi bosqich va unga birinchisidan ko‘chirilganlar"
+        ],
+        "explanation_uz": "Birinchi bosqichdagi asboblar o‘sha yerda qoladi. Undan faqat COPY --from bilan olingan narsa o‘tadi.",
+        "text_en": "A Dockerfile has two `FROM` lines. What gets into the finished image?",
+        "options_en": [
+          "Everything from both stages",
+          "Only the first stage",
+          "Only the files they share",
+          "The second stage and what it copied from the first"
+        ],
+        "explanation_en": "The tools in the first stage stay there. Only what COPY --from takes moves on."
+      },
+      {
+        "text_uz": "`USER app` nima uchun yoziladi?",
+        "options_uz": [
+          "Sayt parol so‘rashi uchun",
+          "*Dastur root nomidan ishlamasligi uchun",
+          "Image tezroq yig‘ilishi uchun",
+          "Kutubxonalarni o‘rnatish uchun"
+        ],
+        "explanation_uz": "Saytga buzib kirgan odam oddiy foydalanuvchi huquqi bilan qoladi va image’dagi fayllarni o‘zgartira olmaydi.",
+        "text_en": "What is `USER app` for?",
+        "options_en": [
+          "So that the site asks for a password",
+          "So that the program doesn't run as root",
+          "So that the image builds faster",
+          "To install the libraries"
+        ],
+        "explanation_en": "Someone who breaks into the site is left with an ordinary user's rights and can't change the files in the image."
+      },
+      {
+        "text_uz": "Kutubxonani o‘rnatish uchun parol kerak. Uni qanday berasiz?",
+        "options_uz": [
+          "ENV qatorida",
+          "ARG orqali",
+          "*--secret bilan",
+          "COPY bilan, keyin RUN rm qilaman"
+        ],
+        "explanation_uz": "ENV, ARG va COPY dan qolgan iz image ichida turadi, keyin o‘chirsangiz ham. Secret faqat bitta qadam davomida ko‘rinadi.",
+        "text_en": "You need a password to install a library. How do you pass it?",
+        "options_en": [
+          "In an ENV line",
+          "Through ARG",
+          "With --secret",
+          "With COPY, then RUN rm"
+        ],
+        "explanation_en": "ENV, ARG and COPY leave a trace inside the image, even if you delete it later. A secret is visible during one step only."
+      }
+    ]
+  }
+}

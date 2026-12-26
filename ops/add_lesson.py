@@ -19,6 +19,7 @@ with tarfile.open(fileobj=sys.stdin.buffer, mode="r|") as tar:
 lesson = json.loads(files["lesson.json"])
 quiz_fields = lesson.pop("quiz")
 questions = quiz_fields.pop("questions")
+final_quiz = lesson.pop("final_quiz", None)
 
 
 def save(entry):
@@ -44,5 +45,8 @@ with transaction.atomic():
     save(Lesson(course=course, post=post, quiz=quiz, position=position))
     for entry in (post, quiz):
         entry.topics.set(topics)
+    if final_quiz:
+        course.quiz = Quiz.objects.get(slug=final_quiz)
+        save(course)
 
 print("Added", post.path, "and", quiz.path, "with right answers", [q.correct for q in quiz.questions.all()])

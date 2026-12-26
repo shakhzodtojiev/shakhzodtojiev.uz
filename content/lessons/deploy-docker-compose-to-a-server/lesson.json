@@ -1,0 +1,110 @@
+{
+  "course": "docker-from-zero",
+  "position": 6,
+  "final_quiz": "docker-basics",
+  "topics": [
+    "cloud"
+  ],
+  "title_uz": "Docker, 6-dars: serverga chiqarish",
+  "title_en": "Docker, lesson 6: put it on a server",
+  "summary_uz": "Image’ni registry’ga yuboramiz, saytni serverda HTTPS bilan ochamiz, yangilaymiz va bazadan nusxa olamiz.",
+  "summary_en": "Send the image to a registry, open the site on a server over HTTPS, update it and back up the database.",
+  "quiz": {
+    "title_uz": "Docker, 6-dars testi",
+    "title_en": "Docker, lesson 6 quiz",
+    "summary_uz": "Serverga chiqarish bo‘yicha 5 ta savol.",
+    "summary_en": "5 questions about running it on a server.",
+    "questions": [
+      {
+        "text_uz": "Nega image’ni serverda yig‘maymiz?",
+        "options_uz": [
+          "Serverda Docker yo‘q",
+          "*Unga kod kerak bo‘ladi va yig‘ish serverning xotirasini band qiladi",
+          "Registry bunga ruxsat bermaydi",
+          "Serverda yig‘ilgan image HTTPS bilan ishlamaydi"
+        ],
+        "explanation_uz": "Image bir marta yig‘iladi va registry’ga qo‘yiladi. Server uni tayyor holda oladi.",
+        "text_en": "Why don't we build the image on the server?",
+        "options_en": [
+          "There is no Docker on the server",
+          "It would need the code, and building takes up the server's memory",
+          "The registry doesn't allow it",
+          "An image built on a server doesn't work over HTTPS"
+        ],
+        "explanation_en": "The image is built once and put in a registry. The server takes it ready-made."
+      },
+      {
+        "text_uz": "Serverda `exec format error` chiqdi. Sababi nima?",
+        "options_uz": [
+          "Parol noto‘g‘ri",
+          "Domen yo‘naltirilmagan",
+          "Disk to‘lgan",
+          "*Image boshqa protsessor uchun yig‘ilgan"
+        ],
+        "explanation_uz": "--platform linux/amd64 bilan qaytadan yig‘ing. ARM server uchun linux/arm64 yoziladi.",
+        "text_en": "The server shows `exec format error`. What is the cause?",
+        "options_en": [
+          "The password is wrong",
+          "The domain doesn't point to the server",
+          "The disk is full",
+          "The image was built for another processor"
+        ],
+        "explanation_en": "Build it again with --platform linux/amd64. For an ARM server, write linux/arm64."
+      },
+      {
+        "text_uz": "`restart: unless-stopped` nima qiladi?",
+        "options_uz": [
+          "Konteynerni har kuni qayta yoqadi",
+          "Yangi versiyani o‘zi yuklab oladi",
+          "*Dastur yiqilsa yoki server qayta yonsa, konteynerni yana yoqadi",
+          "Konteynerni to‘xtatishga yo‘l qo‘ymaydi"
+        ],
+        "explanation_uz": "O‘zingiz to‘xtatgan konteyner esa to‘xtaganicha qoladi.",
+        "text_en": "What does `restart: unless-stopped` do?",
+        "options_en": [
+          "It restarts the container every day",
+          "It downloads new versions by itself",
+          "It starts the container again if the program crashes or the server restarts",
+          "It prevents you from stopping the container"
+        ],
+        "explanation_en": "A container that you stopped yourself stays stopped."
+      },
+      {
+        "text_uz": "1.1 versiyada xato chiqdi. Eng tez yechim qaysi?",
+        "options_uz": [
+          "*Compose faylida raqamni 1.0 ga qaytarib, docker compose up -d qilish",
+          "docker compose down -v qilish",
+          "Serverda kodni tuzatish",
+          "Bazani nusxadan tiklash"
+        ],
+        "explanation_uz": "Har versiyaning o‘z raqami bo‘lgani uchun eski image joyida turibdi.",
+        "text_en": "Version 1.1 has a bug. What is the quickest way out?",
+        "options_en": [
+          "Change the number back to 1.0 in the Compose file and run docker compose up -d",
+          "Run docker compose down -v",
+          "Fix the code on the server",
+          "Restore the database from the backup"
+        ],
+        "explanation_en": "Every version has its own number, so the old image is still there."
+      },
+      {
+        "text_uz": "Bazaning volume’i bor. Zaxira nusxa ham kerakmi?",
+        "options_uz": [
+          "Yo‘q, volume zaxira nusxaning o‘zi",
+          "*Ha, server diski buzilsa, volume ham ketadi",
+          "Yo‘q, registry’da nusxasi bor",
+          "Faqat baza katta bo‘lsa"
+        ],
+        "explanation_uz": "Volume shu serverning diskida turadi. Nusxani pg_dump bilan oling va boshqa joyda saqlang.",
+        "text_en": "The database has a volume. Do you still need a backup?",
+        "options_en": [
+          "No, the volume is the backup",
+          "Yes, if the server's disk fails, the volume is gone too",
+          "No, there is a copy in the registry",
+          "Only if the database is large"
+        ],
+        "explanation_en": "The volume is on the disk of the same server. Make a copy with pg_dump and keep it somewhere else."
+      }
+    ]
+  }
+}

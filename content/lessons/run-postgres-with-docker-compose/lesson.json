@@ -1,0 +1,109 @@
+{
+  "course": "docker-from-zero",
+  "position": 4,
+  "topics": [
+    "cloud"
+  ],
+  "title_uz": "Docker, 4-dars: sayt va baza birga",
+  "title_en": "Docker, lesson 4: a site and its database",
+  "summary_uz": "Saytga PostgreSQL qo‘shamiz va ikkalasini Compose bilan bitta buyruqda ishga tushiramiz.",
+  "summary_en": "Add PostgreSQL to the site and start both with one Compose command.",
+  "quiz": {
+    "title_uz": "Docker, 4-dars testi",
+    "title_en": "Docker, lesson 4 quiz",
+    "summary_uz": "Compose va PostgreSQL bo‘yicha 5 ta savol.",
+    "summary_en": "5 questions about Compose and PostgreSQL.",
+    "questions": [
+      {
+        "text_uz": "`web` servisi bazaga qaysi manzil orqali ulanadi?",
+        "options_uz": [
+          "localhost",
+          "*db, ya’ni servisning nomi",
+          "Kompyuteringizning IP manzili",
+          "postgres:18"
+        ],
+        "explanation_uz": "Compose servislarni bitta tarmoqqa qo‘yadi, u yerda ular bir-birini nomi bilan topadi.",
+        "text_en": "Which address does the `web` service use to reach the database?",
+        "options_en": [
+          "localhost",
+          "db, the name of the service",
+          "The IP address of your computer",
+          "postgres:18"
+        ],
+        "explanation_en": "Compose puts the services on one network, where they find each other by name."
+      },
+      {
+        "text_uz": "`condition: service_healthy` nima uchun kerak?",
+        "options_uz": [
+          "Bazani zaxiraga nusxalaydi",
+          "Parolni shifrlaydi",
+          "Xotirani tejaydi",
+          "*Baza tayyor bo‘lguncha saytni kuttiradi"
+        ],
+        "explanation_uz": "Konteyner ishga tushishi baza tayyor degani emas. healthcheck tayyorligini tekshiradi, sayt esa shu javobni kutadi.",
+        "text_en": "What is `condition: service_healthy` for?",
+        "options_en": [
+          "It backs up the database",
+          "It encrypts the password",
+          "It saves memory",
+          "It makes the site wait until the database is ready"
+        ],
+        "explanation_en": "A running container doesn't mean the database is ready. The healthcheck finds out, and the site waits for its answer."
+      },
+      {
+        "text_uz": "`docker compose down` dan keyin `docker compose up -d` qildingiz. Bazadagi eslatmalar nima bo‘ladi?",
+        "options_uz": [
+          "*Joyida turadi",
+          "O‘chib ketadi",
+          "Faqat oxirgisi qoladi",
+          "Image ichiga ko‘chadi"
+        ],
+        "explanation_uz": "down konteynerlar va tarmoqni o‘chiradi, volume esa qoladi. Uni faqat down -v o‘chiradi.",
+        "text_en": "You ran `docker compose down` and then `docker compose up -d`. What happens to the notes in the database?",
+        "options_en": [
+          "They are still there",
+          "They are deleted",
+          "Only the last one stays",
+          "They move into the image"
+        ],
+        "explanation_en": "down deletes the containers and the network, but the volume stays. Only down -v deletes it."
+      },
+      {
+        "text_uz": "Baza allaqachon ishlab turibdi. `.env` dagi parolni almashtirdingiz va `password authentication failed` xatosi chiqdi. Nega?",
+        "options_uz": [
+          "Parol juda uzun",
+          "Port band",
+          "*Postgres parolni faqat birinchi ishga tushganda o‘qiydi",
+          "Compose .env faylini o‘qimaydi"
+        ],
+        "explanation_uz": "Baza eski parol bilan yaratilgan va volume ichida turibdi. Eski parolni qaytarsangiz, yana ulanadi.",
+        "text_en": "The database has been running for a while. You changed the password in `.env` and got `password authentication failed`. Why?",
+        "options_en": [
+          "The password is too long",
+          "The port is taken",
+          "Postgres reads the password only the first time it starts",
+          "Compose doesn't read the .env file"
+        ],
+        "explanation_en": "The database was created with the old password and lives in the volume. Put the old password back and it connects again."
+      },
+      {
+        "text_uz": "Nega `db` servisida `ports` yozilmagan?",
+        "options_uz": [
+          "Postgres port ishlatmaydi",
+          "*Unga faqat web ulanadi, tashqariga ochish shart emas",
+          "Portni Docker o‘zi ochib qo‘yadi",
+          "Bu xato, uni qo‘shish kerak"
+        ],
+        "explanation_uz": "Bitta tarmoqdagi servislar bir-biriga ports siz ham ulanadi. Ochilmagan port esa bazani begonalardan saqlaydi.",
+        "text_en": "Why does the `db` service have no `ports`?",
+        "options_en": [
+          "Postgres doesn't use a port",
+          "Only web connects to it, so there's no need to open it to the outside",
+          "Docker opens the port by itself",
+          "It's a mistake, it should be added"
+        ],
+        "explanation_en": "Services on one network reach each other without ports. And a port that isn't open keeps strangers away from the database."
+      }
+    ]
+  }
+}
