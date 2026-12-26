@@ -45,14 +45,15 @@ Pushing to GitHub doesn't change the live site. An update is always a separate s
 
 **On the server.** `src/` is a git checkout with a read-only deploy key.
 
-1. Take a copy of the database, named after the new commit:
+1. Take a copy of the database, named after the new commit and readable only by root:
 
    ```sh
    cd /var/www/shakhzodtojiev.uz/src
    git fetch origin master
    docker compose --env-file ../.env exec -T db \
      pg_dump -U shakhzodtojiev -d shakhzodtojiev --format=custom \
-     | sudo tee "../backups/oldin-$(git rev-parse --short origin/master)-$(date +%Y%m%d_%H%M%S).dump" > /dev/null
+     | sudo sh -c 'umask 077; cat > "$1"' _ \
+       "../backups/oldin-$(git rev-parse --short origin/master)-$(date +%Y%m%d_%H%M%S).dump"
    ```
 
 2. Update the code and run the script:
