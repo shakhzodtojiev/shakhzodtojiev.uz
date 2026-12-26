@@ -40,7 +40,7 @@ A change shows on the site within a minute.
 
 - **English version:** fill in the **Inglizcha** (English) section. Without it, the English side shows the Uzbek text.
 - **Later publishing:** set a future time in **Chiqish vaqti** (publishing time).
-- **Address:** it's made from the title. Don't change it after publishing, because old links would break.
+- **Address:** addresses are in English and name the subject, such as `first-docker-container`, not the lesson number. Left empty, it's made from the English title, or from the Uzbek one when there is no English title. Don't change it after publishing, because old links would break.
 
 ### Pictures inside an article
 

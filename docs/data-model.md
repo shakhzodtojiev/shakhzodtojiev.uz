@@ -48,7 +48,7 @@ erDiagram
 | --- | --- |
 | `kind` | `article`, `news` or `discussion` |
 | `title`, `summary`, `body` | The body is Markdown |
-| `slug` | Made from the title when left empty, always unique |
+| `slug` | Made from the English title when left empty, or from the Uzbek one without a translation. Always unique |
 | `topics`, `cover` | Optional |
 | `published`, `published_at` | It shows when `published` is on and the time has come |
 | `comments_open` | Turning it off keeps old comments and refuses new ones |

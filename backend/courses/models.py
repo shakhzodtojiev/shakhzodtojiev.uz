@@ -33,7 +33,7 @@ class Course(Entry):
 
     @property
     def fallback_slug(self):
-        return "kurs"
+        return "course"
 
     @property
     def path(self):

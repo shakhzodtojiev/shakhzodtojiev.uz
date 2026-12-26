@@ -46,6 +46,9 @@ class PostTests(TestCase):
         first.save()
         self.assertEqual(first.slug, "ozimning-bulutim")
 
+    def test_translated_post_gets_an_english_slug(self):
+        self.assertEqual(post("Birinchi konteyner", title_en="First Docker container").slug, "first-docker-container")
+
     def test_draft_and_future_posts_are_hidden(self):
         draft = post("Qoralama", published=False)
         later = post("Ertaga", published_at=timezone.now() + timedelta(days=1))

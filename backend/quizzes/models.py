@@ -28,7 +28,7 @@ class Quiz(Entry):
 
     @property
     def fallback_slug(self):
-        return "test"
+        return "quiz"
 
     @property
     def path(self):

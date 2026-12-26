@@ -9,6 +9,10 @@ Dates are when the change reached the repository.
 - A lesson's quiz leads back to the lesson and on to the next one. A course can end with a final quiz.
 - The owner puts a course together on one page of the admin panel. The section shows on the site once a course has a published lesson.
 
+**Addresses**
+- Articles, quizzes and courses have English addresses that name the subject. The old ones redirect to them.
+- A new address is made from the English title when there is one.
+
 ## 2026-12-26
 
 **Quizzes**

@@ -20,7 +20,7 @@
 
 The words are the same in both languages, and the English side adds `/en`. Every page links to itself in the other language.
 
-Until 25 December 2026 the Uzbek side used Uzbek words, such as `/maqolalar`. Those addresses still work: `next.config.ts` redirects them for good.
+Until 25 December 2026 the Uzbek side used Uzbek words, such as `/maqolalar`. Those addresses still work: `next.config.ts` redirects them for good, along with the five pages whose own names were in Uzbek until 27 December 2026.
 
 ## Home
 

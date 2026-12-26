@@ -150,7 +150,10 @@ class Entry(models.Model):
         max_length=150,
         unique=True,
         blank=True,
-        help_text="Bo'sh qoldirsangiz, sarlavhadan yasaladi. Chiqqandan keyin o'zgartirmang, havolalar buziladi.",
+        help_text=(
+            "Inglizcha va mavzusi haqida bo'lsin, masalan: first-docker-container. Bo'sh qoldirsangiz, inglizcha "
+            "sarlavhadan yasaladi. Chiqqandan keyin o'zgartirmang, havolalar buziladi."
+        ),
     )
     summary_uz = models.TextField("qisqacha", max_length=300, blank=True, help_text="Ro'yxatda sarlavha ostida turadi.")
     summary_en = models.TextField("qisqacha (inglizcha)", max_length=300, blank=True)
@@ -173,7 +176,7 @@ class Entry(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            base = slugify(self.title_uz)[:140] or self.fallback_slug
+            base = slugify(self.title_en or self.title_uz)[:140] or self.fallback_slug
             self.slug, number = base, 2
             while type(self).objects.filter(slug=self.slug).exclude(pk=self.pk).exists():
                 self.slug, number = f"{base}-{number}", number + 1
