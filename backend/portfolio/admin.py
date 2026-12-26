@@ -15,6 +15,17 @@ def hide(modeladmin, request, queryset):
     queryset.update(published=False)
 
 
+class PreviewMixin:
+    """The link that shows a draft the way visitors will see it."""
+
+    @admin.display(description="Ko'rib chiqish")
+    def preview(self, entry):
+        if not entry.pk:
+            return "Avval saqlang, keyin shu yerda havola chiqadi."
+        url = f"{settings.SITE_URL}{entry.path}?preview={entry.preview_token()}"
+        return format_html('<a href="{}" target="_blank">Saytda qanday ko\'rinishini ochish</a>', url)
+
+
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
     fieldsets = [
@@ -58,7 +69,7 @@ class ProjectAdmin(admin.ModelAdmin):
 
 
 @admin.register(Post)
-class PostAdmin(admin.ModelAdmin):
+class PostAdmin(PreviewMixin, admin.ModelAdmin):
     list_display = ["title_uz", "kind", "published_at", "published"]
     list_editable = ["published"]
     list_filter = ["kind", "published", "topics"]
@@ -87,13 +98,6 @@ class PostAdmin(admin.ModelAdmin):
         if db_field.name == "kind":
             kwargs["choices"] = [choice for choice in Post.Kind.choices if choice[0] != Post.Kind.DISCUSSION]
         return super().formfield_for_choice_field(db_field, request, **kwargs)
-
-    @admin.display(description="Ko'rib chiqish")
-    def preview(self, post):
-        if not post.pk:
-            return "Avval saqlang, keyin shu yerda havola chiqadi."
-        url = f"{settings.SITE_URL}{post.path}?preview={post.preview_token()}"
-        return format_html('<a href="{}" target="_blank">Saytda qanday ko\'rinishini ochish</a>', url)
 
 
 @admin.register(Discussion)

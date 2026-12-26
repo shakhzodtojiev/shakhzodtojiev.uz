@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "portfolio",
     "comments",
+    "quizzes",
 ]
 
 MIDDLEWARE = [
@@ -149,6 +150,7 @@ REST_FRAMEWORK = {
         "guarded": "20/hour",
         "avatar": "30/hour",
         "comments": "30/hour",
+        "quiz": "120/hour",
     },
     # Requests come only from the Next.js server, which passes the sender's address as a single value.
     "NUM_PROXIES": 1,

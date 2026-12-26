@@ -132,22 +132,17 @@ class Project(ImageSize):
         return self.name
 
 
-class PostQuerySet(models.QuerySet):
+class EntryQuerySet(models.QuerySet):
     def visible(self):
         return self.filter(published=True, published_at__lte=timezone.now())
 
 
-class Post(ImageSize):
-    class Kind(models.TextChoices):
-        ARTICLE = "article", "Maqola"
-        NEWS = "news", "Yangilik"
-        DISCUSSION = "discussion", "Hamjamiyat mavzusi"
+class Entry(models.Model):
+    """What an article and a quiz share: title, address, topics, a publishing time and a preview link."""
 
-    # Where each kind opens on the Uzbek side of the site.
-    SECTIONS = {"article": "articles", "news": "news", "discussion": "community"}
-    WITH_COMMENTS = [Kind.ARTICLE, Kind.DISCUSSION]
+    # Keeps a preview link of one kind from opening another kind with the same id.
+    PREVIEW = "preview"
 
-    kind = models.CharField("turi", max_length=10, choices=Kind, default=Kind.ARTICLE)
     title_uz = models.CharField("sarlavha", max_length=140)
     title_en = models.CharField("sarlavha (inglizcha)", max_length=140, blank=True)
     slug = models.SlugField(
@@ -159,8 +154,6 @@ class Post(ImageSize):
     )
     summary_uz = models.TextField("qisqacha", max_length=300, blank=True, help_text="Ro'yxatda sarlavha ostida turadi.")
     summary_en = models.TextField("qisqacha (inglizcha)", max_length=300, blank=True)
-    body_uz = models.TextField("matn", help_text="Markdown: ## sarlavha, **qalin**, [havola](https://...), ``` kod ```")
-    body_en = models.TextField("matn (inglizcha)", blank=True)
     topics = models.ManyToManyField(Topic, verbose_name="yo'nalishlar", blank=True)
     published = models.BooleanField(
         "saytda ko'rinsin",
@@ -170,6 +163,54 @@ class Post(ImageSize):
     published_at = models.DateTimeField(
         "chiqish vaqti", default=timezone.now, help_text="Kelajakdagi vaqt qo'ysangiz, o'sha paytda o'zi chiqadi."
     )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        abstract = True
+
+    def __str__(self):
+        return self.title_uz
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base = slugify(self.title_uz)[:140] or self.fallback_slug
+            self.slug, number = base, 2
+            while type(self).objects.filter(slug=self.slug).exclude(pk=self.pk).exists():
+                self.slug, number = f"{base}-{number}", number + 1
+        super().save(*args, **kwargs)
+
+    @property
+    def fallback_slug(self):
+        """The address when the title has no letters that fit one."""
+        raise NotImplementedError
+
+    @property
+    def path(self):
+        """Where it opens on the Uzbek side of the site."""
+        raise NotImplementedError
+
+    def preview_token(self):
+        return signing.dumps(self.pk, salt=self.PREVIEW)
+
+    def opens_with(self, token):
+        try:
+            return signing.loads(token, salt=self.PREVIEW, max_age=PREVIEW_SECONDS) == self.pk
+        except signing.BadSignature:
+            return False
+
+
+class Post(Entry, ImageSize):
+    class Kind(models.TextChoices):
+        ARTICLE = "article", "Maqola"
+        NEWS = "news", "Yangilik"
+        DISCUSSION = "discussion", "Hamjamiyat mavzusi"
+
+    SECTIONS = {"article": "articles", "news": "news", "discussion": "community"}
+    WITH_COMMENTS = [Kind.ARTICLE, Kind.DISCUSSION]
+
+    kind = models.CharField("turi", max_length=10, choices=Kind, default=Kind.ARTICLE)
+    body_uz = models.TextField("matn", help_text="Markdown: ## sarlavha, **qalin**, [havola](https://...), ``` kod ```")
+    body_en = models.TextField("matn (inglizcha)", blank=True)
     comments_open = models.BooleanField(
         "izoh yozish ochiq",
         default=True,
@@ -177,25 +218,17 @@ class Post(ImageSize):
         db_default=True,
         help_text="Belgi olinsa, yozilgan izohlar qoladi, yangisi qabul qilinmaydi. Yangiliklarga izoh yozilmaydi.",
     )
-    updated_at = models.DateTimeField(auto_now=True)
 
-    objects = PostQuerySet.as_manager()
+    objects = EntryQuerySet.as_manager()
 
     class Meta:
         verbose_name = "maqola yoki yangilik"
         verbose_name_plural = "maqola va yangiliklar"
         ordering = ["-published_at", "-id"]
 
-    def __str__(self):
-        return self.title_uz
-
-    def save(self, *args, **kwargs):
-        if not self.slug:
-            base = slugify(self.title_uz)[:140] or self.kind
-            self.slug, number = base, 2
-            while Post.objects.filter(slug=self.slug).exclude(pk=self.pk).exists():
-                self.slug, number = f"{base}-{number}", number + 1
-        super().save(*args, **kwargs)
+    @property
+    def fallback_slug(self):
+        return self.kind
 
     @property
     def path(self):
@@ -204,15 +237,6 @@ class Post(ImageSize):
     def minutes(self, lang):
         body = getattr(self, f"body_{lang}") or self.body_uz
         return max(1, ceil(len(body.split()) / WORDS_A_MINUTE))
-
-    def preview_token(self):
-        return signing.dumps(self.pk, salt="preview")
-
-    def opens_with(self, token):
-        try:
-            return signing.loads(token, salt="preview", max_age=PREVIEW_SECONDS) == self.pk
-        except signing.BadSignature:
-            return False
 
 
 class Discussion(Post):

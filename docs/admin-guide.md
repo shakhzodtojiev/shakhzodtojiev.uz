@@ -17,6 +17,7 @@ The first page of the panel shows how many new comments and unread messages are 
 | Bosh sahifa | Home page | Headline, introduction, about text and photo |
 | Maqola va yangiliklar | Articles and news | Write, preview and publish |
 | Hamjamiyat | Community | Open topics for discussion |
+| Testlar | Quizzes | Write quizzes for visitors |
 | Loyihalar | Projects | Add projects and choose which ones show |
 | Yo'nalishlar | Topics | The filter buttons |
 | Rasmlar | Pictures | Upload pictures used inside articles |
@@ -47,6 +48,25 @@ A change shows on the site within a minute.
 3. Paste it into the article where the picture belongs.
 
 Pictures can be up to 10 MB. They are scaled down to 1600 pixels and their location data is removed. Animated pictures are kept as they are.
+
+## Making a quiz
+
+1. Open **Testlar** and add a new entry. Write the title and a short summary.
+2. Under **Savollar** (questions), write the question. Markdown and code blocks work here.
+3. In **Javoblar** (answers), write one answer per line, 2 to 8 of them, and put `*` in front of the right one:
+
+   ```
+   A new image
+   *A volume
+   Another port
+   ```
+
+4. **Tushuntirish** (explanation) is optional. It shows under the question after the visitor hands in the quiz.
+5. For another question, press **Yana qo'shish: Savol**. Questions follow the **Tartib** (order) number.
+6. Save, try the quiz with the **Ko'rib chiqish** (preview) link, then tick **Saytda ko'rinsin** and save.
+
+- **English version:** translate the title and every question. The answers go in the same order, without `*`. Until everything is translated, the English side says the quiz is in Uzbek.
+- **A quiz without questions** doesn't show on the site, even when it's ticked.
 
 ## Opening a community topic
 

@@ -8,6 +8,7 @@
 | Articles | `/articles`, `/articles/<slug>` | `/en/articles`, `/en/articles/<slug>` |
 | News | `/news`, `/news/<slug>` | `/en/news`, `/en/news/<slug>` |
 | Community | `/community`, `/community/<slug>` | `/en/community`, `/en/community/<slug>` |
+| Quizzes | `/quizzes`, `/quizzes/<slug>` | `/en/quizzes`, `/en/quizzes/<slug>` |
 | Projects | `/projects` | `/en/projects` |
 | Sign in | `/login` | `/en/login` |
 | Sign up | `/signup` | `/en/signup` |
@@ -22,7 +23,7 @@ Until 25 December 2026 the Uzbek side used Uzbek words, such as `/maqolalar`. Th
 
 ## Home
 
-A headline, a short introduction and a photo, then the latest articles, news, community topics and projects, an about section and the contact form. Topic buttons filter the page. A topic becomes a button only when something is published under it, and the community and projects sections disappear while they are empty.
+A headline, a short introduction and a photo, then the latest articles, news, community topics, quizzes and projects, an about section and the contact form. Topic buttons filter the page. A topic becomes a button only when something is published under it, and the community and projects sections disappear while they are empty.
 
 ## Articles and news
 
@@ -32,6 +33,14 @@ A headline, a short introduction and a photo, then the latest articles, news, co
 - Each post shows its reading time, topics and up to three more posts.
 - Lists show 12 posts a page and can be filtered by topic.
 - A post without an English version still opens on the English side, in Uzbek, with a note and the right language mark for screen readers and search engines.
+
+## Quizzes
+
+- Anyone can take a quiz, without an account. The result shows at once: the score, the right answers and the explanations.
+- The right answers reach the browser only after every question is answered.
+- Answers and scores aren't stored.
+- Quizzes work without JavaScript.
+- The section and its menu link appear once the first quiz is published.
 
 ## Community
 
@@ -85,5 +94,5 @@ Takes a name, a way to reply and a message. Messages arrive in the admin panel. 
 
 - Titles, descriptions, Open Graph pictures and links between the two languages on every public page.
 - Structured data for the person, articles and news.
-- `/sitemap.xml` lists only sections, posts and community topics that have content, `/robots.txt` points to it, and `/feed.xml` is an RSS feed of articles and news in Uzbek.
+- `/sitemap.xml` lists only sections, posts, community topics and quizzes that have content, `/robots.txt` points to it, and `/feed.xml` is an RSS feed of articles and news in Uzbek.
 - Account pages and member profiles are kept out of search results.

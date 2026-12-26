@@ -4,6 +4,11 @@ Dates are when the change reached the repository.
 
 ## 2026-12-26
 
+**Quizzes**
+- `/quizzes` and `/en/quizzes`: visitors answer questions and see the result at once, with the right answers and explanations. No account is needed and answers aren't stored.
+- The owner writes a quiz and its questions on one page of the admin panel. The section shows on the site once the first quiz is published.
+
+**Also**
 - Pillow, the picture library, moved from 12.3 to 13.0. The older version has a memory flaw (CVE-2026-112403) that a crafted JPEG uploaded as a profile picture could reach.
 - The code is under the MIT License. The owner's photo and texts are not.
 - Deployment commands use a neutral server name.

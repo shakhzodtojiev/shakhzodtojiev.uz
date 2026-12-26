@@ -9,6 +9,7 @@ import { Header } from "./Header";
 import { JsonLd } from "./JsonLd";
 import { PostList } from "./PostList";
 import { Projects } from "./Projects";
+import { QuizList } from "./QuizList";
 import { TopicFilter } from "./TopicFilter";
 
 function Latest({ kind, posts, lang, topic }: { kind: Kind; posts: Post[]; lang: Lang; topic?: string }) {
@@ -35,7 +36,7 @@ export async function Home({ lang, searchParams }: { lang: Lang; searchParams: P
   let site = await getSite(lang);
   const topic = site.topics.find(({ slug }) => slug === asked)?.slug;
   if (topic) site = await getSite(lang, topic);
-  const { profile, links, fields, topics, articles, news, discussions, projects } = site;
+  const { profile, links, fields, topics, articles, news, discussions, quizzes, projects } = site;
   const t = copy[lang];
 
   return (
@@ -89,6 +90,18 @@ export async function Home({ lang, searchParams }: { lang: Lang; searchParams: P
             {discussions.length === 5 && (
               <Link className="all" href={topic ? `${PATHS[lang].discussion}?topic=${topic}` : PATHS[lang].discussion}>
                 {t.all.discussion}
+              </Link>
+            )}
+          </section>
+        )}
+
+        {quizzes.length > 0 && (
+          <section className="block" aria-labelledby="quiz">
+            <h2 id="quiz">{t.sections.quiz}</h2>
+            <QuizList quizzes={quizzes} lang={lang} />
+            {quizzes.length === 5 && (
+              <Link className="all" href={topic ? `${PATHS[lang].quiz}?topic=${topic}` : PATHS[lang].quiz}>
+                {t.all.quiz}
               </Link>
             )}
           </section>

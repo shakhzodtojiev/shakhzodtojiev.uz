@@ -12,6 +12,8 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from comments.models import Comment
+from quizzes.models import Quiz
+from quizzes.serializers import QuizSerializer
 
 from .models import Link, Post, Profile, Project, Topic
 from .serializers import (
@@ -58,11 +60,18 @@ class ContentView(APIView):
     def projects(self):
         return self.by_topic(Project.objects.filter(published=True))
 
+    def quizzes(self):
+        return self.by_topic(Quiz.objects.visible().prefetch_related("topics", "questions"))
+
+    def topic_data(self, topics):
+        return TopicSerializer(topics, many=True, context=self.context).data
+
     def used_topics(self):
         """A topic with nothing under it doesn't become a button."""
         posts = Q(post__in=Post.objects.visible())
         projects = Q(project__in=Project.objects.filter(published=True))
-        return Topic.objects.filter(posts | projects).distinct()
+        quizzes = Q(quiz__in=Quiz.objects.visible())
+        return Topic.objects.filter(posts | projects | quizzes).distinct()
 
 
 class SiteView(ContentView):
@@ -80,11 +89,12 @@ class SiteView(ContentView):
             {
                 "profile": ProfileSerializer(profile, context=self.context).data,
                 "links": LinkSerializer(Link.objects.all(), many=True).data,
-                "fields": TopicSerializer(Topic.objects.all(), many=True, context=self.context).data,
-                "topics": TopicSerializer(self.used_topics(), many=True, context=self.context).data,
+                "fields": self.topic_data(Topic.objects.all()),
+                "topics": self.topic_data(self.used_topics()),
                 "articles": posts(Post.Kind.ARTICLE, 5),
                 "news": posts(Post.Kind.NEWS, 5),
                 "discussions": DiscussionSerializer(self.discussions()[:5], many=True, context=self.context).data,
+                "quizzes": QuizSerializer(self.quizzes()[:5], many=True, context=self.context).data,
                 "projects": ProjectSerializer(self.projects(), many=True, context=self.context).data,
             }
         )
@@ -100,7 +110,7 @@ class PostListView(ContentView):
         return Response(
             {
                 "items": serializer(page.object_list, many=True, context=self.context).data,
-                "topics": TopicSerializer(topics, many=True, context=self.context).data,
+                "topics": self.topic_data(topics),
                 "page": page.number,
                 "pages": page.paginator.num_pages,
             }

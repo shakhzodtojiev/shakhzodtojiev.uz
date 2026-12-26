@@ -13,5 +13,6 @@ urlpatterns = [
     path("api/v1/", include("portfolio.urls")),
     path("api/v1/", include("accounts.urls")),
     path("api/v1/", include("comments.urls")),
+    path("api/v1/", include("quizzes.urls")),
     path("media/<str:name>", media, name="media"),
 ]

@@ -28,9 +28,9 @@ Base address: `http://django:8000/api/v1` inside Docker, `http://localhost:8100/
 
 ### `GET /site/`
 
-Everything the home page needs. Optional `topic=<slug>` filters articles, news, discussions and projects.
+Everything the home page needs. Optional `topic=<slug>` filters articles, news, discussions, quizzes and projects.
 
-Returns `profile`, `links`, `fields` (all topics), `topics` (only those with something published), up to 5 `articles`, up to 5 `news`, up to 5 `discussions`, and all published `projects`.
+Returns `profile`, `links`, `fields` (all topics), `topics` (only those with something published), up to 5 `articles`, up to 5 `news`, up to 5 `discussions`, up to 5 `quizzes`, and all published `projects`.
 
 ### `GET /posts/`
 
@@ -41,6 +41,20 @@ Each item has `slug`, `kind`, `title`, `summary`, `cover`, `topics`, `minutes` (
 ### `GET /posts/<slug>/`
 
 One post with its `body` (Markdown), `updated_at` and `draft`. A draft or a scheduled post returns 404 unless `preview=<token>` is given. The admin panel makes these tokens, and they work for 7 days.
+
+### `GET /quizzes/`
+
+A page of 12 quizzes. Parameters: `topic`, `page`. Returns `items`, `topics`, `page`, `pages`. Each item has `slug`, `title`, `summary`, `topics`, `questions` (how many), `lang` and `published_at`.
+
+### `GET /quizzes/<slug>/`
+
+One quiz. `questions` is a list of `id`, `text` (Markdown) and `options`. It says nothing about which option is right. Drafts open with `preview=<token>`, as posts do.
+
+### `POST /quizzes/<slug>/check/`
+
+Body: `{"answers": {"<question id>": <place of the option, from 0>}}`. Returns `score`, `total` and, for each question, `id`, `correct` and `explanation`. Nothing is stored.
+
+When a question has no valid answer, it returns 400 with `{"errors": {"<question id>": "missing"}}` and gives no right answers away.
 
 ### `POST /messages/`
 
@@ -148,6 +162,7 @@ Counted per visitor address, or per member on endpoints that need a key, unless 
 | Starting or finishing a provider sign-in | 60 an hour |
 | Guarded actions | 20 an hour |
 | Avatar upload | 30 an hour |
+| Checking quiz answers | 120 an hour |
 | Writing, editing or deleting comments | 30 an hour |
 
 nginx adds its own limits in front: 20 requests a second per address for the site, and 10 a minute for the admin panel's sign-in page.

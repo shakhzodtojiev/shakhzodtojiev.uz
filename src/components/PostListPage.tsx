@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { connection } from "next/server";
 import { getMe } from "@/lib/account";
 import { getPosts } from "@/lib/api";
 import { copy, PATHS, type Kind, type Lang } from "@/lib/copy";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { Pages } from "./Pages";
 import { PostList } from "./PostList";
 import { TopicFilter } from "./TopicFilter";
 
@@ -17,7 +17,6 @@ export async function PostListPage({ kind, lang, searchParams }: { kind: Kind; l
   const admin = kind === "discussion" && (await getMe().catch(() => null))?.admin;
   const t = copy[lang];
   const path = PATHS[lang][kind];
-  const to = (n: number) => `${path}?${new URLSearchParams({ ...(topic && { topic }), page: String(n) })}`;
 
   return (
     <>
@@ -32,13 +31,7 @@ export async function PostListPage({ kind, lang, searchParams }: { kind: Kind; l
         )}
         <TopicFilter lang={lang} path={path} topics={topics} current={topic} />
         {items.length > 0 ? <PostList posts={items} lang={lang} lead={kind !== "discussion"} /> : <p className="empty">{t.empty[kind]}</p>}
-        {pages > 1 && (
-          <nav className="pages" aria-label={t.page(page, pages)}>
-            {page > 1 && <Link href={to(page - 1)}>{t.newer}</Link>}
-            <span>{t.page(page, pages)}</span>
-            {page < pages && <Link href={to(page + 1)}>{t.older}</Link>}
-          </nav>
-        )}
+        <Pages lang={lang} path={path} topic={topic} page={page} pages={pages} />
       </main>
       <div className="band">
         <Footer lang={lang} />

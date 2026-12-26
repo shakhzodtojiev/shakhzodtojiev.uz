@@ -1,25 +1,27 @@
 import type { MetadataRoute } from "next";
 import { connection } from "next/server";
 import { postPath } from "@/components/PostList";
-import { getPosts, getSite } from "@/lib/api";
-import { PATHS, SITE_URL, type Kind, type Section } from "@/lib/copy";
+import { quizPath } from "@/components/QuizList";
+import { getPosts, getQuizzes, getSite } from "@/lib/api";
+import { PATHS, SITE_URL, type Kind, type Lang, type Section } from "@/lib/copy";
 import { PRIVACY } from "@/lib/privacy";
 
-async function allPosts(kind: Kind) {
-  const first = await getPosts(kind, "en");
-  const rest = await Promise.all(
-    Array.from({ length: first.pages - 1 }, (_, i) => getPosts(kind, "en", undefined, String(i + 2))),
-  );
+async function every<T>(get: (page?: string) => Promise<{ items: T[]; pages: number }>) {
+  const first = await get();
+  const rest = await Promise.all(Array.from({ length: first.pages - 1 }, (_, i) => get(String(i + 2))));
   return [first, ...rest].flatMap(({ items }) => items);
 }
 
+const allPosts = (kind: Kind) => every((page) => getPosts(kind, "en", undefined, page));
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
-  const [{ projects }, articles, news, discussions] = await Promise.all([
+  const [{ projects }, articles, news, discussions, quizzes] = await Promise.all([
     getSite("uz"),
     allPosts("article"),
     allPosts("news"),
     allPosts("discussion"),
+    every((page) => getQuizzes("en", undefined, page)),
   ]);
 
   // Empty sections aren't given to search engines.
@@ -27,6 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (articles.length) sections.push("article");
   if (news.length) sections.push("news");
   if (discussions.length) sections.push("discussion");
+  if (quizzes.length) sections.push("quiz");
   if (projects.length) sections.push("projects");
 
   const pair = (uz: string, en: string, lastModified?: string): MetadataRoute.Sitemap => {
@@ -34,13 +37,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return Object.values(languages).map((url) => ({ url, lastModified, alternates: { languages } }));
   };
 
+  // Without a translation only the Uzbek address is given.
+  const entry = (item: { lang: string; published_at: string }, path: (lang: Lang) => string): MetadataRoute.Sitemap =>
+    item.lang === "en"
+      ? pair(path("uz"), path("en"), item.published_at)
+      : [{ url: SITE_URL + path("uz"), lastModified: item.published_at }];
+
   return [
     ...sections.flatMap((section) => pair(PATHS.uz[section], PATHS.en[section])),
     ...pair(PRIVACY.uz, PRIVACY.en),
-    ...[...articles, ...news, ...discussions].flatMap((post): MetadataRoute.Sitemap =>
-      post.lang === "en"
-        ? pair(postPath(post, "uz"), postPath(post, "en"), post.published_at)
-        : [{ url: SITE_URL + postPath(post, "uz"), lastModified: post.published_at }],
-    ),
+    ...[...articles, ...news, ...discussions].flatMap((post) => entry(post, (lang) => postPath(post, lang))),
+    ...quizzes.flatMap((quiz) => entry(quiz, (lang) => quizPath(quiz, lang))),
   ];
 }

@@ -1033,6 +1033,149 @@ main {
   }
 }
 
+/* Quizzes */
+
+.quiz {
+  margin-top: 2.5rem;
+}
+
+.quiz fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.questions > li {
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.questions .meta {
+  margin-top: 0;
+}
+
+.questions .prose {
+  margin-top: 0.5rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.questions .prose pre {
+  font-weight: 400;
+}
+
+.options {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.25rem 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--field-edge);
+  border-radius: 8px;
+  background: var(--plate);
+  cursor: pointer;
+}
+
+.option input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1875rem;
+  accent-color: var(--ink);
+}
+
+.option input + span {
+  flex: 1;
+  min-width: min(100%, 12rem);
+  overflow-wrap: anywhere;
+}
+
+.option:hover,
+.option:has(:checked) {
+  border-color: var(--ink);
+}
+
+.option:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.option input:focus-visible {
+  outline: 0;
+}
+
+.option:has(:disabled) {
+  border-color: var(--line);
+  cursor: default;
+}
+
+.option[data-mark="right"] {
+  border-color: var(--live);
+}
+
+.option[data-mark="wrong"] {
+  border-color: var(--error);
+}
+
+.option-note {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.option[data-mark="right"] .option-note,
+.verdict[data-mark="right"] {
+  color: var(--live);
+}
+
+.option[data-mark="wrong"] .option-note,
+.verdict[data-mark="wrong"] {
+  color: var(--error);
+}
+
+.verdict {
+  font-weight: 650;
+}
+
+.explanation {
+  margin-top: 1rem;
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--yellow);
+  white-space: pre-line;
+}
+
+.quiz .hint {
+  margin-top: 0.75rem;
+}
+
+.quiz-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-bottom: 2rem;
+}
+
+.quiz-score h2 {
+  font-size: clamp(1.75rem, 4vw, 2.375rem);
+  scroll-margin-top: 2rem;
+}
+
+.quiz-score h2:focus {
+  outline: 0;
+}
+
+.quiz-all {
+  margin-top: 3rem;
+  font-weight: 650;
+}
+
 /* Sign-in, sign-up and password reset */
 
 .entry {

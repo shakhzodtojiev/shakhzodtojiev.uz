@@ -1,13 +1,27 @@
 export type Lang = "uz" | "en";
 export type Kind = "article" | "news" | "discussion";
-export type Section = "home" | Kind | "projects";
+export type Section = "home" | Kind | "quiz" | "projects";
 
 export const SITE_URL = "https://shakhzodtojiev.uz";
 
 /** The words are the same in both languages, only /en is added. next.config.ts redirects the old Uzbek addresses. */
 export const PATHS: Record<Lang, Record<Section, string>> = {
-  uz: { home: "/", article: "/articles", news: "/news", discussion: "/community", projects: "/projects" },
-  en: { home: "/en", article: "/en/articles", news: "/en/news", discussion: "/en/community", projects: "/en/projects" },
+  uz: {
+    home: "/",
+    article: "/articles",
+    news: "/news",
+    discussion: "/community",
+    quiz: "/quizzes",
+    projects: "/projects",
+  },
+  en: {
+    home: "/en",
+    article: "/en/articles",
+    news: "/en/news",
+    discussion: "/en/community",
+    quiz: "/en/quizzes",
+    projects: "/en/projects",
+  },
 };
 
 export type AccountPage = "login" | "signup" | "forgot" | "settings" | "member";
@@ -34,14 +48,15 @@ const uz = {
   language: "English",
   theme: "Ko‘rinish",
   themes: { system: "Tizim bo‘yicha", light: "Yorug‘", dark: "Qorong‘i" },
-  sections: { article: "Maqolalar", news: "Yangiliklar", discussion: "Hamjamiyat", projects: "Loyihalar" },
+  sections: { article: "Maqolalar", news: "Yangiliklar", discussion: "Hamjamiyat", quiz: "Testlar", projects: "Loyihalar" },
   empty: {
     article: "Birinchi maqola hali chiqmagan.",
     news: "Birinchi yangilik hali chiqmagan.",
     discussion: "Birinchi mavzu hali ochilmagan.",
+    quiz: "Birinchi test hali chiqmagan.",
     projects: "Loyihalar hali qo‘shilmagan.",
   },
-  all: { article: "Hamma maqolalar", news: "Hamma yangiliklar", discussion: "Hamma mavzular" },
+  all: { article: "Hamma maqolalar", news: "Hamma yangiliklar", discussion: "Hamma mavzular", quiz: "Hamma testlar" },
   more: { article: "Boshqa maqolalar", news: "Boshqa yangiliklar", discussion: "Boshqa mavzular" },
   community: "Mavzuni men ochaman, hisobi bor har kim fikrini yozishi mumkin.",
   newTopic: "Yangi mavzu ochish",
@@ -88,14 +103,15 @@ const en: typeof uz = {
   language: "O‘zbekcha",
   theme: "Appearance",
   themes: { system: "Same as system", light: "Light", dark: "Dark" },
-  sections: { article: "Articles", news: "News", discussion: "Community", projects: "Projects" },
+  sections: { article: "Articles", news: "News", discussion: "Community", quiz: "Quizzes", projects: "Projects" },
   empty: {
     article: "The first article isn’t out yet.",
     news: "No news yet.",
     discussion: "No topic has been opened yet.",
+    quiz: "The first quiz isn’t out yet.",
     projects: "No projects here yet.",
   },
-  all: { article: "All articles", news: "All news", discussion: "All topics" },
+  all: { article: "All articles", news: "All news", discussion: "All topics", quiz: "All quizzes" },
   more: { article: "More articles", news: "More news", discussion: "More topics" },
   community: "I open the topics, and anyone with an account can join in.",
   newTopic: "Open a new topic",

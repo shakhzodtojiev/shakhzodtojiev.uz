@@ -13,6 +13,8 @@ erDiagram
   POST ||--o{ COMMENT : has
   COMMENT ||--o{ COMMENT : "is answered by"
   POST }o--o{ TOPIC : "is about"
+  QUIZ ||--o{ QUESTION : has
+  QUIZ }o--o{ TOPIC : "is about"
   PROJECT }o--o{ TOPIC : "is about"
 ```
 
@@ -70,6 +72,21 @@ Every picture field also stores its width and height, so pages don't jump while 
 **Identity**: a way to sign in besides the password: `google`, `telegram`, `github` or `email`. `subject` is the provider's own ID for the person (or the email address). One subject belongs to one user, and a user has at most one identity per provider.
 
 **EmailCode**: a six-digit code sent by email. Only its hash is stored. It lives for 10 minutes and allows five tries. `user` is empty for a sign-in and set when a member confirms their email.
+
+## `quizzes`
+
+**Quiz**: a title, summary, topics, address and publishing time, the same fields as a post (both extend `Entry` in `portfolio`). It shows only when it has at least one question.
+
+**Question**
+
+| Field | Notes |
+| --- | --- |
+| `text` | Markdown, up to 2000 characters |
+| `options` | One answer per line, 2 to 8. The right one starts with `*` in the Uzbek field. The API removes the star |
+| `explanation` | Optional, returned only with the result |
+| `position` | Order inside the quiz |
+
+Visitors' answers and scores aren't stored.
 
 ## `comments`
 

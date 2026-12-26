@@ -32,6 +32,26 @@ export type Post = {
   active_at?: string;
 };
 
+export type QuizItem = {
+  slug: string;
+  title: string;
+  summary: string;
+  topics: Topic[];
+  /** How many questions there are */
+  questions: number;
+  lang: Lang;
+  published_at: string;
+};
+
+/** The right answers aren't here: they come only after the quiz is handed in. */
+export type Quiz = Omit<QuizItem, "questions"> & { draft: boolean; questions: { id: number; text: string; options: string[] }[] };
+export type QuizPage = { items: QuizItem[]; topics: Topic[]; page: number; pages: number };
+export type QuizResult = {
+  score: number;
+  total: number;
+  questions: { id: number; correct: number; explanation: string }[];
+};
+
 export type FullPost = Post & { body: string; updated_at: string; draft: boolean };
 export type PostPage = { items: Post[]; topics: Topic[]; page: number; pages: number };
 
@@ -45,6 +65,7 @@ export type Site = {
   articles: Post[];
   news: Post[];
   discussions: Post[];
+  quizzes: QuizItem[];
   projects: Project[];
 };
 
@@ -66,12 +87,40 @@ export const getSite = (lang: Lang, topic?: string) => read<Site>(url("/site/", 
 export const getPosts = (kind: Kind, lang: Lang, topic?: string, page?: string) =>
   read<PostPage>(url("/posts/", { kind, lang, topic, page }));
 
-export async function getPost(slug: string, lang: Lang, preview?: string): Promise<FullPost | null> {
-  const address = url(`/posts/${encodeURIComponent(slug)}/`, { lang, preview });
+export const getQuizzes = (lang: Lang, topic?: string, page?: string) =>
+  read<QuizPage>(url("/quizzes/", { lang, topic, page }));
+
+/** One article or quiz. A draft is never cached, so the owner sees every change at once. */
+async function one<T>(address: string, preview?: string): Promise<T | null> {
   const response = await fetch(address, preview ? { cache: "no-store" } : { next: { revalidate: 60 } });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Django returned ${response.status}`);
   return response.json();
+}
+
+export const getPost = (slug: string, lang: Lang, preview?: string) =>
+  one<FullPost>(url(`/posts/${encodeURIComponent(slug)}/`, { lang, preview }), preview);
+
+export const getQuiz = (slug: string, lang: Lang, preview?: string) =>
+  one<Quiz>(url(`/quizzes/${encodeURIComponent(slug)}/`, { lang, preview }), preview);
+
+/** The result, or the numbers of the questions left unanswered. */
+export async function checkQuiz(
+  quiz: { slug: string; lang: Lang; preview?: string },
+  answers: Record<string, number>,
+  ip: string,
+): Promise<{ status: number; result?: QuizResult; missing: string[] }> {
+  const { slug, lang, preview } = quiz;
+  const response = await fetch(url(`/quizzes/${encodeURIComponent(slug)}/check/`, { lang, preview }), {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Forwarded-For": ip },
+    body: JSON.stringify({ answers }),
+    cache: "no-store",
+  });
+  const { status } = response;
+  if (status === 200) return { status, result: await response.json(), missing: [] };
+  if (status === 400) return { status, missing: Object.keys((await response.json()).errors ?? {}) };
+  return { status, missing: [] };
 }
 
 export type NewMessage = { name: string; contact: string; text: string };
