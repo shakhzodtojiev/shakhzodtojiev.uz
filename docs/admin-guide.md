@@ -63,6 +63,8 @@ Pictures can be up to 10 MB. They are scaled down to 1600 pixels and their locat
    Another port
    ```
 
+   The answers are plain text: Markdown marks such as `` ` `` show as they are.
+
 4. **Tushuntirish** (explanation) is optional. It shows under the question after the visitor hands in the quiz.
 5. For another question, press **Yana qo'shish: Savol**. Questions follow the **Tartib** (order) number.
 6. Save, try the quiz with the **Ko'rib chiqish** (preview) link, then tick **Saytda ko'rinsin** and save.

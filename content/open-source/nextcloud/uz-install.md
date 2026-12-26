@@ -64,7 +64,7 @@ Birinchi safar image’lar yuklanadi, ular katta. Keyin brauzerda `http://localh
 
 ### 4. Hisobingizni yarating
 
-O‘ziga nom va kuchli parol yozing va **O‘rnatish** (Install) tugmasini bosing. Bu administrator hisobi bo‘ladi. Bazaga oid maydonlarga tegmang, ular `compose.yaml` dan to‘ldirilgan.
+O‘zingizga nom va kuchli parol yozing va **O‘rnatish** (Install) tugmasini bosing. Bu administrator hisobi bo‘ladi. Bazaga oid maydonlarga tegmang, ular `compose.yaml` dan to‘ldirilgan.
 
 Keyingi sahifa taqvim va pochta kabi ilovalarni taklif qiladi. Hozircha **O‘tkazib yuborish** (Skip) ni bosing, ularni keyin ham qo‘shasiz.
 

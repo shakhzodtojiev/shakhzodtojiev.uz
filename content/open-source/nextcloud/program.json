@@ -75,33 +75,33 @@
         "options_uz": [
           "Faqat fayllardan",
           "Faqat bazadan",
-          "*Baza va fayllardan, ustiga `.env` va `compose.yaml` dan",
-          "Faqat `nextcloud:35-apache` image’idan"
+          "*Baza va fayllardan, ustiga .env va compose.yaml dan",
+          "Faqat nextcloud:35-apache image’idan"
         ],
         "explanation_uz": "Bazada fayllar haqidagi ma’lumot, hisoblar va havolalar turadi. Biri bo‘lmasa, ikkinchisidan foyda yo‘q.",
         "text_en": "What does a full backup consist of?",
         "options_en": [
           "The files only",
           "The database only",
-          "The database and the files, plus `.env` and `compose.yaml`",
-          "The `nextcloud:35-apache` image only"
+          "The database and the files, plus .env and compose.yaml",
+          "The nextcloud:35-apache image only"
         ],
         "explanation_en": "The database holds the information about the files, the accounts and the links. One is of little use without the other."
       },
       {
         "text_uz": "Sizda Nextcloud 35, eng yangisi esa 37. Qanday yangilaysiz?",
         "options_uz": [
-          "`35` ni birdan `37` ga almashtirasiz",
+          "35 ni birdan 37 ga almashtirasiz",
           "*Nusxa olib, avval 36 ga, keyin 37 ga o‘tasiz",
-          "`docker compose down -v` qilib, 37 ni o‘rnatasiz",
+          "docker compose down -v qilib, 37 ni o‘rnatasiz",
           "Yangilab bo‘lmaydi, hammasini qo‘lda ko‘chirasiz"
         ],
         "explanation_uz": "Nextcloud katta versiyalardan bittalab o‘tadi. `down -v` esa fayllaringizni o‘chirib yuboradi.",
         "text_en": "You have Nextcloud 35 and the newest one is 37. How do you update?",
         "options_en": [
-          "Change `35` straight to `37`",
+          "Change 35 straight to 37",
           "Make a backup, then move to 36 first and to 37 after that",
-          "Run `docker compose down -v` and install 37",
+          "Run docker compose down -v and install 37",
           "It can't be updated, you move everything by hand"
         ],
         "explanation_en": "Nextcloud moves through major versions one at a time. And `down -v` would delete your files."
