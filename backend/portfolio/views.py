@@ -12,6 +12,8 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from comments.models import Comment
+from contribute.models import Task
+from contribute.serializers import TaskSerializer
 from courses.models import Course
 from courses.serializers import CourseSerializer, place
 from opensource.models import Program
@@ -98,6 +100,7 @@ class SiteView(ContentView):
         def posts(kind, count):
             return PostSerializer(self.posts(kind)[:count], many=True, context=self.context).data
 
+        tasks = Task.objects.visible()[:5]
         return Response(
             {
                 "profile": ProfileSerializer(profile, context=self.context).data,
@@ -109,6 +112,8 @@ class SiteView(ContentView):
                 "discussions": DiscussionSerializer(self.discussions()[:5], many=True, context=self.context).data,
                 "courses": CourseSerializer(self.courses()[:5], many=True, context=self.context).data,
                 "programs": ProgramSerializer(self.programs()[:5], many=True, context=self.context).data,
+                # Tasks have no topics, so a topic leaves none.
+                "tasks": [] if request.query_params.get("topic") else TaskSerializer(tasks, many=True, context=self.context).data,
                 "quizzes": QuizSerializer(self.quizzes()[:5], many=True, context=self.context).data,
                 "projects": ProjectSerializer(self.projects(), many=True, context=self.context).data,
             }

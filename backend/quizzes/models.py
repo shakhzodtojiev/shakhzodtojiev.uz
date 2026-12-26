@@ -1,5 +1,8 @@
+from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.db import models
+from django.db import models, transaction
+from django.db.models.functions import Greatest, Least
+from django.utils import timezone
 
 from portfolio.models import Entry, EntryQuerySet
 
@@ -98,3 +101,61 @@ class Question(models.Model):
     def correct(self):
         """Position of the right answer, counted from zero."""
         return next(number for number, line in enumerate(lines(self.options_uz)) if line.startswith(MARK))
+
+
+class ScoreQuerySet(models.QuerySet):
+    def shown(self):
+        """Scores of quizzes that visitors can open."""
+        return self.filter(quiz__in=Quiz.objects.visible())
+
+    def ranking(self):
+        """One row for each member who agreed to be in the ranking: the most points first, then who got there earlier."""
+        return (
+            self.shown()
+            .filter(user__is_active=True, user__is_staff=False, user__member__ranked=True)
+            .values("user")
+            .annotate(points=models.Sum("first"), quizzes=models.Count("pk"), last=models.Max("first_at"))
+            .order_by("-points", "last", "user")
+        )
+
+
+class Score(models.Model):
+    """A member's result in one quiz. The answers themselves are never stored.
+
+    The right answers show after the first try, so only the first one counts in the ranking.
+    """
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, models.DB_CASCADE, related_name="scores", verbose_name="foydalanuvchi")
+    quiz = models.ForeignKey(Quiz, models.DB_CASCADE, related_name="scores", verbose_name="test")
+    first = models.PositiveSmallIntegerField("birinchi urinish")
+    best = models.PositiveSmallIntegerField("eng yaxshi natija")
+    total = models.PositiveSmallIntegerField("savollar")
+    tries = models.PositiveIntegerField("urinishlar", default=1)
+    first_at = models.DateTimeField("birinchi marta yechgan", default=timezone.now)
+    last_at = models.DateTimeField("oxirgi marta yechgan", default=timezone.now)
+
+    objects = ScoreQuerySet.as_manager()
+
+    class Meta:
+        verbose_name = "test natijasi"
+        verbose_name_plural = "test natijalari"
+        ordering = ["-last_at"]
+        constraints = [models.UniqueConstraint(fields=["user", "quiz"], name="score_once_per_quiz")]
+
+    def __str__(self):
+        return f"{self.user}, {self.quiz}: {self.best}/{self.total}"
+
+    @classmethod
+    def record(cls, user, quiz, points, total):
+        """Returns whether this was the first try."""
+        start = {"first": points, "best": points, "total": total}
+        with transaction.atomic():
+            score, created = cls.objects.get_or_create(user=user, quiz=quiz, defaults=start)
+            if not created:
+                # A changed number of questions makes the old best result meaningless.
+                best = Greatest("best", points) if score.total == total else points
+                changes = {"best": best, "total": total, "tries": models.F("tries") + 1, "last_at": timezone.now()}
+                if score.total != total:
+                    changes["first"] = Least("first", total)
+                cls.objects.filter(pk=score.pk).update(**changes)
+        return created

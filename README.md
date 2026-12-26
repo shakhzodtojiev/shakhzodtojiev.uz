@@ -1,6 +1,6 @@
 # shakhzodtojiev.uz
 
-The personal site of Shakhzod Tojiev: articles, news, projects, lessons, quizzes, guides to open source programs, a community section, member accounts and a contact form, in Uzbek and English. All content is managed in the admin panel.
+The personal site of Shakhzod Tojiev: articles, news, projects, lessons, quizzes with a ranking, guides to open source programs, open tasks for new contributors, a community section, member accounts and a contact form, in Uzbek and English. All content is managed in the admin panel.
 
 Live at https://shakhzodtojiev.uz
 
@@ -41,6 +41,10 @@ The first start creates the tables and loads the first texts.
 | [Development](docs/development.md) | Working on the code, tests, translations, conventions |
 | [Changelog](CHANGELOG.md) | What was built and when |
 
+## Contributing
+
+You can write a page about an open source program you use, report a mistake or change the code: see [Contributing](CONTRIBUTING.md). Uzbek and English are both fine.
+
 ## Languages
 
 The code, comments and documentation are in English. The site is in Uzbek (the default) and English, and the admin panel is in Uzbek, so the texts people see on the pages stay in those languages.
@@ -49,4 +53,4 @@ The code, comments and documentation are in English. The site is in Uzbek (the d
 
 The code is under the [MIT License](LICENSE).
 
-The license doesn't cover what makes this Shakhzod Tojiev's own site: his photo (`public/shakhzod.jpg`), the texts about him, including the ones in `backend/portfolio/migrations/`, and the articles, lessons and pictures published on the site, including the ones in `content/`. Replace them with your own if you build a site from this code.
+The license doesn't cover what makes this Shakhzod Tojiev's own site: his photo (`public/shakhzod.jpg`), the texts about him, including the ones in `backend/portfolio/migrations/`, and the articles, lessons and pictures published on the site, including the ones in `content/`. Pages written by readers belong to the people named on them. Replace them with your own if you build a site from this code.

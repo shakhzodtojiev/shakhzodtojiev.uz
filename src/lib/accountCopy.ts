@@ -100,7 +100,7 @@ const uz = {
 
   remove: "Hisobni o‘chirish",
   removeText:
-    "Profilingiz, rasmingiz, izohlaringiz va kirish ma’lumotlaringiz butunlay o‘chadi, qaytarib bo‘lmaydi. Zaxira nusxalarda ular yana ikki haftagacha turadi.",
+    "Profilingiz, rasmingiz, izohlaringiz, test natijalaringiz va kirish ma’lumotlaringiz butunlay o‘chadi, qaytarib bo‘lmaydi. Zaxira nusxalarda ular yana ikki haftagacha turadi.",
   removeOpen: "Hisobimni o‘chirmoqchiman",
   removeDo: "Hisobni butunlay o‘chirish",
   removeStaff: "Admin hisobi saytdan o‘chirilmaydi. Uni admin paneldan boshqarasiz.",
@@ -254,7 +254,7 @@ const en: typeof uz = {
 
   remove: "Delete account",
   removeText:
-    "Your profile, photo, comments and sign-in details are deleted for good and can’t be brought back. Backup copies keep them for up to two more weeks.",
+    "Your profile, photo, comments, quiz results and sign-in details are deleted for good and can’t be brought back. Backup copies keep them for up to two more weeks.",
   removeOpen: "I want to delete my account",
   removeDo: "Delete my account for good",
   removeStaff: "An admin account can’t be deleted here. Manage it in the admin panel.",

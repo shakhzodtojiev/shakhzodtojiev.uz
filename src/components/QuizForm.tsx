@@ -1,17 +1,18 @@
 "use client";
 
 import { useActionState, useEffect, useRef, type ReactNode } from "react";
-import type { Lang } from "@/lib/copy";
+import Link from "next/link";
+import { ACCOUNT, PATHS, withNext, type Lang } from "@/lib/copy";
 import { submitQuiz, type QuizState } from "@/lib/quizActions";
 import { quizCopy } from "@/lib/quizCopy";
 
 type Question = { id: string; text: ReactNode; options: string[] };
-type Props = { lang: Lang; textLang: Lang; slug: string; preview?: string; path: string; questions: Question[] };
+type Props = { lang: Lang; textLang: Lang; slug: string; member: boolean; preview?: string; path: string; questions: Question[] };
 
 const initial: QuizState = { answers: {}, missing: [] };
 
 /** Works without JavaScript too: the page then comes back with the result in it. */
-export function QuizForm({ lang, textLang, slug, preview, path, questions }: Props) {
+export function QuizForm({ lang, textLang, slug, member, preview, path, questions }: Props) {
   const t = quizCopy[lang];
   const [state, action, pending] = useActionState(submitQuiz, initial);
   const { answers, missing, result, problem } = state;
@@ -24,6 +25,8 @@ export function QuizForm({ lang, textLang, slug, preview, path, questions }: Pro
     if (result) score.current?.focus();
     else if (missing.length) form.current?.querySelector<HTMLElement>('[data-missing="true"] input')?.focus();
   }, [result, missing]);
+
+  const signIn = !preview && <Link href={withNext(ACCOUNT[lang].login, path)}>{t.signIn}</Link>;
 
   function option(question: Question, text: string, place: number, correct?: number) {
     const picked = answers[question.id] === place;
@@ -54,6 +57,19 @@ export function QuizForm({ lang, textLang, slug, preview, path, questions }: Pro
           <a className="cta" href={path}>
             {t.again}
           </a>
+          {!preview && (
+            <p className="quiz-saved">
+              {result.saved ? (
+                <>
+                  {t.saved[result.saved]} <Link href={PATHS[lang].ranking}>{t.seeRanking}</Link>
+                </>
+              ) : (
+                <>
+                  {t.notSaved} {signIn}
+                </>
+              )}
+            </p>
+          )}
         </div>
       )}
       <ol className="questions">
@@ -101,7 +117,7 @@ export function QuizForm({ lang, textLang, slug, preview, path, questions }: Pro
           <button type="submit" disabled={pending}>
             {pending ? t.sending : t.submit}
           </button>
-          <p className="hint">{t.private}</p>
+          <p className="hint">{member ? t.privateMember : t.private} {!member && signIn}</p>
         </>
       )}
       <p className="form-result" role="status" data-result={problem}>

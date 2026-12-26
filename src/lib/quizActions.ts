@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { getKey } from "./account";
 import { checkQuiz, type QuizResult } from "./api";
 import type { Lang } from "./copy";
 
@@ -26,7 +27,7 @@ export async function submitQuiz(_: QuizState, form: FormData): Promise<QuizStat
 
   const ip = (await headers()).get("x-real-ip") ?? "0.0.0.0";
   try {
-    const { status, result, missing } = await checkQuiz(quiz, answers, ip);
+    const { status, result, missing } = await checkQuiz(quiz, answers, ip, await getKey());
     if (result) return { answers, missing: [], result };
     // A question that isn't on this page means the quiz was changed in the meantime.
     if (missing.length && missing.every((id) => ids.includes(id) && !(id in answers))) return { answers, missing };

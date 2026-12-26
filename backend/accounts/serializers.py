@@ -23,6 +23,19 @@ def one_line(value):
     return " ".join(value.split())
 
 
+def author(user):
+    """Who wrote a comment or stands in the ranking."""
+    member = user.member
+    return {
+        # null for a hidden profile that has no name yet.
+        "name": member.shown_name,
+        "avatar": reverse("media", args=[member.avatar.name]) if member.avatar else None,
+        # A hidden profile's address and login aren't revealed here either.
+        "username": user.username if member.public else None,
+        "owner": user.is_superuser,
+    }
+
+
 class CardSerializer(serializers.ModelSerializer):
     """The public profile. The email is never added here."""
 
@@ -50,7 +63,7 @@ class MeSerializer(CardSerializer):
     identities = serializers.SerializerMethodField()
 
     class Meta(CardSerializer.Meta):
-        fields = [*CardSerializer.Meta.fields, "email", "staff", "shown_name", "has_password", "identities"]
+        fields = [*CardSerializer.Meta.fields, "ranked", "email", "staff", "shown_name", "has_password", "identities"]
 
     def get_has_password(self, member):
         return member.user.has_usable_password()
@@ -65,7 +78,7 @@ class ProfileSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Member
-        fields = ["name", "work", "city", "about", "website", "telegram", "github", "public"]
+        fields = ["name", "work", "city", "about", "website", "telegram", "github", "public", "ranked"]
 
     def validate_website(self, value):
         if value and "://" not in value:

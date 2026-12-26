@@ -1,6 +1,6 @@
 export type Lang = "uz" | "en";
 export type Kind = "article" | "news" | "discussion";
-export type Section = "home" | Kind | "course" | "quiz" | "program" | "projects";
+export type Section = "home" | Kind | "course" | "quiz" | "program" | "contribute" | "ranking" | "projects";
 
 export const SITE_URL = "https://shakhzodtojiev.uz";
 
@@ -14,6 +14,8 @@ export const PATHS: Record<Lang, Record<Section, string>> = {
     course: "/lessons",
     quiz: "/quizzes",
     program: "/open-source",
+    contribute: "/contribute",
+    ranking: "/ranking",
     projects: "/projects",
   },
   en: {
@@ -24,6 +26,8 @@ export const PATHS: Record<Lang, Record<Section, string>> = {
     course: "/en/lessons",
     quiz: "/en/quizzes",
     program: "/en/open-source",
+    contribute: "/en/contribute",
+    ranking: "/en/ranking",
     projects: "/en/projects",
   },
 };
@@ -35,14 +39,17 @@ export const ACCOUNT: Record<Lang, Record<AccountPage, string>> = {
   en: { login: "/en/login", signup: "/en/signup", forgot: "/en/password", settings: "/en/settings", member: "/en/members" },
 };
 
-/** Someone who went to sign in from an article or a community topic returns there. No other address is accepted. */
-export const safeNext = (value: unknown) =>
-  typeof value === "string" && /^(\/en)?\/(articles|community)\/[\w-]+$/.test(value) ? value : undefined;
-
-export const withNext = (path: string, next?: string) => (next ? `${path}${path.includes("?") ? "&" : "?"}next=${next}` : path);
-
 export const COMMENTS = "#comments";
 export const COMMENTS_TITLE = "comments-title";
+
+/** Someone who went to sign in from an article, a community topic, a quiz or the ranking returns there. No other address is accepted. */
+export const safeNext = (value: unknown) =>
+  typeof value === "string" && /^(\/en)?\/((articles|community|quizzes)\/[\w-]+|ranking)$/.test(value) ? value : undefined;
+
+/** Where the sign-in leads back to: the comments, on pages that have them. */
+export const backTo = (next: string) => (/^(\/en)?\/(articles|community)\//.test(next) ? next + COMMENTS : next);
+
+export const withNext = (path: string, next?: string) => (next ? `${path}${path.includes("?") ? "&" : "?"}next=${next}` : path);
 
 export const otherLang = (lang: Lang): Lang => (lang === "uz" ? "en" : "uz");
 
@@ -52,7 +59,7 @@ const uz = {
   language: "English",
   theme: "Ko‘rinish",
   themes: { system: "Tizim bo‘yicha", light: "Yorug‘", dark: "Qorong‘i" },
-  sections: { article: "Maqolalar", news: "Yangiliklar", discussion: "Hamjamiyat", course: "Darslar", quiz: "Testlar", program: "Open source", projects: "Loyihalar" },
+  sections: { article: "Maqolalar", news: "Yangiliklar", discussion: "Hamjamiyat", course: "Darslar", quiz: "Testlar", program: "Open source", contribute: "Hissa qo‘shing", ranking: "Reyting", projects: "Loyihalar" },
   empty: {
     article: "Birinchi maqola hali chiqmagan.",
     news: "Birinchi yangilik hali chiqmagan.",
@@ -62,7 +69,7 @@ const uz = {
     program: "Birinchi dastur hali chiqmagan.",
     projects: "Loyihalar hali qo‘shilmagan.",
   },
-  all: { article: "Hamma maqolalar", news: "Hamma yangiliklar", discussion: "Hamma mavzular", course: "Hamma kurslar", quiz: "Hamma testlar", program: "Hamma dasturlar" },
+  all: { article: "Hamma maqolalar", news: "Hamma yangiliklar", discussion: "Hamma mavzular", course: "Hamma kurslar", quiz: "Hamma testlar", program: "Hamma dasturlar", contribute: "Hamma topshiriqlar" },
   more: { article: "Boshqa maqolalar", news: "Boshqa yangiliklar", discussion: "Boshqa mavzular" },
   community: "Mavzuni men ochaman, hisobi bor har kim fikrini yozishi mumkin.",
   newTopic: "Yangi mavzu ochish",
@@ -109,7 +116,7 @@ const en: typeof uz = {
   language: "O‘zbekcha",
   theme: "Appearance",
   themes: { system: "Same as system", light: "Light", dark: "Dark" },
-  sections: { article: "Articles", news: "News", discussion: "Community", course: "Lessons", quiz: "Quizzes", program: "Open source", projects: "Projects" },
+  sections: { article: "Articles", news: "News", discussion: "Community", course: "Lessons", quiz: "Quizzes", program: "Open source", contribute: "Contribute", ranking: "Ranking", projects: "Projects" },
   empty: {
     article: "The first article isn’t out yet.",
     news: "No news yet.",
@@ -119,7 +126,7 @@ const en: typeof uz = {
     program: "The first program isn’t out yet.",
     projects: "No projects here yet.",
   },
-  all: { article: "All articles", news: "All news", discussion: "All topics", course: "All courses", quiz: "All quizzes", program: "All programs" },
+  all: { article: "All articles", news: "All news", discussion: "All topics", course: "All courses", quiz: "All quizzes", program: "All programs", contribute: "All tasks" },
   more: { article: "More articles", news: "More news", discussion: "More topics" },
   community: "I open the topics, and anyone with an account can join in.",
   newTopic: "Open a new topic",

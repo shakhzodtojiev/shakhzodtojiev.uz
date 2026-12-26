@@ -30,7 +30,7 @@ Base address: `http://django:8000/api/v1` inside Docker, `http://localhost:8100/
 
 Everything the home page needs. Optional `topic=<slug>` filters articles, news, discussions, courses, quizzes and projects.
 
-Returns `profile`, `links`, `fields` (all topics), `topics` (only those with something published), up to 5 `articles`, up to 5 `news`, up to 5 `discussions`, up to 5 `courses`, up to 5 `quizzes`, and all published `projects`.
+Returns `profile`, `links`, `fields` (all topics), `topics` (only those with something published), up to 5 `articles`, up to 5 `news`, up to 5 `discussions`, up to 5 `courses`, up to 5 `programs`, up to 5 `tasks` (none with a topic), up to 5 `quizzes`, and all published `projects`.
 
 ### `GET /posts/`
 
@@ -54,9 +54,15 @@ One quiz. `questions` is a list of `id`, `text` (Markdown) and `options`. It say
 
 ### `POST /quizzes/<slug>/check/`
 
-Body: `{"answers": {"<question id>": <place of the option, from 0>}}`. Returns `score`, `total` and, for each question, `id`, `correct` and `explanation`. Nothing is stored.
+Body: `{"answers": {"<question id>": <place of the option, from 0>}}`. Returns `score`, `total`, `saved` and, for each question, `id`, `correct` and `explanation`.
+
+Without a key nothing is stored and `saved` is `null`. With a key the result is kept: `saved` is `first` on the first try and `again` later. The answers aren't stored, and neither is the result of a draft.
 
 When a question has no valid answer, it returns 400 with `{"errors": {"<question id>": "missing"}}` and gives no right answers away.
+
+### `GET /ranking/`
+
+Up to 100 members who agreed to show their results, in `items`: `place`, `author` (as in comments), `points` and `quizzes`. `most` is how many points all the quizzes hold.
 
 ### `GET /courses/`
 
@@ -72,7 +78,11 @@ A page of 12 open source programs. Parameters: `topic`, `page`. Returns `items`,
 
 ### `GET /programs/<slug>/`
 
-One program, with `body` and `install` (Markdown), `cover`, `site_url`, `repo_url`, `tested_version`, `tested_at`, `quiz` (`slug`, `title`, `lang`, or `null`), `video_url`, `updated_at` and `draft`. Drafts open with `preview=<token>`.
+One program, with `body` and `install` (Markdown), `cover`, `site_url`, `repo_url`, `tested_version`, `tested_at`, `quiz` (`slug`, `title`, `lang`, or `null`), `video_url`, `author` (`name` and `github` of a reader who wrote the page, or `null`), `updated_at` and `draft`. Drafts open with `preview=<token>`.
+
+### `GET /tasks/`
+
+Open tasks in other projects, in `items`: `id`, `kind`, `project`, `title`, `text`, `url`, `easy` and `lang`. `kind=translation|text|code|test` leaves only one kind. `kinds` lists the kinds that have tasks, `guide` is the address of the first contribution article or `null`.
 
 ### `POST /messages/`
 
@@ -117,6 +127,10 @@ Which sign-in methods have keys: `{"email": false, "google": true, "telegram": f
 
 A public profile. Hidden and blocked members return 404. The email is never included.
 
+### `GET /members/<username>/scores/`
+
+The quiz results on a public profile: `items` with `slug`, `title`, `lang`, `first`, `best`, `total` and `last_at`, and `points`. 404 unless the member agreed to show them.
+
 ## Your own account
 
 All of these need a key.
@@ -124,7 +138,9 @@ All of these need a key.
 | Endpoint | What it does |
 | --- | --- |
 | `GET /me/` | The profile plus `email`, `staff`, `shown_name`, `has_password`, `identities` and `admin` (the panel's address, admins only) |
-| `PATCH /me/` | Changes `name`, `work`, `city`, `about`, `website`, `telegram`, `github`, `public` |
+| `PATCH /me/` | Changes `name`, `work`, `city`, `about`, `website`, `telegram`, `github`, `public`, `ranked` |
+| `GET /me/scores/` | Your quiz results, as above, and your `place` in the ranking or `null` |
+| `DELETE /me/scores/` | Deletes all of them |
 | `PUT /me/avatar/` | Multipart field `avatar`: JPEG, PNG or WebP up to 5 MB |
 | `DELETE /me/avatar/` | Removes the avatar |
 | `PATCH /me/account/` | Changes `username` and `email` (guarded) |

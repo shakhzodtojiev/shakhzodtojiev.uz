@@ -59,6 +59,27 @@ services:
       db:
         condition: service_healthy
 
+  # Four times a day: takes finished open source tasks off the site and looks for new ones on GitHub.
+  tasks:
+    build: ./backend
+    logging: *logging
+    restart: unless-stopped
+    init: true
+    mem_limit: 192m
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    networks: [web, data]
+    entrypoint: ["sh", "-c", "while true; do python manage.py sync_tasks || true; sleep 21600; done"]
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?DJANGO_SECRET_KEY is missing from .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is missing from .env}
+    # The image checks the web server, which doesn't run here.
+    healthcheck:
+      disable: true
+    depends_on:
+      django:
+        condition: service_healthy
+
   db:
     image: postgres:18
     logging: *logging

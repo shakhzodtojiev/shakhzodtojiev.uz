@@ -2,9 +2,10 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { getDevices, getMe, getMethods, PROVIDERS, type Me, type Method, type Provider } from "@/lib/account";
-import { changeMethod, confirmEmail, endSession, logout, removeAccount, saveAccount, savePassword, saveProfile } from "@/lib/accountActions";
+import { changeMethod, confirmEmail, endSession, logout, removeAccount, removeScores, saveAccount, savePassword, saveProfile, saveRanked } from "@/lib/accountActions";
 import { accountCopy, errorText } from "@/lib/accountCopy";
 import { ACCOUNT, formatTime, otherLang, type Lang } from "@/lib/copy";
+import { rankingCopy } from "@/lib/rankingCopy";
 import { AccountForm, Check, Field, NoEnter, Submit } from "./AccountForm";
 import { AvatarForm } from "./AvatarForm";
 import { CleanAddress } from "./CleanAddress";
@@ -105,6 +106,7 @@ export async function SettingsPage({ lang, searchParams }: Props) {
   const error = typeof query.error === "string" ? errorText(lang, "form", query.error) : undefined;
   const welcome = query.new !== undefined ? (me.public ? t.welcome : t.welcomeHidden) : undefined;
   const good = linked ?? welcome;
+  const r = rankingCopy[lang];
 
   return (
     <Frame lang={lang} alternate={ACCOUNT[otherLang(lang)].settings} className="settings">
@@ -160,6 +162,23 @@ export async function SettingsPage({ lang, searchParams }: Props) {
           {me.staff && <p className="hint">{t.adminHint}</p>}
           <Submit>{t.save}</Submit>
         </AccountForm>
+      </Part>
+
+      <Part id="scores" title={r.part} text={r.partText}>
+        {me.staff ? (
+          <p>{r.staff}</p>
+        ) : (
+          <AccountForm lang={lang} action={saveRanked} done={{ saved: t.saved }}>
+            <Check name="ranked" label={r.show} checked={me.ranked} />
+            <Submit>{t.save}</Submit>
+          </AccountForm>
+        )}
+        <details className="after">
+          <summary>{r.removeOpen}</summary>
+          <AccountForm lang={lang} action={removeScores} done={{ saved: r.removed }}>
+            <Submit kind="danger">{r.remove}</Submit>
+          </AccountForm>
+        </details>
       </Part>
 
       <Part id="account" title={t.account} text={t.accountText}>

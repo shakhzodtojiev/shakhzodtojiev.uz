@@ -3,7 +3,7 @@ from django.db.models import Count
 
 from portfolio.admin import PreviewMixin, hide, publish
 
-from .models import Question, Quiz
+from .models import Question, Quiz, Score
 
 
 class QuestionInline(admin.StackedInline):
@@ -43,3 +43,20 @@ class QuizAdmin(PreviewMixin, admin.ModelAdmin):
     @admin.display(description="Savollar", ordering="count")
     def question_count(self, quiz):
         return quiz.count
+
+
+@admin.register(Score)
+class ScoreAdmin(admin.ModelAdmin):
+    """Read only: a result comes only from taking the quiz. It can be deleted."""
+
+    list_display = ["user", "quiz", "first", "best", "total", "tries", "last_at"]
+    list_filter = ["quiz"]
+    list_select_related = ["user", "quiz"]
+    search_fields = ["user__username", "user__member__name", "quiz__title_uz"]
+    date_hierarchy = "last_at"
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False

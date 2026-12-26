@@ -2,7 +2,7 @@ from rest_framework import serializers
 
 from portfolio.serializers import TopicSerializer, TranslatedField
 
-from .models import Question, Quiz
+from .models import Question, Quiz, Score
 
 
 class QuizSerializer(serializers.ModelSerializer):
@@ -49,3 +49,17 @@ class ResultSerializer(serializers.ModelSerializer):
     class Meta:
         model = Question
         fields = ["id", "correct", "explanation"]
+
+
+class QuizNameSerializer(QuizSerializer):
+    class Meta(QuizSerializer.Meta):
+        fields = ["slug", "title", "lang"]
+
+
+class ScoreSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Score
+        fields = ["first", "best", "total", "last_at"]
+
+    def to_representation(self, score):
+        return {**QuizNameSerializer(score.quiz, context=self.context).data, **super().to_representation(score)}

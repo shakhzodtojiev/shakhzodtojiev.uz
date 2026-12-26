@@ -12,6 +12,7 @@ import { PostList } from "./PostList";
 import { ProgramList } from "./ProgramList";
 import { Projects } from "./Projects";
 import { QuizList } from "./QuizList";
+import { TaskList } from "./TaskList";
 import { TopicFilter } from "./TopicFilter";
 
 function Latest({ kind, posts, lang, topic }: { kind: Kind; posts: Post[]; lang: Lang; topic?: string }) {
@@ -38,7 +39,7 @@ export async function Home({ lang, searchParams }: { lang: Lang; searchParams: P
   let site = await getSite(lang);
   const topic = site.topics.find(({ slug }) => slug === asked)?.slug;
   if (topic) site = await getSite(lang, topic);
-  const { profile, links, fields, topics, articles, news, discussions, courses, quizzes, programs, projects } = site;
+  const { profile, links, fields, topics, articles, news, discussions, courses, quizzes, programs, tasks, projects } = site;
   const t = copy[lang];
 
   return (
@@ -106,6 +107,16 @@ export async function Home({ lang, searchParams }: { lang: Lang; searchParams: P
                 {t.all.program}
               </Link>
             )}
+          </section>
+        )}
+
+        {tasks.length > 0 && (
+          <section className="block" aria-labelledby="contribute">
+            <h2 id="contribute">{t.sections.contribute}</h2>
+            <TaskList tasks={tasks} lang={lang} />
+            <Link className="all" href={PATHS[lang].contribute}>
+              {t.all.contribute}
+            </Link>
           </section>
         )}
 

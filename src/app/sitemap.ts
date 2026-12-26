@@ -18,7 +18,7 @@ const allPosts = (kind: Kind) => every((page) => getPosts(kind, "en", undefined,
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
-  const [{ projects }, articles, news, discussions, { items: courses }, quizzes, programs] = await Promise.all([
+  const [{ projects, tasks }, articles, news, discussions, { items: courses }, quizzes, programs] = await Promise.all([
     getSite("uz"),
     allPosts("article"),
     allPosts("news"),
@@ -36,6 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (courses.length) sections.push("course");
   if (quizzes.length) sections.push("quiz");
   if (programs.length) sections.push("program");
+  if (tasks.length) sections.push("contribute");
   if (projects.length) sections.push("projects");
 
   const pair = (uz: string, en: string, lastModified?: string): MetadataRoute.Sitemap => {

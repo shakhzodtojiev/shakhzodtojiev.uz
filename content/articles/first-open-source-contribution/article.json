@@ -1,0 +1,105 @@
+{
+  "title_uz": "Open source’ga birinchi hissangiz",
+  "title_en": "Your first open source contribution",
+  "summary_uz": "Topshiriq tanlashdan o‘zgarishingiz qabul qilinguncha: hammasi brauzerda, qadam-baqadam.",
+  "summary_en": "From picking a task to having your change accepted, step by step in the browser.",
+  "topics": [],
+  "quiz": {
+    "title_uz": "Open source’ga birinchi hissa testi",
+    "title_en": "First open source contribution quiz",
+    "summary_uz": "GitHub’da birinchi o‘zgarishni yuborish haqida 5 ta savol.",
+    "summary_en": "5 questions about sending your first change on GitHub.",
+    "questions": [
+      {
+        "text_uz": "Fork nima?",
+        "options_uz": [
+          "Loyihadagi xato haqidagi xabar",
+          "*Birovning reposidan o‘z hisobingizga olingan nusxa",
+          "Loyihani o‘chirish tugmasi",
+          "Pullik GitHub hisobi"
+        ],
+        "explanation_uz": "Nusxada bemalol o‘zgartirasiz, asl loyihaga hech narsa bo‘lmaydi.",
+        "text_en": "What is a fork?",
+        "options_en": [
+          "A report about a bug in a project",
+          "A copy of someone else's repo in your own account",
+          "A button that deletes a project",
+          "A paid GitHub account"
+        ],
+        "explanation_en": "You can change anything in the copy, and nothing happens to the original."
+      },
+      {
+        "text_uz": "Topshiriq yoqdi va uni bajarmoqchisiz. Avval nima qilasiz?",
+        "options_uz": [
+          "*Qoidalarini o‘qib, topshiriqqa qisqa izoh yozasiz",
+          "Darrov pull request ochasiz",
+          "Loyiha egasiga pul yuborasiz",
+          "Boshqa hech kim qilmasin deb topshiriqni yopasiz"
+        ],
+        "explanation_uz": "Izoh ikki kishi bitta ishni qilib qo‘ymasligi uchun kerak.",
+        "text_en": "You like a task and want to do it. What comes first?",
+        "options_en": [
+          "Read the rules and leave a short comment on the task",
+          "Open a pull request right away",
+          "Send money to the owner",
+          "Close the task so nobody else does it"
+        ],
+        "explanation_en": "The comment keeps two people from doing the same work."
+      },
+      {
+        "text_uz": "Pull request izohidagi `Closes #103` nima qiladi?",
+        "options_uz": [
+          "103 ta faylni yopadi",
+          "Pull request’ni 103 kundan keyin yopadi",
+          "*O‘zgarish qabul qilinsa, 103-topshiriqni yopadi",
+          "Loyihani 103-versiyaga o‘tkazadi"
+        ],
+        "explanation_uz": "Shunda loyiha egasi topshiriqni qo‘lda yopib o‘tirmaydi.",
+        "text_en": "What does `Closes #103` in a pull request do?",
+        "options_en": [
+          "Closes 103 files",
+          "Closes the pull request after 103 days",
+          "Closes task 103 when the change is accepted",
+          "Moves the project to version 103"
+        ],
+        "explanation_en": "The owner of the project doesn't have to close the task by hand."
+      },
+      {
+        "text_uz": "Pull request’ingizga “shu qatorni o‘zgartiring” deb yozishdi. Nima qilasiz?",
+        "options_uz": [
+          "Yangi pull request ochasiz",
+          "Hisobingizni o‘chirasiz",
+          "Hech narsa qilmaysiz, o‘zi qabul bo‘ladi",
+          "*O‘sha branch’da faylni yana o‘zgartirasiz"
+        ],
+        "explanation_uz": "Pull request o‘sha branch’ga bog‘langan, shuning uchun o‘zi yangilanadi.",
+        "text_en": "Someone writes “please change this line” on your pull request. What do you do?",
+        "options_en": [
+          "Open a new pull request",
+          "Delete your account",
+          "Nothing, it will be accepted by itself",
+          "Change the file again on the same branch"
+        ],
+        "explanation_en": "The pull request follows that branch, so it updates by itself."
+      },
+      {
+        "text_uz": "Qaysi biri open source’ga hissa bo‘ladi?",
+        "options_uz": [
+          "Faqat yangi funksiya yozish",
+          "Faqat xavfsizlik xatosini topish",
+          "*Tarjimadagi bitta so‘zni to‘g‘rilash ham",
+          "Faqat pul berish"
+        ],
+        "explanation_uz": "Hissaning kattaligi emas, foydasi muhim.",
+        "text_en": "Which of these is an open source contribution?",
+        "options_en": [
+          "Only writing a new feature",
+          "Only finding a security flaw",
+          "Even fixing one word in a translation",
+          "Only giving money"
+        ],
+        "explanation_en": "What matters is that it helps, not how big it is."
+      }
+    ]
+  }
+}

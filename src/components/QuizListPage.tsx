@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import { getQuizzes } from "@/lib/api";
 import { copy, PATHS, type Lang } from "@/lib/copy";
@@ -23,6 +24,9 @@ export async function QuizListPage({ lang, searchParams }: { lang: Lang; searchP
       <main className="listing" id="main">
         <h1>{t.sections.quiz}</h1>
         <p className="listing-lead">{quizCopy[lang].lead}</p>
+        <p className="listing-beside">
+          <Link href={PATHS[lang].ranking}>{quizCopy[lang].seeRanking}</Link>
+        </p>
         <TopicFilter lang={lang} path={path} topics={topics} current={topic} />
         {items.length > 0 ? <QuizList quizzes={items} lang={lang} /> : <p className="empty">{t.empty.quiz}</p>}
         <Pages lang={lang} path={path} topic={topic} page={page} pages={pages} />

@@ -100,6 +100,16 @@ class ProgramTests(TestCase):
             with self.subTest(fields), self.assertRaises(ValidationError):
                 Program(title_uz="Nextcloud", slug="nextcloud", body_uz="Matn", **fields).full_clean()
 
+    def test_a_reader_who_wrote_the_page_is_named(self):
+        item = program(author_name="Ali Valiyev", author_github="https://github.com/ali-v")
+        item.full_clean()
+        item.save()
+        self.assertEqual(self.get(f"programs/{item.slug}/")["author"], {"name": "Ali Valiyev", "github": "ali-v"})
+        self.assertIsNone(self.get(f"programs/{program('Boshqa').slug}/")["author"])
+        item.author_name = ""
+        with self.assertRaises(ValidationError):
+            item.full_clean()
+
     def test_deleting_the_quiz_keeps_the_program(self):
         item = program(quiz=quiz())
         Quiz.objects.all().delete()

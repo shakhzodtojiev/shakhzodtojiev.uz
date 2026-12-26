@@ -1218,6 +1218,132 @@ main {
   margin-top: 1.25rem;
 }
 
+/* Contributing */
+
+.listing-beside {
+  margin-top: 1rem;
+}
+
+.listing-beside a,
+.write-links a:not(.cta) {
+  font-weight: 650;
+}
+
+.listing-note {
+  margin-top: 2rem;
+  max-width: 62ch;
+  color: var(--ink-soft);
+}
+
+.write-page {
+  max-width: 46rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.steps {
+  margin-top: 1.25rem;
+  padding-left: 1.5rem;
+  list-style: decimal;
+}
+
+.steps li + li {
+  margin-top: 0.5rem;
+}
+
+.write-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1.5rem;
+}
+
+.program-part .write-links .cta {
+  margin-top: 0;
+}
+
+/* Quiz results and the ranking */
+
+.quiz-saved {
+  flex-basis: 100%;
+  color: var(--ink-soft);
+}
+
+.ranking-you {
+  margin-top: 2rem;
+  max-width: 46rem;
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--line);
+}
+
+.ranking-you .cta,
+.ranking-you .form {
+  margin-top: 1rem;
+}
+
+.ranking-you .hint {
+  margin-top: 0.75rem;
+}
+
+.ranking-place {
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.ranking {
+  margin-top: 1.5rem;
+  max-width: 46rem;
+}
+
+.ranking li {
+  display: grid;
+  grid-template-columns: 2.25rem 2.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 0.875rem;
+  padding-block: 0.875rem;
+}
+
+.ranking li + li {
+  border-top: 1px solid var(--line);
+}
+
+.ranking .avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.125rem;
+}
+
+.ranking-number {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ranking-name {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.ranking-points {
+  display: grid;
+  text-align: right;
+}
+
+.ranking-points span {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.member-scores {
+  margin-top: 3rem;
+}
+
+.member-scores .rows {
+  margin-top: 1rem;
+}
+
 /* Courses and lessons */
 
 .lessons {

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getMe, getMember } from "@/lib/account";
+import { getMe, getMember, getMyScores, getScores, type Me } from "@/lib/account";
 import { accountCopy } from "@/lib/accountCopy";
 import { ACCOUNT, formatDate, otherLang, type Lang } from "@/lib/copy";
+import { rankingCopy } from "@/lib/rankingCopy";
+import { quizPath } from "../QuizList";
 import { Avatar } from "./Avatar";
 import { Frame, privateMetadata } from "./EntryPages";
 
@@ -31,6 +33,10 @@ export function memberRoute(lang: Lang) {
       member.telegram && { href: `https://t.me/${member.telegram}`, label: `Telegram: ${member.telegram}` },
       member.github && { href: `https://github.com/${member.github}`, label: `GitHub: ${member.github}` },
     ].filter((link) => link !== "");
+    const r = rankingCopy[lang];
+    // The owner always sees their own results, everyone else only with the owner's agreement.
+    const scores = mine ? await getMyScores(lang) : await getScores(member.username, lang);
+    const secret = mine && !((member as Me).ranked && member.public);
     const alternate = `${ACCOUNT[otherLang(lang)].member}/${encodeURIComponent(member.username)}`;
 
     return (
@@ -59,6 +65,25 @@ export function memberRoute(lang: Lang) {
               </li>
             ))}
           </ul>
+        )}
+        {scores && scores.items.length > 0 && (
+          <section className="member-scores" aria-labelledby="scores-title">
+            <h2 id="scores-title">{r.results}</h2>
+            <p className="meta">
+              <span>{r.total(scores.points)}</span>
+              {secret && <span>{r.onlyYou}</span>}
+            </p>
+            <ul className="rows">
+              {scores.items.map((score) => (
+                <li key={score.slug}>
+                  <h3 lang={score.lang === lang ? undefined : score.lang}>
+                    <Link href={quizPath(score, lang)}>{score.title}</Link>
+                  </h3>
+                  <p>{r.best(score.best, score.total)}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
         {mine && (
           <Link className="cta" href={ACCOUNT[lang].settings}>

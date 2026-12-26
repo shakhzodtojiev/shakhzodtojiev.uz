@@ -3,16 +3,16 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { deviceName, dropKey, PROVIDERS, saveFlow, saveKey, takeFlow, type Provider } from "./account";
-import { ACCOUNT, COMMENTS, PATHS, safeNext, type Lang } from "./copy";
+import { ACCOUNT, backTo, PATHS, safeNext, type Lang } from "./copy";
 import { ask, askAs, change, failed, keep, read, refused, type FormState } from "./forms";
 
 type Entered = { key: string; new?: boolean };
 
-/** Someone who signed in to comment returns to the article, everyone else goes to settings, where their profile and the sign-out button are. */
+/** Someone who signed in from an article or a quiz returns there, everyone else goes to settings, where their profile and the sign-out button are. */
 async function enter({ key, new: isNew }: Entered, lang: Lang, next?: string): Promise<never> {
   await saveKey(key);
   const back = safeNext(next);
-  if (back) redirect(back + COMMENTS);
+  if (back) redirect(backTo(back));
   redirect(ACCOUNT[lang].settings + (isNew ? "?new" : ""));
 }
 
@@ -97,6 +97,14 @@ export async function reset(_: FormState, form: FormData): Promise<FormState> {
 export async function saveProfile(_: FormState, form: FormData): Promise<FormState> {
   const { name, work, city, about, website, telegram, github, public: shown } = read(form).values;
   return change("/me/", "PATCH", form, { name, work, city, about, website, telegram, github, public: shown === "on" });
+}
+
+export async function saveRanked(_: FormState, form: FormData): Promise<FormState> {
+  return change("/me/", "PATCH", form, { ranked: read(form).values.ranked === "on" });
+}
+
+export async function removeScores(_: FormState, form: FormData): Promise<FormState> {
+  return change("/me/scores/", "DELETE", form);
 }
 
 export async function saveAvatar(_: FormState, form: FormData): Promise<FormState> {

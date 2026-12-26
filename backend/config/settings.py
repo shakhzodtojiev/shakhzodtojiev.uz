@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "quizzes",
     "courses",
     "opensource",
+    "contribute",
 ]
 
 MIDDLEWARE = [

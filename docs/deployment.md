@@ -142,6 +142,8 @@ docker compose --env-file ../.env restart web            # restart one container
 grep ADMIN_PATH ../.env                                  # the admin panel's address
 ```
 
+The `tasks` container writes one line each time it asks GitHub: `docker compose --env-file ../.env logs tasks`.
+
 ## When something is wrong
 
 | Sign | Where to look |

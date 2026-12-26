@@ -10,20 +10,23 @@ flowchart LR
   W -->|/api/v1 inside Docker| D
   D --> P[(db: PostgreSQL)]
   K[backup] -->|daily dump| P
+  T[tasks] --> P
+  T -->|public issues| G[api.github.com]
   K -->|daily archive| M[(media volume)]
   D --> M
 ```
 
-Four containers run under one Compose project named `shakhzodtojiev`:
+Five containers run under one Compose project named `shakhzodtojiev`:
 
 | Container | Job | Reachable from |
 | --- | --- | --- |
 | `web` | Renders the pages, handles forms and cookies | `127.0.0.1:3100` on the host |
 | `django` | API for the site, admin panel, uploaded pictures | `127.0.0.1:8100` on the host |
-| `db` | PostgreSQL 18 | `django` and `backup` only |
+| `tasks` | Asks GitHub four times a day which open source tasks are still open | Nothing |
+| `db` | PostgreSQL 18 | `django`, `tasks` and `backup` only |
 | `backup` | Daily copies of the database and pictures | Nothing |
 
-There are two Docker networks. `web` joins the site and Django. `data` joins Django, the database and the backup, and is marked `internal`, so the database has no route to the internet.
+There are two Docker networks. `web` joins the site, Django and `tasks`. `data` joins Django, `tasks`, the database and the backup, and is marked `internal`, so the database has no route to the internet.
 
 ## Design decisions
 
@@ -75,6 +78,8 @@ src/
   lib/courseCopy.ts      Texts for courses and lessons
   lib/quizCopy.ts        Texts for quizzes
   lib/programCopy.ts     Texts for open source programs
+  lib/contributeCopy.ts  Texts for the Contribute page
+  lib/rankingCopy.ts     Texts for quiz results and the ranking
   lib/privacy.ts         The privacy page
 
 backend/
@@ -82,18 +87,23 @@ backend/
   portfolio/             Home page, articles, news, community topics, projects, topics, pictures, messages
   accounts/              Members, sessions, sign-in methods, emails, user admin
   comments/              Comments and their moderation
-  quizzes/               Quizzes and their questions
+  quizzes/               Quizzes, their questions, members' results and the ranking
   courses/               Courses: articles in order as lessons, with their quizzes
   opensource/            Open source programs with installation steps
+  contribute/            Open tasks in other projects, and the command that asks GitHub about them
   locale/uz/             Uzbek translations missing from Django
 
+content/articles/        Articles written as files, one folder each
+content/tasks/           The first list of open tasks
 content/lessons/         Lessons written as files, one folder each
-content/open-source/     Open source programs written as files, one folder each
+content/open-source/     Open source programs written as files, one folder each. _template is where readers start
 
 ops/
   deploy.sh              Sends the latest commit to the server, run on a computer
   server.sh              Builds, starts and publishes the site, run on the server
   add-lesson.sh          Publishes a lesson from content/lessons, run on the server
+  add-article.sh         Publishes an article from content/articles, run on the server
+  add-tasks.sh           Publishes the open tasks in content/tasks, run on the server
   add-program.sh         Publishes a program from content/open-source, run on the server
   kalitlar.sh            Asks for the sign-in keys and writes them to .env
   backup.sh              The loop inside the backup container

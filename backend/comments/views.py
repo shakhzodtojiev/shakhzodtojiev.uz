@@ -6,12 +6,12 @@ from django.core.paginator import Paginator
 from django.db import transaction
 from django.http import Http404
 from django.shortcuts import get_object_or_404
-from django.urls import reverse
 from django.utils import timezone
 from rest_framework.permissions import SAFE_METHODS, IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
 
 from accounts.api import MemberView, refuse, text
+from accounts.serializers import author
 from portfolio.models import Post
 
 from .models import Comment
@@ -32,18 +32,6 @@ def clean(request):
 
 def commentable():
     return Post.objects.visible().filter(kind__in=Post.WITH_COMMENTS)
-
-
-def author(user):
-    member = user.member
-    return {
-        # null for a hidden profile that has no name yet.
-        "name": member.shown_name,
-        "avatar": reverse("media", args=[member.avatar.name]) if member.avatar else None,
-        # A hidden profile's address and login aren't revealed here either.
-        "username": user.username if member.public else None,
-        "owner": user.is_superuser,
-    }
 
 
 def moderator(user):

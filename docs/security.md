@@ -6,6 +6,7 @@
 - The API isn't exposed. nginx passes only the admin panel and its static files to Django.
 - The database network is internal and has no route to the internet.
 - HTTP is redirected to HTTPS, with TLS 1.2 and 1.3 and HSTS for a year.
+- The `tasks` container is the only part that calls another site by itself: it reads public issues from `api.github.com`, without a key. What it finds is never published without the owner.
 
 ## Containers
 
@@ -51,6 +52,7 @@
 | Profile details and photo | The public profile | Removed by the member |
 | Provider ID and display name | Signing in with Google, Telegram or GitHub | The method is removed |
 | Device names and last visits | The list of devices | Signed out, or 60 days without a visit |
+| First and best quiz results, number of tries and times | The member's profile, and the ranking if they join it | Deleted by the member, or with the account |
 | Comments | Shown under articles and community topics | Deleted by the author or an admin |
 | Contact form messages | Replying | Deleted by the owner |
 | Addresses in server logs | Security | The logs rotate |

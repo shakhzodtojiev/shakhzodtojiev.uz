@@ -1,0 +1,19 @@
+name: Xato topdim / Report a mistake
+description: Matndagi xato, ishlamagan qadam yoki sayt muammosi / A mistake in a text, a step that didn’t work or a problem with the site
+title: "Xato: "
+labels: ["mistake"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Qaysi sahifa? / Which page?
+      placeholder: https://shakhzodtojiev.uz/open-source/nextcloud
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Nima bo‘ldi? / What happened?
+      description: Qadam ishlamagan bo‘lsa, tizimingiz va chiqqan xabarni ham yozing. Parol va kalitlarni qo‘ymang. / If a step failed, add your system and the message you got. Leave out passwords and keys.
+    validations:
+      required: true

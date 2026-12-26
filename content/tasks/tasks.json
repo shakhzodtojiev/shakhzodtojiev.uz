@@ -1,0 +1,192 @@
+[
+  {
+    "kind": "translation",
+    "project": "Hedy",
+    "url": "https://hosted.weblate.org/engage/hedy/-/uz/",
+    "easy": true,
+    "title_uz": "Bolalarga dasturlashni o‘rgatadigan Hedy’ni o‘zbekchaga tarjima qiling",
+    "text_uz": "Hedy’da bola kodni o‘z ona tilida yozib o‘rganadi. O‘zbekcha tarjimasi hali boshlanmagan. Weblate saytida bittadan gap tarjima qilasiz.",
+    "title_en": "Translate Hedy, which teaches children to code, into Uzbek",
+    "text_en": "In Hedy a child learns to write code in their own language. The Uzbek translation hasn’t started yet. You translate one sentence at a time on the Weblate site."
+  },
+  {
+    "kind": "translation",
+    "project": "Godot",
+    "url": "https://hosted.weblate.org/projects/godot-engine/-/uz/",
+    "easy": true,
+    "title_uz": "Godot o‘yin dvigatelining muharririni o‘zbekchaga tarjima qiling",
+    "text_uz": "Godot bilan 2D va 3D o‘yinlar yasaladi. Muharririning o‘zbekchasi 2026-yil dekabrda 2 foizga yaqin edi, shuning uchun ish ko‘p: eng ko‘p ishlatiladigan menyulardan boshlang.",
+    "title_en": "Translate the editor of the Godot game engine into Uzbek",
+    "text_en": "Godot is for making 2D and 3D games. In December 2026 its editor was about 2 percent translated into Uzbek, so there is plenty to do. Start with the menus people use most."
+  },
+  {
+    "kind": "code",
+    "project": "bitg",
+    "url": "https://github.com/dtwinuz/bitg/issues/103",
+    "easy": true,
+    "title_uz": "Uchta brend nomini ro‘yxatga qo‘shing",
+    "text_uz": "Bitg matnni 2026-yilgi yangi lotin yozuviga o‘giradi va Chappi, Chipita, Chudo nomlarini ham o‘zgartirib yuboryapti. Topshiriqda qaysi qatorga nima yozish aniq ko‘rsatilgan, birinchi kod hissasi uchun juda qulay.",
+    "title_en": "Add three brand names to a list",
+    "text_en": "Bitg converts text to the new 2026 Latin alphabet, and changes the names Chappi, Chipita and Chudo too. The task says exactly which line to write what on, so it makes a very good first code contribution."
+  },
+  {
+    "kind": "translation",
+    "project": "Ghost",
+    "url": "https://github.com/TryGhost/Ghost/issues/23361",
+    "easy": false,
+    "title_uz": "Ghost blog tizimining o‘zbekchasini davom ettiring",
+    "text_uz": "Ghost’da bloglar va pullik obunali nashrlar yuritiladi. Topshiriqdagi jadvalda o‘zbekchasi 22 foiz. Mashina tarjimasi qabul qilinmaydi, faqat tilni yaxshi biladigan odamning tarjimasi kerak.",
+    "title_en": "Continue the Uzbek translation of the Ghost blog platform",
+    "text_en": "Blogs and paid newsletters run on Ghost. The table in the task shows Uzbek at 22 percent. Machine translation isn’t accepted, only the work of someone who knows the language well."
+  },
+  {
+    "kind": "translation",
+    "project": "Jellyfin",
+    "url": "https://translate.jellyfin.org/projects/jellyfin/",
+    "easy": true,
+    "title_uz": "Jellyfin media serverini o‘zbekchaga tarjima qiling",
+    "text_uz": "Jellyfin o‘z kino va musiqangizni televizor va telefonda ko‘rsatadi. 2026-yil dekabrda o‘zbekchasi 27 foiz edi. Ro‘yxatdan o‘zbek tilini tanlab, brauzerda tarjima qilasiz.",
+    "title_en": "Translate the Jellyfin media server into Uzbek",
+    "text_en": "Jellyfin plays your own films and music on a TV and a phone. In December 2026 it was 27 percent translated into Uzbek. Pick Uzbek from the list and translate in the browser."
+  },
+  {
+    "kind": "translation",
+    "project": "NewPipe",
+    "url": "https://hosted.weblate.org/projects/newpipe/-/uz_Latn/",
+    "easy": true,
+    "title_uz": "NewPipe’ning o‘zbekcha tarjimasini oxiriga yetkazing",
+    "text_uz": "NewPipe Android’da YouTube videolarini reklamasiz ko‘rsatadi. O‘zbekchasi yarmidan oshgan, 400 ga yaqin matn qolgan.",
+    "title_en": "Finish the Uzbek translation of NewPipe",
+    "text_en": "NewPipe plays YouTube videos on Android without ads. Its Uzbek side is over half done, with about 400 texts left."
+  },
+  {
+    "kind": "translation",
+    "project": "GNOME",
+    "url": "https://l10n.gnome.org/teams/uz/",
+    "easy": false,
+    "title_uz": "GNOME’ni tarjima qilayotgan o‘zbek jamoasiga qo‘shiling",
+    "text_uz": "GNOME ko‘p Linux tizimlaridagi ish stoli. Jamoa interfeysning 78 foizini tarjima qilgan, qo‘llanmalari esa hali boshlanmagan. Sahifada jamoaning Telegram guruhi ham bor.",
+    "title_en": "Join the Uzbek team that translates GNOME",
+    "text_en": "GNOME is the desktop of many Linux systems. The team has translated 78 percent of the interface, and the manuals haven’t been started. The page links to the team’s Telegram group too."
+  },
+  {
+    "kind": "text",
+    "project": "uzbek-net/dictionary",
+    "url": "https://github.com/uzbek-net/dictionary/issues/10",
+    "easy": false,
+    "title_uz": "Texnik so‘zlar lug‘atining bo‘sh joylarini to‘ldiring",
+    "text_uz": "Dasturlarni o‘zbekchaga tarjima qiladiganlar uchun umumiy lug‘at. Ayrim so‘zlarning tarjimasi yoki izohi hali yozilmagan, bittasini to‘ldirish ham foyda.",
+    "title_en": "Fill the gaps in a dictionary of technical words",
+    "text_en": "A shared dictionary for people who translate programs into Uzbek. Some words still have no translation or explanation, and filling in even one helps."
+  },
+  {
+    "kind": "test",
+    "project": "Forum 3D",
+    "url": "https://github.com/Xasan044/forum-3d/issues/5",
+    "easy": true,
+    "title_uz": "3D xaritani telefoningizda sinab, natijasini yozing",
+    "text_uz": "Xaritada B05 xonasini topasiz va nima qulay, nima noqulay bo‘lganini izohda yozasiz. Kod kerak emas, o‘zbekcha yozsangiz bo‘ladi.",
+    "title_en": "Try a 3D map on your phone and write how it went",
+    "text_en": "You look for room B05 on the map and write in a comment what was easy and what wasn’t. No code needed, and you can write in Uzbek."
+  },
+  {
+    "kind": "translation",
+    "project": "Tilmoch",
+    "url": "https://github.com/Feruzbek1619/tilmoch/issues/1",
+    "easy": true,
+    "title_uz": "Dastur tugmalaridagi 14 ta so‘zni tekshiring",
+    "text_uz": "Tilmoch sun’iy intellektga dasturlarni o‘zbekchaga to‘g‘ri tarjima qilishni o‘rgatadi. 14 ta so‘zni ona tili o‘zbekcha bo‘lgan odam ko‘rib chiqishi kerak.",
+    "title_en": "Check 14 words used on buttons",
+    "text_en": "Tilmoch teaches AI to translate programs into Uzbek correctly. A native speaker needs to look over 14 words."
+  },
+  {
+    "kind": "translation",
+    "project": "LiveBridge",
+    "url": "https://github.com/JaysonKhan/livebridge/issues/27",
+    "easy": true,
+    "title_uz": "Jonli tarjimon dasturining o‘zbekcha matnini ko‘rib chiqing",
+    "text_uz": "LiveBridge qo‘ng‘iroq paytida nutqni tarjima qiladi. 357 ta matnida noaniq gap yoki xato topsangiz, GitHub’ning o‘zida to‘g‘rilaysiz.",
+    "title_en": "Review the Uzbek texts of a live interpreter",
+    "text_en": "LiveBridge translates speech during a call. If you find an unclear phrase or a typo among its 357 texts, you fix it right on GitHub."
+  },
+  {
+    "kind": "text",
+    "project": "Karvon",
+    "url": "https://github.com/Khan-ipak/karvon/issues/52",
+    "easy": true,
+    "title_uz": "Karvon loyihasining tanishuv sahifasini o‘zbekcha yozing",
+    "text_uz": "Karvon yuk terminallarini boshqaradi: darvoza, ombor, tarozi. Dasturi o‘zbekcha, README fayli esa faqat ingliz va rus tillarida.",
+    "title_en": "Write Karvon’s introduction page in Uzbek",
+    "text_en": "Karvon runs freight terminals: the gate, the warehouse, the scales. The program itself is in Uzbek, but its README is only in English and Russian."
+  },
+  {
+    "kind": "text",
+    "project": "Nexora OS",
+    "url": "https://github.com/Inomiddinov/Nexora-OS/issues/11",
+    "easy": true,
+    "title_uz": "Linux o‘rnatishda uchraydigan so‘zlarni oddiy tilda tushuntiring",
+    "text_uz": "UEFI, bo‘lim, shifrlash kabi so‘zlar uchun kichik lug‘at kerak. Linux’ni birinchi marta o‘rnatayotgan odam tushunadigan qilib yozasiz.",
+    "title_en": "Explain the words of a Linux installer in plain language",
+    "text_en": "A small glossary is needed for words such as UEFI, partition and encryption. You write it so that someone installing Linux for the first time understands."
+  },
+  {
+    "kind": "text",
+    "project": "uzpay",
+    "url": "https://github.com/hamidillomannopov-stack/uzpay/issues/4",
+    "easy": true,
+    "title_uz": "Click va Payme kutubxonasining qo‘llanmasini rus tiliga tarjima qiling",
+    "text_uz": "Uzpay Python’da Click va Payme to‘lovlarini ulaydi. Qo‘llanmasi ingliz va o‘zbek tillarida bor, ruschasi yo‘q. Kod o‘zgarmaydi.",
+    "title_en": "Translate the guide of a Click and Payme library into Russian",
+    "text_en": "Uzpay connects Click and Payme payments in Python. Its guide exists in English and Uzbek, but not in Russian. The code doesn’t change."
+  },
+  {
+    "kind": "code",
+    "project": "uztraffic",
+    "url": "https://github.com/Behruzbek007/uztraffic/issues/76",
+    "easy": false,
+    "title_uz": "Telefonda to‘q ko‘rinishda yo‘qolib qolgan logotipni tuzating",
+    "text_uz": "Loyiha Toshkent ko‘chalaridagi svetoforlarni kompyuterda sinaydi. CSS yoki React bilan ishlagan odamga mos, savolni o‘zbekcha bersa bo‘ladi.",
+    "title_en": "Fix a logo that disappears on phones in the dark look",
+    "text_en": "The project simulates traffic lights on the streets of Tashkent. It suits someone who has used CSS or React, and you can ask questions in Uzbek."
+  },
+  {
+    "kind": "code",
+    "project": "uzmatch",
+    "url": "https://github.com/ravshanbek-ds/uzmatch/issues/13",
+    "easy": false,
+    "title_uz": "Qidiruv namunasida hamma natijani ko‘rsatadigan tugma qo‘shing",
+    "text_uz": "Uzmatch lotin va kirilldagi o‘zbekcha matndan birdan qidiradi. Hozir namunasi faqat beshta natijani ko‘rsatadi. Oddiy JavaScript yetarli.",
+    "title_en": "Add a button that shows every result in a search demo",
+    "text_en": "Uzmatch searches Uzbek text in Latin and Cyrillic at once. Its demo shows only five results now. Plain JavaScript is enough."
+  },
+  {
+    "kind": "code",
+    "project": "OpenHalal",
+    "url": "https://github.com/sTUNTOW/openhalal/issues/18",
+    "easy": false,
+    "title_uz": "Mahsulot tarkibini tekshiradigan dasturga o‘zbekcha so‘zlarni qo‘shing",
+    "text_uz": "OpenHalal mahsulot tarkibidagi moddalarni o‘qib, halolligi haqida ogohlantiradi. O‘zbek, qozoq va ozarbayjon tillaridagi so‘zlar va ular uchun testlar kerak.",
+    "title_en": "Add Uzbek words to a program that checks ingredients",
+    "text_en": "OpenHalal reads the ingredients of a product and warns about ones that may not be halal. It needs words in Uzbek, Kazakh and Azerbaijani, and tests for them."
+  },
+  {
+    "kind": "code",
+    "project": "O‘quv markaz CRM",
+    "url": "https://github.com/xxajime/oquv-markaz-crm-opensource/issues/4",
+    "easy": false,
+    "title_uz": "O‘quv markazlar dasturiga inglizcha interfeys qo‘shing",
+    "text_uz": "Guruh, davomat va to‘lovlarni yuritadigan ochiq dastur, hozir faqat o‘zbekcha. Kirish sahifasi va menyudan boshlash so‘ralgan. Next.js bilgan odamga mos.",
+    "title_en": "Add an English interface to a program for learning centers",
+    "text_en": "An open program for groups, attendance and payments, only in Uzbek so far. They ask to start with the sign-in page and the menu. It suits someone who knows Next.js."
+  },
+  {
+    "kind": "code",
+    "project": "Forum 3D",
+    "url": "https://github.com/Xasan044/forum-3d/issues/1",
+    "easy": false,
+    "title_uz": "Klaviatura bilan ishlaganda yo‘qolib qoladigan fokusni tuzating",
+    "text_uz": "Tadbir xaritasini tahrirlashda Tab bosilsa, kursor keyingi maydonga o‘tmay qoladi. JavaScript va brauzerda sinash kerak, savolni o‘zbekcha bersa bo‘ladi.",
+    "title_en": "Fix the focus that gets lost when working with the keyboard",
+    "text_en": "When you edit an event map, pressing Tab doesn’t take you to the next field. It takes JavaScript and testing in a browser, and you can ask questions in Uzbek."
+  }
+]

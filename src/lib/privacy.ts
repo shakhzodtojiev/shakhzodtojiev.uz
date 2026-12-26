@@ -7,7 +7,7 @@ export const privacy: Record<Lang, { title: string; lead: string; updated: strin
   uz: {
     title: "Maxfiylik",
     lead: "Sayt siz haqingizda nimani saqlashi, nega saqlashi va uni qanday o‘chirishingiz.",
-    updated: "2026-yil 25-dekabrda yangilangan.",
+    updated: "2026-yil 27-dekabrda yangilangan.",
     agree: ["Hisobingizda nima saqlanishi: ", "maxfiylik sahifasida"],
     text: `
 Saytni ro‘yxatdan o‘tmasdan o‘qish mumkin. Reklama yo‘q, tashrifingizni kuzatadigan begona xizmatlar ham yo‘q. Ma’lumotingizni hech kimga sotmayman va reklama uchun bermayman.
@@ -28,6 +28,17 @@ Hisobingizga kirgan qurilmalar nomi va oxirgi faollik vaqti saqlanadi. Ularni so
 - **Izoh:** ismingiz bilan maqola yoki hamjamiyat mavzusi tagida hammaga ko‘rinadi. Uni o‘zingiz tahrirlaysiz yoki o‘chirasiz.
 - **Aloqa formasidagi xabar:** ismingiz, qoldirgan manzilingiz va matn menga keladi, saytda chiqmaydi. Ulardan faqat sizga javob yozish uchun foydalanaman.
 
+## Test yechsangiz
+
+- **Hisobsiz:** hech narsa saqlanmaydi.
+- **Hisobingizga kirgan bo‘lsangiz:** har bir testdagi birinchi va eng yaxshi natijangiz, urinishlar soni va vaqti saqlanadi. Qaysi javobni tanlaganingiz saqlanmaydi.
+
+Natijalaringizni faqat siz va admin sifatida men ko‘raman. Reytingda qatnashishni o‘zingiz yoqsangiz, ismingiz, ballaringiz va natijalaringiz hammaga ko‘rinadi. Sozlamalarda buni o‘chirasiz yoki hamma natijalaringizni yo‘q qilasiz.
+
+## Sahifa yozib yuborsangiz
+
+Dastur haqida yozgan sahifangiz saytda ismingiz va GitHub nomingiz bilan chiqadi. Uni GitHub orqali yuborganingiz uchun GitHub’da ham hammaga ko‘rinadi.
+
 ## Cookie va server yozuvlari
 
 Sayt cookie’ni uch ish uchun ishlatadi: tanlagan ko‘rinishingizni eslab qolish, hisobingizda qolishingiz (90 kungacha) va kirish paytida 10 daqiqalik tekshiruv. Kuzatuv uchun cookie yo‘q.
@@ -36,7 +47,7 @@ Server xavfsizlik uchun so‘rovlarning IP manzili, vaqti va brauzer nomini yozi
 
 ## Ma’lumotni o‘chirish
 
-Sozlamalardagi “Hisobni o‘chirish” bo‘limi profilingiz, rasmingiz, izohlaringiz va kirish ma’lumotingizni butunlay o‘chiradi. Ular zaxira nusxalarda yana ikki haftagacha turadi, keyin u yerdan ham o‘chadi.
+Sozlamalardagi “Hisobni o‘chirish” bo‘limi profilingiz, rasmingiz, izohlaringiz, test natijalaringiz va kirish ma’lumotingizni butunlay o‘chiradi. Ular zaxira nusxalarda yana ikki haftagacha turadi, keyin u yerdan ham o‘chadi.
 
 Google hisobingizdagi ulanishni Google hisobi sozlamalaridan ham uzishingiz mumkin.
 
@@ -48,7 +59,7 @@ Ma’lumotingiz haqida savol yoki so‘rov bo‘lsa, [bosh sahifadagi aloqa form
   en: {
     title: "Privacy",
     lead: "What this site keeps about you, why, and how to delete it.",
-    updated: "Updated 25 December 2026.",
+    updated: "Updated 27 December 2026.",
     agree: ["What your account keeps: ", "see the privacy page"],
     text: `
 You can read the site without signing up. There are no ads and no outside services tracking your visit. I don’t sell your data or share it for advertising.
@@ -69,6 +80,17 @@ The names of your signed-in devices and when they were last active are kept. You
 - **Comment:** it appears under the article or community topic with your name, visible to everyone. You can edit or delete it.
 - **Contact form message:** your name, the address you leave and the text reach me and are not shown on the site. I use them only to reply to you.
 
+## When you take a quiz
+
+- **Without an account:** nothing is kept.
+- **Signed in:** your first and best result in each quiz, the number of tries and the time are kept. Which answers you picked is not.
+
+Only you, and I as the admin, can see your results. If you choose to join the ranking, everyone sees your name, points and results. In settings you can turn that off or delete all your results.
+
+## When you send a page
+
+A page you write about a program appears here with your name and GitHub username. Because you send it through GitHub, everyone can see it there too.
+
 ## Cookies and server records
 
 Cookies do three jobs here: they remember the appearance you picked, keep you signed in (up to 90 days), and check a sign-in in progress for 10 minutes. None are for tracking.
@@ -77,7 +99,7 @@ For security, the server records the IP address, time and browser name of reques
 
 ## Deleting your data
 
-“Delete account” in settings removes your profile, photo, comments and sign-in details for good. Backup copies keep them for up to two more weeks, then they are gone from there too.
+“Delete account” in settings removes your profile, photo, comments, quiz results and sign-in details for good. Backup copies keep them for up to two more weeks, then they are gone from there too.
 
 You can also remove the connection from your Google account settings.
 

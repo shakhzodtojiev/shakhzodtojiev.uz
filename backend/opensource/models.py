@@ -1,6 +1,7 @@
 from django.core.exceptions import ValidationError
 from django.db import models
 
+from accounts import names
 from portfolio.models import Entry, EntryQuerySet, ImageSize
 from quizzes.models import Quiz
 
@@ -32,6 +33,10 @@ class Program(Entry, ImageSize):
         Quiz, models.SET_NULL, null=True, blank=True, related_name="program", verbose_name="sinov testi"
     )
     video_url = models.URLField("video dars", blank=True, help_text="YouTube havolasi. Keyin ham qo'shsa bo'ladi.")
+    author_name = models.CharField(
+        "sahifani yozgan", max_length=60, blank=True, default="", db_default="", help_text="Bo'sh bo'lsa, sahifa sizniki."
+    )
+    author_github = models.CharField("yozganning GitHub nomi", max_length=64, blank=True, default="", db_default="")
 
     objects = EntryQuerySet.as_manager()
 
@@ -50,6 +55,9 @@ class Program(Entry, ImageSize):
 
     def clean(self):
         super().clean()
+        self.author_github = names.github(self.author_github)
+        if self.author_github and not self.author_name:
+            raise ValidationError({"author_name": "Yozgan odamning ismini ham yozing."})
         if self.body_en and self.install_uz and not self.install_en:
             raise ValidationError({"install_en": "O'rnatish qadamlarining inglizchasini ham yozing."})
         if bool(self.tested_version) != bool(self.tested_at):

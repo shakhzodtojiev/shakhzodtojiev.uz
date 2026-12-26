@@ -19,6 +19,7 @@ class ProgramAdmin(PreviewMixin, admin.ModelAdmin):
         (None, {"fields": ["published", "preview", "title_uz", "summary_uz", "replaces", "body_uz", "cover", "topics"]}),
         ("O'rnatish", {"fields": ["install_uz", "tested_version", "tested_at"]}),
         ("Test va video", {"fields": ["quiz", "video_url"]}),
+        ("Muallif", {"classes": ["collapse"], "fields": ["author_name", "author_github"]}),
         ("Dastur haqida", {"fields": ["license", "site_url", "repo_url"]}),
         ("Inglizcha", {"classes": ["collapse"], "fields": ["title_en", "summary_en", "body_en", "install_en"]}),
         ("Vaqt va manzil", {"classes": ["collapse"], "fields": ["published_at", "slug"]}),

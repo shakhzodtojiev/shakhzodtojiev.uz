@@ -84,10 +84,29 @@ export type Program = ProgramItem & {
   tested_at: string | null;
   quiz: EntryLink | null;
   video_url: string;
+  /** A reader who wrote the page, or null when the owner did */
+  author: { name: string; github: string } | null;
   updated_at: string;
   draft: boolean;
 };
 export type ProgramPage = { items: ProgramItem[]; topics: Topic[]; page: number; pages: number };
+
+export type TaskKind = "translation" | "text" | "code" | "test";
+
+/** An open task in someone else's open source project */
+export type Task = {
+  id: number;
+  kind: TaskKind;
+  project: string;
+  title: string;
+  text: string;
+  url: string;
+  /** Can be done in the browser, with nothing to install */
+  easy: boolean;
+  lang: Lang;
+};
+/** `guide` is the address of the article about the first contribution, when it is out. */
+export type TaskPage = { items: Task[]; kinds: TaskKind[]; guide: string | null };
 
 /** Where an article or a quiz stands in its course */
 export type LessonPlace = {
@@ -113,6 +132,8 @@ export type QuizPage = { items: QuizItem[]; topics: Topic[]; page: number; pages
 export type QuizResult = {
   score: number;
   total: number;
+  /** Only for a signed-in member: whether this was their first try */
+  saved: "first" | "again" | null;
   questions: { id: number; correct: number; explanation: string }[];
 };
 
@@ -132,6 +153,7 @@ export type Site = {
   courses: CourseItem[];
   quizzes: QuizItem[];
   programs: ProgramItem[];
+  tasks: Task[];
   projects: Project[];
 };
 
@@ -158,6 +180,8 @@ export const getQuizzes = (lang: Lang, topic?: string, page?: string) =>
 
 export const getPrograms = (lang: Lang, topic?: string, page?: string) =>
   read<ProgramPage>(url("/programs/", { lang, topic, page }));
+
+export const getTasks = (lang: Lang, kind?: string) => read<TaskPage>(url("/tasks/", { lang, kind }));
 
 export const getCourses = (lang: Lang) => read<{ items: CourseItem[] }>(url("/courses/", { lang }));
 
@@ -186,15 +210,18 @@ export async function checkQuiz(
   quiz: { slug: string; lang: Lang; preview?: string },
   answers: Record<string, number>,
   ip: string,
+  key?: string,
 ): Promise<{ status: number; result?: QuizResult; missing: string[] }> {
   const { slug, lang, preview } = quiz;
   const response = await fetch(url(`/quizzes/${encodeURIComponent(slug)}/check/`, { lang, preview }), {
     method: "POST",
-    headers: { "Content-Type": "application/json", "X-Forwarded-For": ip },
+    headers: { "Content-Type": "application/json", "X-Forwarded-For": ip, ...(key && { Authorization: `Bearer ${key}` }) },
     body: JSON.stringify({ answers }),
     cache: "no-store",
   });
   const { status } = response;
+  // With an expired key the quiz is still checked, just not saved.
+  if (status === 401 && key) return checkQuiz(quiz, answers, ip);
   if (status === 200) return { status, result: await response.json(), missing: [] };
   if (status === 400) return { status, missing: Object.keys((await response.json()).errors ?? {}) };
   return { status, missing: [] };

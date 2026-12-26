@@ -4,6 +4,17 @@ Dates are when the change reached the repository.
 
 ## 2026-12-27
 
+**Contributing**
+- `/contribute` and `/en/contribute`: open tasks in other people's open source projects for someone who knows Uzbek, with a filter by kind. The first list has 19.
+- A new `tasks` container asks GitHub four times a day whether they are still open, and collects new ones for the owner to look through.
+- A guide to the first contribution, with a quiz. Articles can now be published from `content/articles` with `ops/add-article.sh`.
+- Readers can write a page about a program: `CONTRIBUTING.md`, a template in `content/open-source/_template`, issue and pull request forms. The writer's name shows on the page, and GitHub checks the files on every pull request.
+
+**Quiz results and the ranking**
+- A signed-in member's first and best result in each quiz is kept and shows on their own profile. The answers aren't stored, and visitors without an account leave nothing.
+- `/ranking` and `/en/ranking` count right answers on the first try. Members join by choice, and can leave or delete their results in settings.
+- Signing in from a quiz leads back to it. The privacy page says what is new.
+
 **Open source programs**
 - `/open-source` and `/en/open-source`: a page for each program, with what it does, which paid programs it takes the place of, tested installation steps, a quiz and a place for a video lesson.
 - The owner adds programs in the admin panel, or as files in `content/open-source` with `ops/add-program.sh`. The section shows on the site once the first program is published.

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { getProgram, getSite } from "@/lib/api";
+import { contributeCopy, WRITE } from "@/lib/contributeCopy";
 import { copy, formatDate, otherLang, PATHS, SITE_URL, type Lang } from "@/lib/copy";
 import { programCopy } from "@/lib/programCopy";
 import { Footer } from "./Footer";
@@ -51,7 +52,7 @@ export function programRoute(lang: Lang) {
 
   async function Page(props: Props) {
     const [program, { profile }] = await Promise.all([find(props), getSite(lang)]);
-    const { quiz, install, cover } = program;
+    const { quiz, install, cover, author } = program;
     const mark = program.lang === lang ? undefined : program.lang;
     const facts = [
       { label: c.replaces, value: program.replaces },
@@ -72,7 +73,9 @@ export function programRoute(lang: Lang) {
               datePublished: program.published_at,
               dateModified: program.updated_at,
               image: cover ? SITE_URL + cover.url : undefined,
-              author: { "@type": "Person", name: profile.name, url: SITE_URL },
+              author: author
+                ? { "@type": "Person", name: author.name, url: author.github ? `https://github.com/${author.github}` : undefined }
+                : { "@type": "Person", name: profile.name, url: SITE_URL },
               about: { "@type": "SoftwareApplication", name: program.title, url: program.site_url || undefined },
               mainEntityOfPage: SITE_URL + programPath(program, lang),
             }}
@@ -85,6 +88,20 @@ export function programRoute(lang: Lang) {
             <header>
               <h1>{program.title}</h1>
               {program.summary && <p className="reading-lead">{program.summary}</p>}
+              {author && (
+                <p className="meta" lang={lang}>
+                  <span>
+                    {contributeCopy[lang].writtenBy}:{" "}
+                    {author.github ? (
+                      <a href={`https://github.com/${author.github}`} rel="nofollow ugc noopener">
+                        {author.name}
+                      </a>
+                    ) : (
+                      author.name
+                    )}
+                  </span>
+                </p>
+              )}
               {program.lang !== lang && t.onlyUzbek && (
                 <p className="notice-bar" lang={lang}>
                   {t.onlyUzbek}
@@ -145,6 +162,7 @@ export function programRoute(lang: Lang) {
           )}
           <p className="quiz-all">
             <Link href={PATHS[lang].program}>{c.other}</Link>
+            <Link href={PATHS[lang].contribute + WRITE}>{contributeCopy[lang].invite}</Link>
           </p>
         </main>
         <div className="band">

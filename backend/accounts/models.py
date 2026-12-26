@@ -38,6 +38,12 @@ class Member(models.Model):
         default=True,
         help_text="Profil manzilida login ko'rinadi. Admin hisobida bu belgini qo'ymagan ma'qul.",
     )
+    ranked = models.BooleanField(
+        "test natijalari ko'rinsin",
+        default=False,
+        db_default=False,
+        help_text="Natijalari reytingda va profilida hammaga chiqadi. Buni foydalanuvchining o'zi yoqadi.",
+    )
     seen_at = models.DateTimeField("oxirgi marta kirgan", null=True, editable=False)
 
     class Meta:

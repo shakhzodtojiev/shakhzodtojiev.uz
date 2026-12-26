@@ -79,6 +79,7 @@ class QuizTests(TestCase):
             {
                 "score": 1,
                 "total": 2,
+                "saved": None,
                 "questions": [
                     {"id": first.pk, "correct": 0, "explanation": "Chunki a"},
                     {"id": second.pk, "correct": 2, "explanation": ""},

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { getMe, getMethods, PROVIDERS } from "@/lib/account";
 import { emailLogin, forgot, login, reset, signup, startProvider } from "@/lib/accountActions";
 import { accountCopy, errorText } from "@/lib/accountCopy";
-import { ACCOUNT, COMMENTS, otherLang, PATHS, safeNext, withNext, type Lang } from "@/lib/copy";
+import { ACCOUNT, backTo, otherLang, PATHS, safeNext, withNext, type Lang } from "@/lib/copy";
 import { PRIVACY, privacy } from "@/lib/privacy";
 import { Footer } from "../Footer";
 import { Header } from "../Header";
@@ -70,7 +70,7 @@ async function OtherWays({ lang, email, next }: { lang: Lang; email: boolean; ne
 export async function LoginPage({ lang, searchParams }: { lang: Lang } & Query) {
   const { error: code, method, next: asked } = await searchParams;
   const next = safeNext(asked);
-  if (await getMe()) redirect(next ? next + COMMENTS : ACCOUNT[lang].settings);
+  if (await getMe()) redirect(next ? backTo(next) : ACCOUNT[lang].settings);
   const t = accountCopy[lang];
   const byEmail = method === "email" && (await getMethods()).email;
   const error = typeof code === "string" ? errorText(lang, "form", code) : undefined;
@@ -115,7 +115,7 @@ export async function LoginPage({ lang, searchParams }: { lang: Lang } & Query) 
 
 export async function SignupPage({ lang, searchParams }: { lang: Lang } & Query) {
   const next = safeNext((await searchParams).next);
-  if (await getMe()) redirect(next ? next + COMMENTS : ACCOUNT[lang].settings);
+  if (await getMe()) redirect(next ? backTo(next) : ACCOUNT[lang].settings);
   const t = accountCopy[lang];
   return (
     <Frame lang={lang} alternate={ACCOUNT[otherLang(lang)].signup} className="entry">

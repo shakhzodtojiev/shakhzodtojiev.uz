@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { getMe } from "@/lib/account";
 import { getQuiz, getSite } from "@/lib/api";
 import { copy, otherLang, PATHS, SITE_URL, type Lang } from "@/lib/copy";
 import { programCopy } from "@/lib/programCopy";
@@ -51,6 +52,8 @@ export function quizRoute(lang: Lang) {
   async function Page(props: Props) {
     const quiz = await find(props);
     const { preview } = await props.searchParams;
+    // A draft is only tried out, so its result isn't kept.
+    const member = !quiz.draft && Boolean(await getMe().catch(() => null));
     const path = quizPath(quiz, lang);
 
     return (
@@ -76,6 +79,7 @@ export function quizRoute(lang: Lang) {
             lang={lang}
             textLang={quiz.lang}
             slug={quiz.slug}
+            member={member}
             preview={quiz.draft ? preview : undefined}
             path={quiz.draft && preview ? `${path}?${new URLSearchParams({ preview })}` : path}
             questions={quiz.questions.map(({ id, text, options }) => ({ id: String(id), options, text: <Markdown text={text} /> }))}

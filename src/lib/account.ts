@@ -1,6 +1,7 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
 import { cache } from "react";
+import type { Lang } from "./copy";
 
 const API_URL = process.env.DJANGO_API_URL ?? "http://localhost:8000/api/v1";
 
@@ -27,6 +28,8 @@ export type Member = {
 };
 
 export type Me = Member & {
+  /** Agreed to show quiz results in the ranking and on the profile */
+  ranked: boolean;
   email: string;
   staff: boolean;
   /** The name shown on comments, null if it isn't set yet */
@@ -78,6 +81,28 @@ export const getMember = cache(async (username: string): Promise<Member | null> 
   const { status, data } = await call<Member>(`/members/${encodeURIComponent(username)}/`, { key: null });
   return status === 200 ? data! : null;
 });
+
+export type Score = { slug: string; title: string; lang: Lang; first: number; best: number; total: number; last_at: string };
+type Scores = { items: Score[]; points: number };
+
+/** `place` is null outside the ranking. */
+export const getMyScores = async (lang: Lang) => (await call<Scores & { place: number | null }>(`/me/scores/?lang=${lang}`)).data;
+
+export async function getScores(username: string, lang: Lang) {
+  const { status, data } = await call<Scores>(`/members/${encodeURIComponent(username)}/scores/?lang=${lang}`, { key: null });
+  return status === 200 ? data : undefined;
+}
+
+export type Ranked = {
+  place: number;
+  author: { name: string | null; avatar: string | null; username: string | null };
+  points: number;
+  quizzes: number;
+};
+
+/** `most` is how many points there are to get. */
+export const getRanking = async () =>
+  (await call<{ items: Ranked[]; most: number }>("/ranking/", { key: null })).data ?? { items: [], most: 0 };
 
 export const getDevices = async () => (await call<Device[]>("/me/sessions/")).data ?? [];
 

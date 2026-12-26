@@ -28,13 +28,18 @@ class FullProgramSerializer(ProgramSerializer):
     install = TranslatedField()
     cover = CoverField()
     quiz = serializers.SerializerMethodField()
+    author = serializers.SerializerMethodField()
 
     class Meta(ProgramSerializer.Meta):
         fields = [
             *ProgramSerializer.Meta.fields,
             *["body", "install", "cover", "site_url", "repo_url", "tested_version", "tested_at"],
-            *["quiz", "video_url", "updated_at"],
+            *["quiz", "video_url", "author", "updated_at"],
         ]
+
+    def get_author(self, program):
+        """A reader who wrote the page. null means the owner did."""
+        return {"name": program.author_name, "github": program.author_github} if program.author_name else None
 
     def get_quiz(self, program):
         return link(Quiz.objects.visible().filter(pk=program.quiz_id).first(), self.context)

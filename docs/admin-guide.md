@@ -19,6 +19,8 @@ The first page of the panel shows how many new comments and unread messages are 
 | Hamjamiyat | Community | Open topics for discussion |
 | Kurslar | Courses | Put articles in order as lessons |
 | Testlar | Quizzes | Write quizzes for visitors |
+| Test natijalari | Quiz results | See members' results, delete one |
+| Topshiriqlar | Open tasks | Choose which tasks show on the Contribute page |
 | Dasturlar | Open source programs | Introduce programs, with installation steps and a quiz |
 | Loyihalar | Projects | Add projects and choose which ones show |
 | Yo'nalishlar | Topics | The filter buttons |
@@ -132,6 +134,44 @@ bash ops/add-program.sh nextcloud
 ```
 
 It adds everything or nothing. After that the program is edited in the admin panel. A later change to the files doesn't reach the site.
+
+### Publishing a page a reader sent
+
+Readers send pages as pull requests, see [Contributing](../CONTRIBUTING.md). GitHub's check loads every folder in `content/open-source` into an empty database, so a mistake in the files shows there.
+
+1. Read the text and try the steps, or make sure the page says what wasn't tried. Look at the picture and the links.
+2. Merge the pull request.
+3. On the server, run `git pull --ff-only`, then `bash ops/add-program.sh <folder>`.
+
+Their name and GitHub username come from `author` in `program.json`, and are under **Muallif** (author) in the panel. A fix to a page that is already out has to be carried over in the panel by hand.
+
+## Open tasks
+
+**Topshiriqlar** holds tasks from other people's projects. The filter **Holati** (state) has three values:
+
+| State | Meaning |
+| --- | --- |
+| Topildi, ko'rib chiqing | Found on GitHub by itself. Not on the site |
+| Saytda | On the site, as long as the task is open |
+| Kerak emas | Not wanted. It isn't offered again |
+
+1. Open a found task and follow **Manzil** (address) to read it on GitHub.
+2. To show it, write **Nima qilish kerak** (what to do) and a short note in your own words, both languages, and set the state to **Saytda**.
+3. To drop it, set **Kerak emas**. Several at once: tick them and use the action **Kerak emas deb belgilash**. Don't delete it, or it is found again.
+
+You can add tasks from other places too, such as Weblate. Only GitHub ones are checked by themselves, the rest stay until you take them off.
+
+`content/tasks/tasks.json` holds the first list. `bash ops/add-tasks.sh` on the server publishes it, and skips tasks that are already there.
+
+## Adding an article from the repository
+
+A folder in `content/articles` holds `uz.md`, `en.md` and `article.json` with the titles, summaries, topics and an optional quiz. On the server:
+
+```bash
+bash ops/add-article.sh first-open-source-contribution
+```
+
+It adds everything or nothing. After that the article is edited in the admin panel.
 
 ## Opening a community topic
 

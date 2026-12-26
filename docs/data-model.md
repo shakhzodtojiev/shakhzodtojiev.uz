@@ -91,7 +91,17 @@ Every picture field also stores its width and height, so pages don't jump while 
 | `explanation` | Optional, returned only with the result |
 | `position` | Order inside the quiz |
 
-Visitors' answers and scores aren't stored.
+**Score**: one member's result in one quiz. The answers themselves aren't stored, and visitors without an account leave nothing.
+
+| Field | Notes |
+| --- | --- |
+| `user`, `quiz` | One row for each pair |
+| `first` | Right answers on the first try. This is what the ranking counts |
+| `best` | The best result so far |
+| `total` | How many questions the quiz had. When that changes, `best` starts over |
+| `tries`, `first_at`, `last_at` | How many times, and when |
+
+`Member.ranked` says whether others may see these results. It is off until the member turns it on.
 
 ## `courses`
 
@@ -120,6 +130,21 @@ These relations are kept by Django, not by PostgreSQL cascades. After a rollback
 | `tested_version`, `tested_at` | The version the steps were tried on, and the day. Filled in together |
 | `quiz` | Optional. A quiz can belong to one program only |
 | `video_url` | Optional link to a video lesson |
+| `author_name`, `author_github` | A reader who wrote the page. Empty means the owner did |
+
+## `contribute`
+
+**Task**: an open task in someone else's project.
+
+| Field | Notes |
+| --- | --- |
+| `state` | `found`, `shown` or `skipped`, see the [admin guide](admin-guide.md#open-tasks) |
+| `kind` | `translation`, `text`, `code` or `test` |
+| `project`, `title`, `text` | The project's name, what to do, and a short note |
+| `url` | Unique. A GitHub issue is recognized by its address |
+| `easy` | The browser is enough |
+| `open`, `checked_at` | What GitHub said, and when. Always open for other addresses |
+| `found_title` | The title on GitHub, for the owner only |
 
 ## `comments`
 
@@ -142,8 +167,8 @@ A comment shows on the site when it has text, isn't hidden and its author isn't 
 | --- | --- |
 | A comment without replies | The row is removed |
 | A comment with replies | Its text and author are erased, an empty place stays so the replies keep their context |
-| An account | Its profile, avatar file, sessions, sign-in methods and comments go. Other people's replies stay |
+| An account | Its profile, avatar file, sessions, sign-in methods, quiz results and comments go. Other people's replies stay |
 | An article | Its comments go with it, and it leaves its course |
-| A quiz | Its questions go with it. The lesson, course or program that used it stays, without a quiz |
+| A quiz | Its questions and results go with it. The lesson, course or program that used it stays, without a quiz |
 | A course | Its lessons are removed from it. The articles and quizzes stay |
 | A replaced or removed avatar | The old file is deleted from disk |

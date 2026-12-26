@@ -1,0 +1,35 @@
+name: Dastur taklif qilish / Suggest a program
+description: “Open source” bo‘limida sahifasi bo‘lsin degan dasturingiz / A program that should have a page on the site
+title: "Dastur: "
+labels: ["program"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Dastur nomi / Name of the program
+      placeholder: Jellyfin
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Kodi yoki sayti / Its code or website
+      placeholder: https://github.com/jellyfin/jellyfin
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Nimasi foydali? / What is it good for?
+      description: Uni o‘zingiz qanday ishlatasiz, qaysi pullik dastur o‘rniga? / How do you use it, and instead of which paid program?
+    validations:
+      required: true
+  - type: dropdown
+    id: write
+    attributes:
+      label: Sahifani o‘zingiz yozasizmi? / Will you write the page yourself?
+      options:
+        - Ha / Yes
+        - Yo‘q, faqat taklif / No, just a suggestion
+    validations:
+      required: true

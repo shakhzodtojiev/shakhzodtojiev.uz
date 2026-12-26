@@ -1,0 +1,31 @@
+{
+  "title_uz": "Dastur nomi",
+  "summary_uz": "Dastur nima qiladi, bir gapda.",
+  "replaces": "Qaysi pullik yoki yopiq dasturlar o‘rniga ishlaydi",
+  "license": "MIT",
+  "site_url": "https://example.org/",
+  "repo_url": "https://github.com/example/example",
+  "tested_version": "1.0.0",
+  "tested_at": "2026-12-27",
+  "topics": [],
+  "author": {
+    "name": "Ismingiz",
+    "github": "github-nomingiz"
+  },
+  "quiz": {
+    "title_uz": "Dastur nomi testi",
+    "summary_uz": "Dastur haqida 2 ta savol.",
+    "questions": [
+      {
+        "text_uz": "Birinchi savol?",
+        "options_uz": ["Noto‘g‘ri javob", "*To‘g‘ri javob, boshida yulduzcha turadi", "Yana bir noto‘g‘ri javob"],
+        "explanation_uz": "Nega shu javob to‘g‘ri, bir gapda."
+      },
+      {
+        "text_uz": "Ikkinchi savol?",
+        "options_uz": ["*To‘g‘ri javob", "Noto‘g‘ri javob", "Yana bir noto‘g‘ri javob"],
+        "explanation_uz": "Nega shu javob to‘g‘ri, bir gapda."
+      }
+    ]
+  }
+}

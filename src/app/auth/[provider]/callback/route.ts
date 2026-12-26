@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import type { NextRequest } from "next/server";
 import { call, deviceName, getMe, saveKey, takeFlow, type Answer } from "@/lib/account";
-import { ACCOUNT, COMMENTS, safeNext, withNext, type Lang } from "@/lib/copy";
+import { ACCOUNT, backTo, safeNext, withNext, type Lang } from "@/lib/copy";
 
 type Finished = { key?: string; new?: boolean; linked?: string };
 
@@ -35,7 +35,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   if (answer.status < 300 && data?.linked) redirect(`${ACCOUNT[lang].settings}?linked=${data.linked}`);
   if (answer.status < 300 && data?.key) {
     await saveKey(data.key);
-    if (next) redirect(next + COMMENTS);
+    if (next) redirect(backTo(next));
     redirect(ACCOUNT[lang].settings + (data.new ? "?new" : ""));
   }
   const code = errors.form ?? "provider";

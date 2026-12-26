@@ -14,7 +14,7 @@ class MemberInline(admin.StackedInline):
     can_delete = False
     verbose_name_plural = "profil"
     fieldsets = [
-        (None, {"fields": ["name", "avatar", "work", "city", "about", "public"]}),
+        (None, {"fields": ["name", "avatar", "work", "city", "about", "public", "ranked"]}),
         ("Havolalar", {"fields": ["website", "telegram", "github"]}),
     ]
 

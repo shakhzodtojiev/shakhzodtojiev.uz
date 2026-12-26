@@ -44,9 +44,18 @@ jobs:
       - name: No missing migrations
         run: docker compose exec -T django python manage.py makemigrations --check --dry-run
 
+      # The same scripts as on the live site, on an empty database. A broken page folder fails here, with the reason.
+      - name: Content loads
+        env:
+          ENV_FILE: .env
+        run: |
+          for folder in content/open-source/*/; do bash ops/add-program.sh "$(basename "$folder")"; done
+          for folder in content/articles/*/; do bash ops/add-article.sh "$(basename "$folder")"; done
+          bash ops/add-tasks.sh
+
       - name: Pages open
         run: |
-          for page in / /en /articles /en/community /lessons /quizzes /open-source /login /privacy /feed.xml /sitemap.xml; do
+          for page in / /en /articles /en/community /lessons /quizzes /open-source /open-source/_template /contribute /en/contribute /ranking /login /privacy /feed.xml /sitemap.xml; do
             curl -fsS -o /dev/null -w "%{http_code} $page\n" "http://127.0.0.1:3100$page"
           done
 

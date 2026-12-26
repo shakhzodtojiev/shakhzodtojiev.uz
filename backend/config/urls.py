@@ -16,5 +16,6 @@ urlpatterns = [
     path("api/v1/", include("quizzes.urls")),
     path("api/v1/", include("courses.urls")),
     path("api/v1/", include("opensource.urls")),
+    path("api/v1/", include("contribute.urls")),
     path("media/<str:name>", media, name="media"),
 ]

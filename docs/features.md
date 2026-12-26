@@ -11,6 +11,8 @@
 | Lessons | `/lessons`, `/lessons/<slug>` | `/en/lessons`, `/en/lessons/<slug>` |
 | Quizzes | `/quizzes`, `/quizzes/<slug>` | `/en/quizzes`, `/en/quizzes/<slug>` |
 | Open source programs | `/open-source`, `/open-source/<slug>` | `/en/open-source`, `/en/open-source/<slug>` |
+| Contribute | `/contribute` | `/en/contribute` |
+| Ranking | `/ranking` | `/en/ranking` |
 | Projects | `/projects` | `/en/projects` |
 | Sign in | `/login` | `/en/login` |
 | Sign up | `/signup` | `/en/signup` |
@@ -25,7 +27,7 @@ Until 25 December 2026 the Uzbek side used Uzbek words, such as `/maqolalar`. Th
 
 ## Home
 
-A headline, a short introduction and a photo, then the latest articles, news, courses, open source programs, community topics, quizzes and projects, an about section and the contact form. Topic buttons filter the page. A topic becomes a button only when something is published under it, and the community and projects sections disappear while they are empty.
+A headline, a short introduction and a photo, then the latest articles, news, courses, open source programs, open tasks, community topics, quizzes and projects, an about section and the contact form. Topic buttons filter the page. A topic becomes a button only when something is published under it, and the community and projects sections disappear while they are empty.
 
 ## Articles and news
 
@@ -48,9 +50,16 @@ A headline, a short introduction and a photo, then the latest articles, news, co
 
 - Anyone can take a quiz, without an account. The result shows at once: the score, the right answers and the explanations.
 - The right answers reach the browser only after every question is answered.
-- Answers and scores aren't stored.
+- Without an account nothing is stored. For a signed-in member the site keeps the first and the best result of each quiz, never the answers.
+- Results show on the member's own profile. Others see them only after the member joins the ranking.
 - Quizzes work without JavaScript.
 - The section and its menu link appear once the first quiz is published.
+
+## Ranking
+
+- One point for each right answer. Only the first try at a quiz counts, because the right answers show after it. Equal points share a place.
+- Nobody is in it without agreeing. Members join on the page itself and leave in settings, where they can also delete all their results.
+- A member with a hidden profile takes part by name, without a link to the profile. Admin accounts don't take part.
 
 ## Open source programs
 
@@ -59,6 +68,14 @@ A headline, a short introduction and a photo, then the latest articles, news, co
 - A program can have a quiz and a link to a video lesson. The quiz leads back to the program.
 - Drafts, preview links, scheduled publishing, topic filters and both languages work as they do for articles.
 - The section and its menu link appear once the first program is published.
+
+## Contributing
+
+- `/contribute` lists open tasks in other people's open source projects that someone who knows Uzbek can do: translation, texts, code and trying things out. Each says what the project is, and whether the browser is enough.
+- GitHub is asked four times a day whether the tasks are still open. A closed or taken one leaves the page, and comes back if it's reopened.
+- New tasks are found on GitHub too, but wait for the owner in the admin panel. Nothing shows until the owner words it.
+- The page links to a guide for the first contribution once that article is published.
+- Readers can write a page about a program and send it through GitHub, see [Contributing](../CONTRIBUTING.md). Their name shows on the page.
 
 ## Community
 
@@ -95,6 +112,7 @@ In settings a member can change:
 - the username and email
 - the password
 - the linked sign-in methods
+- whether quiz results show to others, and the results themselves, which can be deleted
 - the signed-in devices, one by one or all at once
 - the account itself, which can be deleted for good
 

@@ -29,9 +29,9 @@ docker compose exec django python manage.py test
 pnpm build
 ```
 
-There are 172 backend tests. They cover sign-up and sign-in, sessions, providers (with signed test tokens), email codes, comments, publishing, the community, quizzes, courses, open source programs, pictures and the admin panel. They need the database container, and no test reaches the internet.
+There are 197 backend tests. They cover sign-up and sign-in, sessions, providers (with signed test tokens), email codes, comments, publishing, the community, quizzes, results and the ranking, courses, open source programs, open tasks, pictures and the admin panel. They need the database container, and no test reaches the internet.
 
-GitHub runs the same checks on every push to `master` and on every pull request, see `.github/workflows/checks.yml`. It builds the server's own Docker images, runs the backend tests, looks for missing migrations and opens the main pages. The run makes its own random passwords and needs no secrets. A failed run doesn't touch the live site, because deploying is always a separate step.
+GitHub runs the same checks on every push to `master` and on every pull request, see `.github/workflows/checks.yml`. It builds the server's own Docker images, runs the backend tests, looks for missing migrations, publishes everything in `content/open-source`, `content/articles` and `content/tasks` into the empty database and opens the main pages. The run makes its own random passwords and needs no secrets. A failed run doesn't touch the live site, because deploying is always a separate step.
 
 ## Branches and commits
 
@@ -71,6 +71,12 @@ Uzbek and English sit side by side in the `*Copy.ts` files, and TypeScript refus
 ## Adding things
 
 **A page:** put the component in `src/components`, add its address to `src/lib/copy.ts`, then add a thin route file under both `src/app/(uz)` and `src/app/(en)/en`. If the address is a new top-level name, add it to the forbidden `ADMIN_PATH` names in `ops/server.sh`.
+
+**A script that publishes files** (`ops/add-*.sh`) uses `../.env`, as on the server. On your computer run it with `ENV_FILE=.env`:
+
+```sh
+ENV_FILE=.env bash ops/add-program.sh nextcloud
+```
 
 **An API endpoint:** extend `MemberView` for signed-in members or `PublicView` for everyone, and give it a `throttle_scope`.
 
