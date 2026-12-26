@@ -4,12 +4,14 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { getQuiz, getSite } from "@/lib/api";
 import { copy, otherLang, PATHS, SITE_URL, type Lang } from "@/lib/copy";
+import { programCopy } from "@/lib/programCopy";
 import { quizCopy } from "@/lib/quizCopy";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { LessonNav, LessonPlaceLine } from "./LessonNav";
 import { Markdown } from "./Markdown";
 import { QuizForm } from "./QuizForm";
+import { programPath } from "./ProgramList";
 import { quizPath } from "./QuizList";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ preview?: string }> };
@@ -82,6 +84,7 @@ export function quizRoute(lang: Lang) {
             <LessonNav lesson={quiz.lesson} lang={lang} after="quiz" />
           ) : (
             <p className="quiz-all">
+              {quiz.program && <Link href={programPath(quiz.program, lang)}>{programCopy[lang].back(quiz.program.title)}</Link>}
               <Link href={PATHS[lang].quiz}>{quizCopy[lang].all}</Link>
             </p>
           )}

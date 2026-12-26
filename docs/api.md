@@ -50,7 +50,7 @@ A page of 12 quizzes. Parameters: `topic`, `page`. Returns `items`, `topics`, `p
 
 ### `GET /quizzes/<slug>/`
 
-One quiz. `questions` is a list of `id`, `text` (Markdown) and `options`. It says nothing about which option is right. Drafts open with `preview=<token>`, as posts do. `lesson` is the same as in a post, for a quiz that belongs to a lesson.
+One quiz. `questions` is a list of `id`, `text` (Markdown) and `options`. It says nothing about which option is right. Drafts open with `preview=<token>`, as posts do. `lesson` is the same as in a post, for a quiz that belongs to a lesson. `program` is `null`, or the `slug`, `title` and `lang` of the open source program the quiz is about.
 
 ### `POST /quizzes/<slug>/check/`
 
@@ -65,6 +65,14 @@ Every published course that has at least one published lesson, in `items`. Each 
 ### `GET /courses/<slug>/`
 
 One course. `lessons` is a list in order, with `slug`, `title`, `summary`, `minutes`, `lang`, `draft` and `quiz`. `quiz` on the course itself is the final quiz. Drafts open with `preview=<token>` and list their unpublished lessons too.
+
+### `GET /programs/`
+
+A page of 12 open source programs. Parameters: `topic`, `page`. Returns `items`, `topics`, `page`, `pages`. Each item has `slug`, `title`, `summary`, `replaces`, `license`, `topics`, `lang` and `published_at`.
+
+### `GET /programs/<slug>/`
+
+One program, with `body` and `install` (Markdown), `cover`, `site_url`, `repo_url`, `tested_version`, `tested_at`, `quiz` (`slug`, `title`, `lang`, or `null`), `video_url`, `updated_at` and `draft`. Drafts open with `preview=<token>`.
 
 ### `POST /messages/`
 

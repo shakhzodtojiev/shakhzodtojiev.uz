@@ -1,0 +1,111 @@
+{
+  "title_uz": "Nextcloud",
+  "title_en": "Nextcloud",
+  "summary_uz": "Fayllaringiz uchun o‘z bulutingiz: saqlaydi, ulashadi va hamma qurilmangizda bir xil qilib turadi.",
+  "summary_en": "Your own cloud for files: it stores them, shares them and keeps them the same on all your devices.",
+  "replaces": "Google Drive, Dropbox, OneDrive",
+  "license": "AGPL-3.0",
+  "site_url": "https://nextcloud.com",
+  "repo_url": "https://github.com/nextcloud/server",
+  "tested_version": "35.0.4",
+  "tested_at": "2026-12-27",
+  "topics": ["cloud"],
+  "quiz": {
+    "title_uz": "Nextcloud testi",
+    "title_en": "Nextcloud quiz",
+    "summary_uz": "Nextcloud nima qilishi va uni qanday yuritish haqida 5 ta savol.",
+    "summary_en": "5 questions about what Nextcloud does and how to run it.",
+    "questions": [
+      {
+        "text_uz": "Nextcloud’ga yuklangan fayllar qayerda turadi?",
+        "options_uz": [
+          "Nextcloud kompaniyasining serverida",
+          "*Siz uni o‘rnatgan kompyuter yoki serverda",
+          "Google Drive’da, Nextcloud faqat ko‘rsatadi",
+          "Faylni ochgan odamning brauzerida"
+        ],
+        "explanation_uz": "Dasturni o‘zingiz o‘rnatasiz, fayllar ham o‘sha joyda, `files` volume’ida turadi.",
+        "text_en": "Where are the files you upload to Nextcloud kept?",
+        "options_en": [
+          "On the Nextcloud company's server",
+          "On the computer or server where you installed it",
+          "In Google Drive, Nextcloud only shows them",
+          "In the browser of whoever opens the file"
+        ],
+        "explanation_en": "You install the program yourself, and the files stay there too, in the `files` volume."
+      },
+      {
+        "text_uz": "`compose.yaml` da `127.0.0.1:8080:80` yozilgan. Bu nimani anglatadi?",
+        "options_uz": [
+          "*Nextcloud faqat shu kompyuterdan ochiladi",
+          "Nextcloud internetdan hammaga ochiq",
+          "Bir vaqtda 80 kishi kira oladi",
+          "Baza 8080-portda ishlaydi"
+        ],
+        "explanation_uz": "`127.0.0.1` kompyuterning o‘zi degani. Shu tufayli tarmoqdagi boshqa qurilmalar unga kira olmaydi.",
+        "text_en": "`compose.yaml` says `127.0.0.1:8080:80`. What does it mean?",
+        "options_en": [
+          "Nextcloud opens only from this computer",
+          "Nextcloud is open to everyone on the internet",
+          "80 people can use it at the same time",
+          "The database runs on port 8080"
+        ],
+        "explanation_en": "`127.0.0.1` means the computer itself, so other devices on the network can't reach it."
+      },
+      {
+        "text_uz": "Nextcloud’ni serverga qo‘yib, ishga tushirdingiz. Birinchi navbatda nima qilasiz?",
+        "options_uz": [
+          "Domenni do‘stlaringizga yuborasiz",
+          "Bazaning versiyasini almashtirasiz",
+          "Ertasigacha kutasiz",
+          "*Manzilni ochib, administrator hisobini darhol yaratasiz"
+        ],
+        "explanation_uz": "Hisob yaratilmaguncha, manzilni birinchi ochgan odam administrator bo‘lib olishi mumkin.",
+        "text_en": "You put Nextcloud on a server and started it. What do you do first?",
+        "options_en": [
+          "Send the domain to your friends",
+          "Change the database version",
+          "Wait until tomorrow",
+          "Open the address and create the administrator account at once"
+        ],
+        "explanation_en": "Until an account exists, whoever opens the address first can become the administrator."
+      },
+      {
+        "text_uz": "To‘liq zaxira nusxa nimalardan iborat?",
+        "options_uz": [
+          "Faqat fayllardan",
+          "Faqat bazadan",
+          "*Baza va fayllardan, ustiga `.env` va `compose.yaml` dan",
+          "Faqat `nextcloud:35-apache` image’idan"
+        ],
+        "explanation_uz": "Bazada fayllar haqidagi ma’lumot, hisoblar va havolalar turadi. Biri bo‘lmasa, ikkinchisidan foyda yo‘q.",
+        "text_en": "What does a full backup consist of?",
+        "options_en": [
+          "The files only",
+          "The database only",
+          "The database and the files, plus `.env` and `compose.yaml`",
+          "The `nextcloud:35-apache` image only"
+        ],
+        "explanation_en": "The database holds the information about the files, the accounts and the links. One is of little use without the other."
+      },
+      {
+        "text_uz": "Sizda Nextcloud 35, eng yangisi esa 37. Qanday yangilaysiz?",
+        "options_uz": [
+          "`35` ni birdan `37` ga almashtirasiz",
+          "*Nusxa olib, avval 36 ga, keyin 37 ga o‘tasiz",
+          "`docker compose down -v` qilib, 37 ni o‘rnatasiz",
+          "Yangilab bo‘lmaydi, hammasini qo‘lda ko‘chirasiz"
+        ],
+        "explanation_uz": "Nextcloud katta versiyalardan bittalab o‘tadi. `down -v` esa fayllaringizni o‘chirib yuboradi.",
+        "text_en": "You have Nextcloud 35 and the newest one is 37. How do you update?",
+        "options_en": [
+          "Change `35` straight to `37`",
+          "Make a backup, then move to 36 first and to 37 after that",
+          "Run `docker compose down -v` and install 37",
+          "It can't be updated, you move everything by hand"
+        ],
+        "explanation_en": "Nextcloud moves through major versions one at a time. And `down -v` would delete your files."
+      }
+    ]
+  }
+}

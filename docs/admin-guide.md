@@ -19,6 +19,7 @@ The first page of the panel shows how many new comments and unread messages are 
 | Hamjamiyat | Community | Open topics for discussion |
 | Kurslar | Courses | Put articles in order as lessons |
 | Testlar | Quizzes | Write quizzes for visitors |
+| Dasturlar | Open source programs | Introduce programs, with installation steps and a quiz |
 | Loyihalar | Projects | Add projects and choose which ones show |
 | Yo'nalishlar | Topics | The filter buttons |
 | Rasmlar | Pictures | Upload pictures used inside articles |
@@ -99,6 +100,36 @@ bash ops/add-lesson.sh build-your-own-docker-image
 ```
 
 It adds everything or nothing, and it stops if the course already has a lesson in that place. After that the lesson is edited in the admin panel. A later change to the files doesn't reach the site.
+
+## Adding an open source program
+
+1. If the program gets a quiz, write it under **Testlar** first.
+2. Open **Dasturlar** and add a new entry. The title is the program's name.
+3. **Nimaning o'rniga** (instead of what) names the paid or closed programs it can take the place of.
+4. **Tanishuv** (introduction) says what it is and who needs it. **O'rnatish** (installation) holds the steps. Both are Markdown.
+5. Fill in **Sinalgan versiya** and **Sinalgan kun** (tested version and day) together, after trying the steps yourself.
+6. Save, look at the page with the **Ko'rib chiqish** (preview) link, then tick **Saytda ko'rinsin** and save.
+
+The video link can be added later. An English introduction needs English steps too.
+
+### Adding a program from the repository
+
+Each folder in `content/open-source` is one program, and the folder's name becomes its address:
+
+| File | What it holds |
+| --- | --- |
+| `uz.md`, `en.md` | The introduction in Uzbek and English |
+| `uz-install.md`, `en-install.md` | The installation steps |
+| `program.json` | Title, summary, links, license, tested version, topics and the quiz. `*` marks the right answer in `options_uz` |
+| `cover.png` or `cover.jpg` | Optional picture |
+
+On the server, in the folder with the code, this publishes the program and its quiz:
+
+```bash
+bash ops/add-program.sh nextcloud
+```
+
+It adds everything or nothing. After that the program is edited in the admin panel. A later change to the files doesn't reach the site.
 
 ## Opening a community topic
 

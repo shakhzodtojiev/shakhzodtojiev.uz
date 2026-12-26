@@ -108,6 +108,19 @@ Visitors' answers and scores aren't stored.
 
 These relations are kept by Django, not by PostgreSQL cascades. After a rollback to a version without courses, an article or quiz used in a lesson can be edited but not deleted.
 
+## `opensource`
+
+**Program**: a title, summary, topics, address and publishing time, the same fields as a post, and an optional picture.
+
+| Field | Notes |
+| --- | --- |
+| `replaces` | Paid or closed programs it can take the place of |
+| `license`, `site_url`, `repo_url` | Facts about the program |
+| `body`, `install` | The introduction and the installation steps, Markdown |
+| `tested_version`, `tested_at` | The version the steps were tried on, and the day. Filled in together |
+| `quiz` | Optional. A quiz can belong to one program only |
+| `video_url` | Optional link to a video lesson |
+
 ## `comments`
 
 **Comment**
@@ -131,6 +144,6 @@ A comment shows on the site when it has text, isn't hidden and its author isn't 
 | A comment with replies | Its text and author are erased, an empty place stays so the replies keep their context |
 | An account | Its profile, avatar file, sessions, sign-in methods and comments go. Other people's replies stay |
 | An article | Its comments go with it, and it leaves its course |
-| A quiz | Its questions go with it. The lesson or course that used it stays, without a quiz |
+| A quiz | Its questions go with it. The lesson, course or program that used it stays, without a quiz |
 | A course | Its lessons are removed from it. The articles and quizzes stay |
 | A replaced or removed avatar | The old file is deleted from disk |

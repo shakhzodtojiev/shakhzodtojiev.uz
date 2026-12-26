@@ -62,6 +62,33 @@ export type Course = Omit<CourseItem, "lessons"> & {
   lessons: (EntryLink & { summary: string; minutes: number; draft: boolean; quiz: EntryLink | null })[];
 };
 
+export type ProgramItem = {
+  slug: string;
+  title: string;
+  summary: string;
+  /** Paid or closed programs it can take the place of */
+  replaces: string;
+  license: string;
+  topics: Topic[];
+  lang: Lang;
+  published_at: string;
+};
+
+export type Program = ProgramItem & {
+  body: string;
+  install: string;
+  cover: Picture | null;
+  site_url: string;
+  repo_url: string;
+  tested_version: string;
+  tested_at: string | null;
+  quiz: EntryLink | null;
+  video_url: string;
+  updated_at: string;
+  draft: boolean;
+};
+export type ProgramPage = { items: ProgramItem[]; topics: Topic[]; page: number; pages: number };
+
 /** Where an article or a quiz stands in its course */
 export type LessonPlace = {
   course: EntryLink;
@@ -78,6 +105,8 @@ export type LessonPlace = {
 export type Quiz = Omit<QuizItem, "questions"> & {
   draft: boolean;
   lesson: LessonPlace | null;
+  /** The open source program this quiz is about */
+  program: EntryLink | null;
   questions: { id: number; text: string; options: string[] }[];
 };
 export type QuizPage = { items: QuizItem[]; topics: Topic[]; page: number; pages: number };
@@ -102,6 +131,7 @@ export type Site = {
   discussions: Post[];
   courses: CourseItem[];
   quizzes: QuizItem[];
+  programs: ProgramItem[];
   projects: Project[];
 };
 
@@ -126,9 +156,12 @@ export const getPosts = (kind: Kind, lang: Lang, topic?: string, page?: string) 
 export const getQuizzes = (lang: Lang, topic?: string, page?: string) =>
   read<QuizPage>(url("/quizzes/", { lang, topic, page }));
 
+export const getPrograms = (lang: Lang, topic?: string, page?: string) =>
+  read<ProgramPage>(url("/programs/", { lang, topic, page }));
+
 export const getCourses = (lang: Lang) => read<{ items: CourseItem[] }>(url("/courses/", { lang }));
 
-/** One article, quiz or course. A draft is never cached, so the owner sees every change at once. */
+/** One article, quiz, course or program. A draft is never cached, so the owner sees every change at once. */
 async function one<T>(address: string, preview?: string): Promise<T | null> {
   const response = await fetch(address, preview ? { cache: "no-store" } : { next: { revalidate: 60 } });
   if (response.status === 404) return null;
@@ -144,6 +177,9 @@ export const getQuiz = (slug: string, lang: Lang, preview?: string) =>
 
 export const getCourse = (slug: string, lang: Lang, preview?: string) =>
   one<Course>(url(`/courses/${encodeURIComponent(slug)}/`, { lang, preview }), preview);
+
+export const getProgram = (slug: string, lang: Lang, preview?: string) =>
+  one<Program>(url(`/programs/${encodeURIComponent(slug)}/`, { lang, preview }), preview);
 
 /** The result, or the numbers of the questions left unanswered. */
 export async function checkQuiz(

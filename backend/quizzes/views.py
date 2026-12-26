@@ -5,6 +5,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 
 from courses.serializers import place
+from opensource.serializers import program_of
 from portfolio.models import Topic
 from portfolio.views import PAGE_SIZE, ContentView
 
@@ -44,6 +45,7 @@ class QuizView(OneQuizView):
                 **FullQuizSerializer(quiz, context=self.context).data,
                 "draft": self.draft,
                 "lesson": place(self.context, quiz=quiz),
+                "program": program_of(quiz, self.context),
             }
         )
 

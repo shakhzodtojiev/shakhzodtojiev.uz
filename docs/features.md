@@ -10,6 +10,7 @@
 | Community | `/community`, `/community/<slug>` | `/en/community`, `/en/community/<slug>` |
 | Lessons | `/lessons`, `/lessons/<slug>` | `/en/lessons`, `/en/lessons/<slug>` |
 | Quizzes | `/quizzes`, `/quizzes/<slug>` | `/en/quizzes`, `/en/quizzes/<slug>` |
+| Open source programs | `/open-source`, `/open-source/<slug>` | `/en/open-source`, `/en/open-source/<slug>` |
 | Projects | `/projects` | `/en/projects` |
 | Sign in | `/login` | `/en/login` |
 | Sign up | `/signup` | `/en/signup` |
@@ -24,7 +25,7 @@ Until 25 December 2026 the Uzbek side used Uzbek words, such as `/maqolalar`. Th
 
 ## Home
 
-A headline, a short introduction and a photo, then the latest articles, news, courses, community topics, quizzes and projects, an about section and the contact form. Topic buttons filter the page. A topic becomes a button only when something is published under it, and the community and projects sections disappear while they are empty.
+A headline, a short introduction and a photo, then the latest articles, news, courses, open source programs, community topics, quizzes and projects, an about section and the contact form. Topic buttons filter the page. A topic becomes a button only when something is published under it, and the community and projects sections disappear while they are empty.
 
 ## Articles and news
 
@@ -50,6 +51,14 @@ A headline, a short introduction and a photo, then the latest articles, news, co
 - Answers and scores aren't stored.
 - Quizzes work without JavaScript.
 - The section and its menu link appear once the first quiz is published.
+
+## Open source programs
+
+- Each program has its own page: what it does, which paid or closed programs it takes the place of, its license and official links.
+- The installation steps say which version they were tried on, and when.
+- A program can have a quiz and a link to a video lesson. The quiz leads back to the program.
+- Drafts, preview links, scheduled publishing, topic filters and both languages work as they do for articles.
+- The section and its menu link appear once the first program is published.
 
 ## Community
 

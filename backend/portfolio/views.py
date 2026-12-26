@@ -14,6 +14,8 @@ from rest_framework.views import APIView
 from comments.models import Comment
 from courses.models import Course
 from courses.serializers import CourseSerializer, place
+from opensource.models import Program
+from opensource.serializers import ProgramSerializer
 from quizzes.models import Quiz
 from quizzes.serializers import QuizSerializer
 
@@ -69,6 +71,9 @@ class ContentView(APIView):
         shown = Count("lessons", filter=Q(lessons__post__in=Post.objects.visible()), distinct=True)
         return self.by_topic(Course.objects.visible().annotate(lesson_count=shown).prefetch_related("topics"))
 
+    def programs(self):
+        return self.by_topic(Program.objects.visible().prefetch_related("topics"))
+
     def topic_data(self, topics):
         return TopicSerializer(topics, many=True, context=self.context).data
 
@@ -78,7 +83,8 @@ class ContentView(APIView):
         projects = Q(project__in=Project.objects.filter(published=True))
         quizzes = Q(quiz__in=Quiz.objects.visible())
         courses = Q(course__in=Course.objects.visible())
-        return Topic.objects.filter(posts | projects | quizzes | courses).distinct()
+        programs = Q(program__in=Program.objects.visible())
+        return Topic.objects.filter(posts | projects | quizzes | courses | programs).distinct()
 
 
 class SiteView(ContentView):
@@ -102,6 +108,7 @@ class SiteView(ContentView):
                 "news": posts(Post.Kind.NEWS, 5),
                 "discussions": DiscussionSerializer(self.discussions()[:5], many=True, context=self.context).data,
                 "courses": CourseSerializer(self.courses()[:5], many=True, context=self.context).data,
+                "programs": ProgramSerializer(self.programs()[:5], many=True, context=self.context).data,
                 "quizzes": QuizSerializer(self.quizzes()[:5], many=True, context=self.context).data,
                 "projects": ProjectSerializer(self.projects(), many=True, context=self.context).data,
             }

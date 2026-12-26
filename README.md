@@ -1,6 +1,6 @@
 # shakhzodtojiev.uz
 
-The personal site of Shakhzod Tojiev: articles, news, projects, lessons, quizzes, a community section, member accounts and a contact form, in Uzbek and English. All content is managed in the admin panel.
+The personal site of Shakhzod Tojiev: articles, news, projects, lessons, quizzes, guides to open source programs, a community section, member accounts and a contact form, in Uzbek and English. All content is managed in the admin panel.
 
 Live at https://shakhzodtojiev.uz
 

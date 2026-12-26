@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "comments",
     "quizzes",
     "courses",
+    "opensource",
 ]
 
 MIDDLEWARE = [

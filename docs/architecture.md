@@ -74,6 +74,7 @@ src/
   lib/commentCopy.ts     Texts and error messages for comments
   lib/courseCopy.ts      Texts for courses and lessons
   lib/quizCopy.ts        Texts for quizzes
+  lib/programCopy.ts     Texts for open source programs
   lib/privacy.ts         The privacy page
 
 backend/
@@ -83,14 +84,17 @@ backend/
   comments/              Comments and their moderation
   quizzes/               Quizzes and their questions
   courses/               Courses: articles in order as lessons, with their quizzes
+  opensource/            Open source programs with installation steps
   locale/uz/             Uzbek translations missing from Django
 
 content/lessons/         Lessons written as files, one folder each
+content/open-source/     Open source programs written as files, one folder each
 
 ops/
   deploy.sh              Sends the latest commit to the server, run on a computer
   server.sh              Builds, starts and publishes the site, run on the server
   add-lesson.sh          Publishes a lesson from content/lessons, run on the server
+  add-program.sh         Publishes a program from content/open-source, run on the server
   kalitlar.sh            Asks for the sign-in keys and writes them to .env
   backup.sh              The loop inside the backup container
   nginx.conf             The site's nginx config

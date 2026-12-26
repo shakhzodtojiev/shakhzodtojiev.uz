@@ -46,7 +46,7 @@ jobs:
 
       - name: Pages open
         run: |
-          for page in / /en /articles /en/community /lessons /quizzes /login /privacy /feed.xml /sitemap.xml; do
+          for page in / /en /articles /en/community /lessons /quizzes /open-source /login /privacy /feed.xml /sitemap.xml; do
             curl -fsS -o /dev/null -w "%{http_code} $page\n" "http://127.0.0.1:3100$page"
           done
 

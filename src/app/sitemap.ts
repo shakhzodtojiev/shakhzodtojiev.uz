@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next";
 import { connection } from "next/server";
 import { coursePath } from "@/components/CourseList";
 import { postPath } from "@/components/PostList";
+import { programPath } from "@/components/ProgramList";
 import { quizPath } from "@/components/QuizList";
-import { getCourses, getPosts, getQuizzes, getSite } from "@/lib/api";
+import { getCourses, getPosts, getPrograms, getQuizzes, getSite } from "@/lib/api";
 import { PATHS, SITE_URL, type Kind, type Lang, type Section } from "@/lib/copy";
 import { PRIVACY } from "@/lib/privacy";
 
@@ -17,13 +18,14 @@ const allPosts = (kind: Kind) => every((page) => getPosts(kind, "en", undefined,
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
-  const [{ projects }, articles, news, discussions, { items: courses }, quizzes] = await Promise.all([
+  const [{ projects }, articles, news, discussions, { items: courses }, quizzes, programs] = await Promise.all([
     getSite("uz"),
     allPosts("article"),
     allPosts("news"),
     allPosts("discussion"),
     getCourses("en"),
     every((page) => getQuizzes("en", undefined, page)),
+    every((page) => getPrograms("en", undefined, page)),
   ]);
 
   // Empty sections aren't given to search engines.
@@ -33,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (discussions.length) sections.push("discussion");
   if (courses.length) sections.push("course");
   if (quizzes.length) sections.push("quiz");
+  if (programs.length) sections.push("program");
   if (projects.length) sections.push("projects");
 
   const pair = (uz: string, en: string, lastModified?: string): MetadataRoute.Sitemap => {
@@ -52,5 +55,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...[...articles, ...news, ...discussions].flatMap((post) => entry(post, (lang) => postPath(post, lang))),
     ...courses.flatMap((course) => entry(course, (lang) => coursePath(course, lang))),
     ...quizzes.flatMap((quiz) => entry(quiz, (lang) => quizPath(quiz, lang))),
+    ...programs.flatMap((program) => entry(program, (lang) => programPath(program, lang))),
   ];
 }
