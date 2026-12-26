@@ -44,3 +44,9 @@ The first start creates the tables and loads the first texts.
 ## Languages
 
 The code, comments and documentation are in English. The site is in Uzbek (the default) and English, and the admin panel is in Uzbek, so the texts people see on the pages stay in those languages.
+
+## License
+
+The code is under the [MIT License](LICENSE).
+
+The license doesn't cover what makes this Shakhzod Tojiev's own site: his photo (`public/shakhzod.jpg`), the texts about him, including the ones in `backend/portfolio/migrations/`, and the articles and pictures published on the site. Replace them with your own if you build a site from this code.
