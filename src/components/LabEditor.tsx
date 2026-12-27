@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 import type { Lab } from "@/lib/api";
 import type { Lang } from "@/lib/copy";
 import { labCopy } from "@/lib/labCopy";
-import { readChecks, runRust, samePrinted, tidy, withChecks, type Checked } from "@/lib/rust";
+import { notCompiled, readChecks, runRust, samePrinted, tidy, withChecks, type Checked } from "@/lib/rust";
 
 type Props = Pick<Lab, "id" | "code" | "checks" | "output"> & {
   lang: Lang;
@@ -104,6 +104,14 @@ export function LabEditor({ id, code: start, checks, output, lang, textLang, num
     if (!("text" in run)) return { tone: "wrong", note: t[run.status] };
     const failed = run.status === "failed";
     if (checking && checks.length) {
+      if (failed && notCompiled(run.text)) {
+        // Compiled again without the checks around it, so that the message shows only lines the visitor wrote.
+        const own = await runRust(code);
+        if (!("text" in own)) return { tone: "wrong", note: t[own.status] };
+        if (own.status === "failed" && notCompiled(own.text)) return { tone: "wrong", note: t.failed, text: tidy(own.text) };
+        // The code itself is fine, so the checks don't fit it: a function was renamed, or its types changed.
+        return { tone: "wrong", note: t.mismatch, text: tidy(run.text).split("\n")[0] };
+      }
       const { rows, rest } = readChecks(run.text, checks);
       return judge(rows, tidy(rest), failed);
     }

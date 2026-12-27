@@ -6,6 +6,7 @@ Dates are when the change reached the repository.
 
 **Rust course and exercises**
 - An article can have Rust exercises: the visitor writes code in the page, runs it and has it checked, with a hint and a solution to open. Their code and progress stay in their own browser.
+- When the code doesn't compile, the message shows only lines the visitor wrote, also when the exercise is being checked.
 - The code runs on the Rust Playground, straight from the visitor's browser, and never on this server. The privacy page says so.
 - The course "Rust from zero" in `content/lessons`: six lessons with 18 exercises, a quiz after each and a final quiz, in both languages.
 - `ops/check-lessons.mts` checks every exercise and code sample with the Rust compiler, and GitHub runs it on every push.

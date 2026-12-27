@@ -39,6 +39,9 @@ export function readChecks(printed: string, checks: Check[]) {
   return { rows, rest: rest.trim() };
 }
 
+/** Tells the compiler's errors from those of a program that did start. */
+export const notCompiled = (text: string) => /^error(\[E\d+\])?:/m.test(text);
+
 /** Leaves out Cargo's own lines, which say nothing about the visitor's code. */
 export function tidy(text: string) {
   return text
