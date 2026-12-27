@@ -29,9 +29,11 @@ docker compose exec django python manage.py test
 pnpm build
 ```
 
-There are 197 backend tests. They cover sign-up and sign-in, sessions, providers (with signed test tokens), email codes, comments, publishing, the community, quizzes, results and the ranking, courses, open source programs, open tasks, pictures and the admin panel. They need the database container, and no test reaches the internet.
+There are 203 backend tests. They cover sign-up and sign-in, sessions, providers (with signed test tokens), email codes, comments, publishing, the community, quizzes, results and the ranking, courses, exercises, open source programs, open tasks, pictures and the admin panel. They need the database container, and no test reaches the internet.
 
-GitHub runs the same checks on every push to `master` and on every pull request, see `.github/workflows/checks.yml`. It builds the server's own Docker images, runs the backend tests, looks for missing migrations, publishes everything in `content/open-source`, `content/articles` and `content/tasks` into the empty database and opens the main pages. The run makes its own random passwords and needs no secrets. A failed run doesn't touch the live site, because deploying is always a separate step.
+When you change a lesson with Rust in it, also run `node --experimental-strip-types ops/check-lessons.mts`. It needs Rust on your computer.
+
+GitHub runs the same checks on every push to `master` and on every pull request, see `.github/workflows/checks.yml`. It checks the Rust code in the lessons, builds the server's own Docker images, runs the backend tests, looks for missing migrations, publishes the Rust course and everything in `content/open-source`, `content/articles` and `content/tasks` into the empty database and opens the main pages. The run makes its own random passwords and needs no secrets. A failed run doesn't touch the live site, because deploying is always a separate step.
 
 ## Branches and commits
 

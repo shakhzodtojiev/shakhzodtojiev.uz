@@ -1,0 +1,95 @@
+{
+  "course": "rust-from-zero",
+  "new_course": {
+    "title_uz": "Rust noldan",
+    "title_en": "Rust from zero",
+    "summary_uz": "Birinchi dasturdan o‘z terminal dasturingizgacha 6 ta dars. Mashqlarni brauzerning o‘zida bajarasiz.",
+    "summary_en": "6 lessons, from your first program to a terminal tool of your own. You do the exercises right in the browser."
+  },
+  "position": 1,
+  "topics": ["backend"],
+  "title_uz": "Rust, 1-dars: birinchi dastur",
+  "title_en": "Rust, lesson 1: your first program",
+  "summary_uz": "Rust’da birinchi dasturni yozamiz, o‘zgaruvchilar va turlar bilan tanishamiz.",
+  "summary_en": "Write your first Rust program, and meet variables and types.",
+  "labs": [
+    {
+      "file": "greet",
+      "title_uz": "Rust bilan salomlashing",
+      "title_en": "Say hello to Rust",
+      "text_uz": "Dastur ikki qator chiqarsin: `Salom, Rust!` va `Men dastur yozyapman.`",
+      "text_en": "Make the program print two lines: `Salom, Rust!` and `Men dastur yozyapman.` (“I am writing a program.”)",
+      "hint_uz": "Ikkinchi qator uchun yana bitta `println!` yozing. Nuqta va undov belgisi ham aynan shunday bo‘lsin.",
+      "hint_en": "Write one more `println!` for the second line. The full stop and the exclamation mark have to match too.",
+      "output": "Salom, Rust!\nMen dastur yozyapman."
+    },
+    {
+      "file": "score",
+      "title_uz": "Kompilyator xatosini tuzating",
+      "title_en": "Fix the compiler’s error",
+      "text_uz": "Avval “Ishga tushirish” tugmasini bosib, xatoni o‘qing. Keyin bitta so‘z qo‘shib, dasturni ishlaydigan qiling.",
+      "text_en": "Press Run first and read the error. Then add one word to make the program work. (*Oldin* means before, *keyin* means after.)",
+      "hint_uz": "`ball` qiymati o‘zgaradi. O‘zgaradigan o‘zgaruvchi qanday e’lon qilinadi?",
+      "hint_en": "The value of `ball` (score) changes. How do you declare a variable that changes?",
+      "output": "Oldin: 40\nKeyin: 45"
+    },
+    {
+      "file": "total",
+      "title_uz": "Jami narxni hisoblang",
+      "title_en": "Work out the total price",
+      "text_uz": "`jami` ni kitoblar soni va bitta kitob narxidan hisoblang, tayyor javobni yozib qo‘ymang. Natija `Jami: 102` bo‘lishi kerak.",
+      "text_en": "Work out `jami` (total) from `kitoblar` (the number of books) and `narx` (the price of one). Don’t just write the answer in. The result should be `Jami: 102`.",
+      "hint_uz": "`kitoblar` butun son, `narx` esa kasr son. Birinchisini `as f64` bilan aylantiring.",
+      "hint_en": "`kitoblar` is a whole number and `narx` has a fraction. Convert the first one with `as f64`.",
+      "output": "Jami: 102"
+    }
+  ],
+  "quiz": {
+    "title_uz": "Rust, 1-dars testi",
+    "title_en": "Rust, lesson 1 quiz",
+    "summary_uz": "Birinchi dastur, o‘zgaruvchilar va turlar bo‘yicha 5 ta savol.",
+    "summary_en": "5 questions about the first program, variables and types.",
+    "questions": [
+      {
+        "text_uz": "Rust dasturi qayerdan boshlanadi?",
+        "options_uz": ["Faylning birinchi qatoridan", "*main funksiyasidan", "Birinchi println! dan", "Cargo.toml faylidan"],
+        "explanation_uz": "Fayl ichida main qayerda turishidan qat’i nazar, dastur shu funksiyadan boshlanadi.",
+        "text_en": "Where does a Rust program start?",
+        "options_en": ["At the first line of the file", "At the main function", "At the first println!", "In the Cargo.toml file"],
+        "explanation_en": "Wherever main is in the file, the program starts from that function."
+      },
+      {
+        "text_uz": "Bu kod nima qiladi?\n\n```rust\nlet x = 5;\nx = 6;\n```",
+        "options_uz": ["x ni 6 ga tenglaydi", "Ikkita x yaratadi", "Ishlaydi, lekin ogohlantiradi", "*Kompilyatsiya bo‘lmaydi, chunki x o‘zgarmas"],
+        "explanation_uz": "mut yozilmagan o‘zgaruvchiga ikkinchi marta qiymat berib bo‘lmaydi. let mut x = 5; deb yozilsa, ishlaydi.",
+        "text_en": "What does this code do?\n\n```rust\nlet x = 5;\nx = 6;\n```",
+        "options_en": ["Sets x to 6", "Creates two x’s", "Works, with a warning", "Doesn’t compile, because x can’t change"],
+        "explanation_en": "Without mut, a variable can’t get a second value. let mut x = 5; would work."
+      },
+      {
+        "text_uz": "`7 / 2` natijasi nechchi?",
+        "options_uz": ["*3", "3.5", "4", "Xato chiqadi"],
+        "explanation_uz": "Ikkala son butun, shuning uchun kasr qismi tashlab yuboriladi. 7.0 / 2.0 esa 3.5 beradi.",
+        "text_en": "What is `7 / 2`?",
+        "options_en": ["3", "3.5", "4", "An error"],
+        "explanation_en": "Both numbers are whole, so the fraction is dropped. 7.0 / 2.0 gives 3.5."
+      },
+      {
+        "text_uz": "Narx 12.5 bo‘lsa, uni qaysi turda saqlaysiz?",
+        "options_uz": ["i32", "u32", "*f64", "bool"],
+        "explanation_uz": "f64 kasr sonlar uchun. i32 va u32 faqat butun sonlarni saqlaydi.",
+        "text_en": "A price is 12.5. Which type holds it?",
+        "options_en": ["i32", "u32", "f64", "bool"],
+        "explanation_en": "f64 is for numbers with a fraction. i32 and u32 hold whole numbers only."
+      },
+      {
+        "text_uz": "Loyihani yig‘ib, darhol ishga tushiradigan buyruq qaysi?",
+        "options_uz": ["cargo new", "*cargo run", "rustup update", "cargo add"],
+        "explanation_uz": "cargo new yangi loyiha yaratadi, cargo add kutubxona qo‘shadi, rustup update esa Rust’ning o‘zini yangilaydi.",
+        "text_en": "Which command builds a project and runs it at once?",
+        "options_en": ["cargo new", "cargo run", "rustup update", "cargo add"],
+        "explanation_en": "cargo new creates a project, cargo add adds a library, and rustup update updates Rust itself."
+      }
+    ]
+  }
+}

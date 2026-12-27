@@ -44,6 +44,8 @@ One post with its `body` (Markdown), `updated_at` and `draft`. A draft or a sche
 
 `lesson` is `null`, or the article's place in its course: `course`, `number`, `total`, `article`, `previous`, `next`, `quiz` and `final` (the final quiz, only on the last lesson). Each link in it has `slug`, `title` and `lang`.
 
+`labs` lists the article's Rust exercises in order, with `id`, `title`, `text`, `code`, `checks` (pairs of an expression and its answer), `output`, `hint`, `solution` and `lang`.
+
 ### `GET /quizzes/`
 
 A page of 12 quizzes. Parameters: `topic`, `page`. Returns `items`, `topics`, `page`, `pages`. Each item has `slug`, `title`, `summary`, `topics`, `questions` (how many), `lang` and `published_at`.
@@ -70,7 +72,7 @@ Every published course that has at least one published lesson, in `items`. Each 
 
 ### `GET /courses/<slug>/`
 
-One course. `lessons` is a list in order, with `slug`, `title`, `summary`, `minutes`, `lang`, `draft` and `quiz`. `quiz` on the course itself is the final quiz. Drafts open with `preview=<token>` and list their unpublished lessons too.
+One course. `lessons` is a list in order, with `slug`, `title`, `summary`, `minutes`, `lang`, `draft`, `quiz` and `labs` (how many exercises it has). `quiz` on the course itself is the final quiz. Drafts open with `preview=<token>` and list their unpublished lessons too.
 
 ### `GET /programs/`
 

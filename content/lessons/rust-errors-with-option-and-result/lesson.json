@@ -1,0 +1,94 @@
+{
+  "course": "rust-from-zero",
+  "position": 5,
+  "topics": ["backend"],
+  "title_uz": "Rust, 5-dars: Option, Result va xatolar",
+  "title_en": "Rust, lesson 5: Option, Result and errors",
+  "summary_uz": "Javob topilmasa yoki xato chiqsa, dastur yiqilmasligi uchun Option, Result va ? bilan ishlaymiz.",
+  "summary_en": "Use Option, Result and ? so that a missing answer or an error doesn’t bring your program down.",
+  "labs": [
+    {
+      "file": "half",
+      "title_uz": "Yarmi bormi?",
+      "title_en": "Is there a half?",
+      "text_uz": "`half` juft sonning yarmini `Some` ichida, toq son uchun esa `None` qaytarsin.",
+      "text_en": "Make `half` return half of an even number inside `Some`, and `None` for an odd number.",
+      "hint_uz": "`if n % 2 == 0` bilan tekshiring. `if` ning ikkala tomoni ham `Option` qaytarishi kerak.",
+      "hint_en": "Check with `if n % 2 == 0`. Both sides of the `if` have to give an `Option`.",
+      "checks": ["half(8) => Some(4)", "half(7) => None::<i32>", "half(0) => Some(0)", "half(-6) => Some(-3)"]
+    },
+    {
+      "file": "add-texts",
+      "title_uz": "unwrap’ni olib tashlang",
+      "title_en": "Get rid of unwrap",
+      "text_uz": "Noto‘g‘ri matn berilsa, bu kod dasturni to‘xtatadi. `unwrap()` o‘rniga xatoni qaytaradigan qilib o‘zgartiring.",
+      "text_en": "With the wrong text this code stops the whole program. Change it so that it returns the error instead of using `unwrap()`.",
+      "hint_uz": "Funksiya allaqachon `Result` qaytaradi. Ikkala qatorda bitta belgi yetadi: `?`.",
+      "hint_en": "The function already returns a `Result`. One sign on each of the two lines is enough: `?`.",
+      "checks": ["add_texts(\"2\", \"3\").ok() => Some(5)", "add_texts(\"2\", \"uch\").is_err() => true", "add_texts(\"\", \"3\").is_err() => true"]
+    },
+    {
+      "file": "parse-age",
+      "title_uz": "Yoshni tekshiring",
+      "title_en": "Check the age",
+      "text_uz": "`parse_age` uch xil javob bersin:\n\n- to‘g‘ri yosh: `Ok(20)`\n- son bo‘lmasa: `Err(\"not a number\")`\n- 150 dan katta bo‘lsa: `Err(\"too big\")`",
+      "text_en": "Make `parse_age` give three kinds of answer:\n\n- a good age: `Ok(20)`\n- not a number: `Err(\"not a number\")`\n- above 150: `Err(\"too big\")`",
+      "hint_uz": "Birinchi qatorda `\"?\"` matnini almashtiring. Keyin `if age > 150` ichida `return Err(String::from(...));` yozing.",
+      "hint_en": "Replace the text `\"?\"` on the first line. Then write `return Err(String::from(...));` inside `if age > 150`.",
+      "checks": [
+        "parse_age(\" 20 \") => Ok::<u32, String>(20)",
+        "parse_age(\"150\") => Ok::<u32, String>(150)",
+        "parse_age(\"yosh\") => Err::<u32, &str>(\"not a number\")",
+        "parse_age(\"900\") => Err::<u32, &str>(\"too big\")"
+      ]
+    }
+  ],
+  "quiz": {
+    "title_uz": "Rust, 5-dars testi",
+    "title_en": "Rust, lesson 5 quiz",
+    "summary_uz": "Option, Result va ? bo‘yicha 5 ta savol.",
+    "summary_en": "5 questions about Option, Result and ?.",
+    "questions": [
+      {
+        "text_uz": "Rust’da “qiymat yo‘q” qanday yoziladi?",
+        "options_uz": ["null", "nil", "undefined", "*None"],
+        "explanation_uz": "Rust’da null yo‘q. Qiymat bo‘lmasligi mumkin bo‘lsa, turi Option bo‘ladi va yo‘qligi None deb yoziladi.",
+        "text_en": "How do you write “no value” in Rust?",
+        "options_en": ["null", "nil", "undefined", "None"],
+        "explanation_en": "Rust has no null. When a value may be missing, its type is Option, and nothing is written None."
+      },
+      {
+        "text_uz": "`\"abc\".parse::<u32>()` nima qaytaradi?",
+        "options_uz": ["0", "*Err, ichida xato", "None", "Dastur to‘xtaydi"],
+        "explanation_uz": "parse Result qaytaradi. Matn son bo‘lmasa, bu Err bo‘ladi va keyin nima qilishni siz hal qilasiz.",
+        "text_en": "What does `\"abc\".parse::<u32>()` return?",
+        "options_en": ["0", "Err, with an error inside", "None", "The program stops"],
+        "explanation_en": "parse returns a Result. When the text isn’t a number it is Err, and you decide what to do next."
+      },
+      {
+        "text_uz": "`?` belgisi `Err` ga duch kelsa nima qiladi?",
+        "options_uz": ["Xatoni e’tiborsiz qoldiradi", "Dasturni to‘xtatadi", "*Funksiyadan shu xato bilan chiqadi", "Xatoni ekranga chiqaradi"],
+        "explanation_uz": "? xatoni chaqirgan funksiyaga qaytaradi. Ok bo‘lsa, ichidagi qiymatni olib, ishni davom ettiradi.",
+        "text_en": "What does `?` do when it meets an `Err`?",
+        "options_en": ["Ignores the error", "Stops the program", "Leaves the function with that error", "Prints the error on the screen"],
+        "explanation_en": "? returns the error to the function that called yours. With Ok it takes the value out and goes on."
+      },
+      {
+        "text_uz": "`find(\"choy\").unwrap_or(0)` natijasi `find` None qaytarganda nima bo‘ladi?",
+        "options_uz": ["*0", "None", "Xato", "Bo‘sh matn"],
+        "explanation_uz": "unwrap_or qiymat bo‘lmasa, o‘rniga siz bergan qiymatni qo‘yadi. Oddiy unwrap esa dasturni to‘xtatgan bo‘lardi.",
+        "text_en": "What does `find(\"tea\").unwrap_or(0)` give when `find` returns None?",
+        "options_en": ["0", "None", "An error", "Empty text"],
+        "explanation_en": "unwrap_or puts the value you gave in place of nothing. Plain unwrap would stop the program."
+      },
+      {
+        "text_uz": "Foydalanuvchi yozgan matnni songa aylantiryapsiz. `unwrap()` nega yomon tanlov?",
+        "options_uz": ["Sekin ishlaydi", "Faqat matn bilan ishlaydi", "Eskirgan", "*Noto‘g‘ri matn butun dasturni to‘xtatadi"],
+        "explanation_uz": "Foydalanuvchi istalgan narsani yozishi mumkin. Result’ni match yoki ? bilan ko‘rib chiqsangiz, dastur ishlayveradi.",
+        "text_en": "You are turning what a user typed into a number. Why is `unwrap()` a poor choice?",
+        "options_en": ["It is slow", "It only works with text", "It is outdated", "The wrong text stops the whole program"],
+        "explanation_en": "A user can type anything. Handle the Result with match or ?, and the program keeps running."
+      }
+    ]
+  }
+}

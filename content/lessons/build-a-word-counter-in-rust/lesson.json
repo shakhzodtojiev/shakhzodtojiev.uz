@@ -1,0 +1,183 @@
+{
+  "course": "rust-from-zero",
+  "position": 6,
+  "topics": ["backend"],
+  "title_uz": "Rust, 6-dars: so‘z sanaydigan terminal dasturi",
+  "title_en": "Rust, lesson 6: a terminal program that counts words",
+  "summary_uz": "Vec va HashMap bilan tanishib, fayldagi so‘zlarni sanaydigan dasturni yozamiz, sinaymiz va tayyor faylga aylantiramiz.",
+  "summary_en": "Meet Vec and HashMap, then write, test and build a program that counts the words in a file.",
+  "labs": [
+    {
+      "file": "even-numbers",
+      "title_uz": "Ro‘yxatdan juft sonlarni oling",
+      "title_en": "Take the even numbers from a list",
+      "text_uz": "`even_numbers` faqat juft sonlarni, o‘z tartibida qaytarsin.",
+      "text_en": "Make `even_numbers` return only the even numbers, in the same order.",
+      "hint_uz": "`push` dan oldin `if number % 2 == 0` qo‘ying. Xohlasangiz, butun siklni `iter()`, `copied()`, `filter` va `collect` bilan bir qatorda yozib ko‘ring.",
+      "hint_en": "Put `if number % 2 == 0` before `push`. If you like, try writing the whole loop in one line with `iter()`, `copied()`, `filter` and `collect`.",
+      "checks": ["even_numbers(&[1, 2, 3, 4]) => [2, 4]", "even_numbers(&[7, 9]) => Vec::<i32>::new()", "even_numbers(&[10, -2, 5, 0]) => [10, -2, 0]"]
+    },
+    {
+      "file": "clean-word",
+      "title_uz": "So‘zni tozalang",
+      "title_en": "Clean up a word",
+      "text_uz": "“Kitob,” va “kitob” bitta so‘z bo‘lib sanalishi kerak. `clean_word` so‘z chetidagi tinish belgilarini olib tashlab, kichik harflarda qaytarsin.",
+      "text_en": "“Kitob,” and “kitob” (book) should count as one word. Make `clean_word` remove the punctuation around a word and return it in lowercase.",
+      "hint_uz": "Darsdagi `count_words` ga qarang: `trim_matches(|c: char| !c.is_alphanumeric())`, keyin `to_lowercase()`.",
+      "hint_en": "Look at `count_words` in the lesson: `trim_matches(|c: char| !c.is_alphanumeric())`, then `to_lowercase()`.",
+      "checks": ["clean_word(\"Kitob,\") => \"kitob\"", "clean_word(\"(RUST!)\") => \"rust\"", "clean_word(\"24-dars.\") => \"24-dars\"", "clean_word(\"...\") => \"\""]
+    },
+    {
+      "file": "word-counts",
+      "title_uz": "Takrorlangan so‘zlarni sanang",
+      "title_en": "Count the repeated words",
+      "text_uz": "Hozir har bir so‘z bir marta uchragandek chiqyapti, chunki `insert` eski sonni bosib yozadi. `word_counts` har bir so‘z necha marta uchraganini sanasin.",
+      "text_en": "Right now every word seems to appear once, because `insert` writes over the old number. Make `word_counts` count how many times each word appears.",
+      "hint_uz": "`*counts.entry(...).or_insert(0) += 1;` so‘z bo‘lmasa noldan boshlaydi, bo‘lsa birga oshiradi.",
+      "hint_en": "`*counts.entry(...).or_insert(0) += 1;` starts a new word from zero, and adds one either way.",
+      "checks": [
+        "word_counts(\"olma nok olma\").get(\"olma\").copied() => Some(2)",
+        "word_counts(\"olma nok olma\").get(\"nok\").copied() => Some(1)",
+        "word_counts(\"olma nok olma\").len() => 2",
+        "word_counts(\"\").len() => 0"
+      ]
+    }
+  ],
+  "quiz": {
+    "title_uz": "Rust, 6-dars testi",
+    "title_en": "Rust, lesson 6 quiz",
+    "summary_uz": "Vec, HashMap, testlar va tayyor dastur bo‘yicha 5 ta savol.",
+    "summary_en": "5 questions about Vec, HashMap, tests and the finished program.",
+    "questions": [
+      {
+        "text_uz": "Har bir so‘z necha marta uchraganini saqlash uchun qaysi biri mos?",
+        "options_uz": ["Vec<String>", "Option<usize>", "*HashMap<String, usize>", "&str"],
+        "explanation_uz": "Kalit so‘zning o‘zi, qiymat esa uning soni. HashMap so‘zni kaliti bo‘yicha tez topadi.",
+        "text_en": "Which one fits for keeping how many times each word appeared?",
+        "options_en": ["Vec<String>", "Option<usize>", "HashMap<String, usize>", "&str"],
+        "explanation_en": "The key is the word and the value is its count. A HashMap finds a word quickly by its key."
+      },
+      {
+        "text_uz": "`counts.get(\"sut\")` nega `Option` qaytaradi?",
+        "options_uz": ["*Bunday kalit bo‘lmasligi mumkin", "Qiymat nol bo‘lishi mumkin", "HashMap sekin ishlaydi", "Matn juda uzun bo‘lishi mumkin"],
+        "explanation_uz": "Kalit topilsa Some, topilmasa None keladi. counts[\"sut\"] deb yozilsa, kalit yo‘qligida dastur to‘xtaydi.",
+        "text_en": "Why does `counts.get(\"milk\")` return an `Option`?",
+        "options_en": ["There may be no such key", "The value may be zero", "HashMap is slow", "The text may be too long"],
+        "explanation_en": "You get Some when the key is there and None when it isn’t. With counts[\"milk\"] a missing key stops the program."
+      },
+      {
+        "text_uz": "`cargo run -- matn.txt` buyrug‘ida `--` nima qiladi?",
+        "options_uz": ["Izoh boshlaydi", "Dasturni tezlashtiradi", "Faylni o‘chiradi", "*Undan keyingi so‘zlar cargo’ga emas, dasturingizga beriladi"],
+        "explanation_uz": "-- dan keyingi hamma narsa env::args() orqali dasturingizga yetib boradi.",
+        "text_en": "What does `--` do in `cargo run -- text.txt`?",
+        "options_en": ["Starts a comment", "Makes the program faster", "Deletes the file", "Passes the words after it to your program, not to cargo"],
+        "explanation_en": "Everything after -- reaches your program through env::args()."
+      },
+      {
+        "text_uz": "`eprintln!` ning `println!` dan farqi nima?",
+        "options_uz": ["Rangli chiqaradi", "*Xatolar uchun alohida oqimga yozadi", "Faylga yozadi", "Farqi yo‘q"],
+        "explanation_uz": "Shu tufayli dastur natijasini faylga yo‘naltirganda xato xabarlari unga aralashmaydi.",
+        "text_en": "How is `eprintln!` different from `println!`?",
+        "options_en": ["It prints in color", "It writes to a separate stream for errors", "It writes to a file", "There is no difference"],
+        "explanation_en": "That way error messages don’t mix into the output when you send it to a file."
+      },
+      {
+        "text_uz": "Tayyor dasturni Rust o‘rnatilmagan, lekin tizimi xuddi shunday kompyuterga ko‘chirdingiz. Ishlaydimi?",
+        "options_uz": ["Yo‘q, u yerda ham Rust kerak", "Faqat internet bo‘lsa", "*Ha, u tayyor dastur fayli", "Faqat cargo o‘rnatilgan bo‘lsa"],
+        "explanation_uz": "cargo build --release mashina kodidan iborat fayl beradi. Rust faqat uni yig‘ish uchun kerak edi.",
+        "text_en": "You copied the finished program to a computer with the same system but without Rust. Does it work?",
+        "options_en": ["No, Rust is needed there too", "Only with an internet connection", "Yes, it is a finished program file", "Only if cargo is installed"],
+        "explanation_en": "cargo build --release gives a file of machine code. Rust was only needed to build it."
+      }
+    ]
+  },
+  "final_quiz": {
+    "slug": "rust-from-zero",
+    "title_uz": "Rust noldan: yakuniy test",
+    "title_en": "Rust from zero: final quiz",
+    "summary_uz": "Butun kurs bo‘yicha 10 ta savol.",
+    "summary_en": "10 questions on the whole course.",
+    "questions": [
+      {
+        "text_uz": "Qaysi qator qiymatini keyin o‘zgartirsa bo‘ladigan o‘zgaruvchi yaratadi?",
+        "options_uz": ["let ball = 5;", "*let mut ball = 5;", "mut ball = 5;", "var ball = 5;"],
+        "explanation_uz": "Rust’da o‘zgaruvchi odatda o‘zgarmaydi. O‘zgarishi kerakligini mut bilan aytasiz.",
+        "text_en": "Which line makes a variable whose value can change later?",
+        "options_en": ["let ball = 5;", "let mut ball = 5;", "mut ball = 5;", "var ball = 5;"],
+        "explanation_en": "A variable in Rust normally doesn’t change. You say that it can with mut."
+      },
+      {
+        "text_uz": "Bu kod nima chiqaradi?\n\n```rust\nlet n = 9;\nprintln!(\"{}\", n / 2);\n```",
+        "options_uz": ["4.5", "5", "*4", "Xato"],
+        "explanation_uz": "Butun sonlar bo‘linganda kasr qismi tashlab yuboriladi, yaxlitlanmaydi.",
+        "text_en": "What does this code print?\n\n```rust\nlet n = 9;\nprintln!(\"{}\", n / 2);\n```",
+        "options_en": ["4.5", "5", "4", "An error"],
+        "explanation_en": "Dividing whole numbers drops the fraction, it doesn’t round."
+      },
+      {
+        "text_uz": "`fn square(n: i32) -> i32 { ... }` ichida qaysi qator javob qaytaradi?",
+        "options_uz": ["*n * n", "n * n;", "let n = n * n;", "print n * n"],
+        "explanation_uz": "Nuqtali vergulsiz oxirgi ifoda javob bo‘ladi. Nuqtali vergul bilan yozilsa, qiymat tashlab yuboriladi.",
+        "text_en": "Inside `fn square(n: i32) -> i32 { ... }`, which line returns the answer?",
+        "options_en": ["n * n", "n * n;", "let n = n * n;", "print n * n"],
+        "explanation_en": "The last expression without a semicolon is the answer. With a semicolon the value is thrown away."
+      },
+      {
+        "text_uz": "1 dan 10 gacha, 10 ni ham qo‘shib aylanadigan sikl qaysi?",
+        "options_uz": ["for i in 1..10", "for i in 10..1", "for i in 0..10", "*for i in 1..=10"],
+        "explanation_uz": "..= oxirgi sonni ham qo‘shadi. 1..10 to‘qqizda tugaydi.",
+        "text_en": "Which loop goes from 1 to 10 with 10 included?",
+        "options_en": ["for i in 1..10", "for i in 10..1", "for i in 0..10", "for i in 1..=10"],
+        "explanation_en": "..= includes the last number. 1..10 ends at nine."
+      },
+      {
+        "text_uz": "Nega bu kod yig‘ilmaydi?\n\n```rust\nlet a = String::from(\"suv\");\nshow(a);\nshow(a);\n```\n\n`show` ning turi `fn show(text: String)`.",
+        "options_uz": ["show ni ikki marta chaqirib bo‘lmaydi", "Matn juda qisqa", "*Birinchi chaqirishda a ning qiymati ko‘chib ketgan", "a ga mut yozilmagan"],
+        "explanation_uz": "show matnni o‘ziniki qilib oladi. U &str olsa va show(&a) deb chaqirilsa, istalgancha ishlatsa bo‘ladi.",
+        "text_en": "Why doesn’t this code compile?\n\n```rust\nlet a = String::from(\"suv\");\nshow(a);\nshow(a);\n```\n\n`show` is declared as `fn show(text: String)`.",
+        "options_en": ["You can’t call show twice", "The text is too short", "The value of a moved away in the first call", "a isn’t marked mut"],
+        "explanation_en": "show takes the text for itself. If it took &str and you called show(&a), you could use a as often as you like."
+      },
+      {
+        "text_uz": "Funksiya ro‘yxatni o‘zgartirishi, lekin egasi bo‘lib qolmasligi kerak. Parametr turi qaysi?",
+        "options_uz": ["Vec<i32>", "*&mut Vec<i32>", "&Vec<i32>", "mut Vec<i32>"],
+        "explanation_uz": "&mut qiymatni o‘zgartirish huquqi bilan qarzga oladi. & esa faqat o‘qishga ruxsat beradi.",
+        "text_en": "A function has to change a list without becoming its owner. What is the parameter’s type?",
+        "options_en": ["Vec<i32>", "&mut Vec<i32>", "&Vec<i32>", "mut Vec<i32>"],
+        "explanation_en": "&mut borrows the value with the right to change it. & only allows reading."
+      },
+      {
+        "text_uz": "“Yangi, yo‘lda yoki yetkazilgan” holatlaridan bittasini saqlash uchun nima yaratasiz?",
+        "options_uz": ["struct", "Vec", "HashMap", "*enum"],
+        "explanation_uz": "enum variantlardan aynan bittasini saqlaydi, match esa hammasini ko‘rib chiqishga majbur qiladi.",
+        "text_en": "What do you make to hold exactly one of “new, on the way or delivered”?",
+        "options_en": ["struct", "Vec", "HashMap", "enum"],
+        "explanation_en": "An enum holds exactly one of its variants, and match makes you look at all of them."
+      },
+      {
+        "text_uz": "Qidiruv hech narsa topmasligi oddiy hol. Funksiya nimani qaytargani ma’qul?",
+        "options_uz": ["*Option", "bool", "Bo‘sh matn", "panic!"],
+        "explanation_uz": "Option topilgan qiymatni ham, topilmaganini ham bildiradi va chaqirgan odam ikkalasini ko‘rib chiqadi.",
+        "text_en": "It is normal for a search to find nothing. What should the function return?",
+        "options_en": ["Option", "bool", "Empty text", "panic!"],
+        "explanation_en": "An Option can say both “here it is” and “nothing found”, and whoever calls it looks at both."
+      },
+      {
+        "text_uz": "`let n: u32 = text.parse()?;` qatori qaysi funksiyada ishlaydi?",
+        "options_uz": ["Istalgan funksiyada", "Faqat main da", "*Mos xato turi bilan Result qaytaradigan funksiyada", "Hech narsa qaytarmaydigan funksiyada"],
+        "explanation_uz": "? xatoni funksiyadan qaytaradi, shuning uchun funksiya turi xato qaytarishga ruxsat berishi kerak.",
+        "text_en": "In which function does the line `let n: u32 = text.parse()?;` work?",
+        "options_en": ["In any function", "Only in main", "In one that returns a Result with a fitting error type", "In one that returns nothing"],
+        "explanation_en": "? returns the error from the function, so the function’s type has to allow an error."
+      },
+      {
+        "text_uz": "Xotira xatolarini Rust asosan qachon ushlaydi?",
+        "options_uz": ["Dastur ishlayotganda", "*Dastur yig‘ilayotganda", "Foydalanuvchi shikoyat qilganda", "Faqat testlarda"],
+        "explanation_uz": "Egalik va havola qoidalarini kompilyator tekshiradi. Shuning uchun bunday xato foydalanuvchiga yetib bormaydi.",
+        "text_en": "When does Rust catch most memory mistakes?",
+        "options_en": ["While the program runs", "While the program is being built", "When a user complains", "Only in tests"],
+        "explanation_en": "The compiler checks the rules of ownership and references, so such a mistake never reaches a user."
+      }
+    ]
+  }
+}

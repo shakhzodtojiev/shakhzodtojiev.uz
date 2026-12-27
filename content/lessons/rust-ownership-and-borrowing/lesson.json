@@ -1,0 +1,89 @@
+{
+  "course": "rust-from-zero",
+  "position": 3,
+  "topics": ["backend"],
+  "title_uz": "Rust, 3-dars: egalik va havolalar",
+  "title_en": "Rust, lesson 3: ownership and references",
+  "summary_uz": "Rust xotirani qanday boshqarishini, qiymat qachon ko‘chishini va uni qanday qarzga berishni o‘rganamiz.",
+  "summary_en": "See how Rust manages memory, when a value moves, and how to lend it instead.",
+  "labs": [
+    {
+      "file": "moved",
+      "title_uz": "Ko‘chib ketgan ism",
+      "title_en": "The name that moved away",
+      "text_uz": "Dastur ishga tushmayapti: `name` ning qiymati `guest` ga ko‘chib ketgan. Ikkala qator ham chiqadigan qilib tuzating.",
+      "text_en": "The program doesn’t run: the value of `name` moved to `guest`. Fix it so that both lines are printed. (*Mezbon* is the host, *mehmon* is the guest.)",
+      "hint_uz": "`guest` ism egasi bo‘lishi shart emas, unga havola yetadi: `&`.",
+      "hint_en": "`guest` doesn’t have to own the name. A reference is enough: `&`.",
+      "output": "Mezbon: Ali\nMehmon: Ali"
+    },
+    {
+      "file": "greet",
+      "title_uz": "Ismni qarzga oling",
+      "title_en": "Borrow the name",
+      "text_uz": "`greet` ismni o‘ziniki qilib oladi, shuning uchun uni ikki marta chaqirib bo‘lmaydi. Funksiya `&str` olsin va `main` ham shunga moslansin.",
+      "text_en": "`greet` takes the name for itself, so you can’t call it twice. Make the function take `&str`, and change `main` to match.",
+      "hint_uz": "Funksiyada turni almashtiring, `main` dagi ikkala chaqirishda esa `name` oldiga `&` qo‘ying.",
+      "hint_en": "Change the type in the function, and put `&` before `name` in both calls in `main`.",
+      "checks": ["greet(\"Ali\") => \"Salom, Ali!\"", "greet(&String::from(\"Malika\")) => \"Salom, Malika!\""]
+    },
+    {
+      "file": "deposit",
+      "title_uz": "Hisobni to‘ldiring",
+      "title_en": "Top up the balance",
+      "text_uz": "`deposit` balansga `amount` ni qo‘shsin. `amount` nol yoki manfiy bo‘lsa, balans o‘zgarmasin.",
+      "text_en": "Make `deposit` add `amount` to the balance. When `amount` is zero or negative, the balance must stay the same.",
+      "hint_uz": "Havola orqali qiymatga yetish uchun `*balance` yoziladi.",
+      "hint_en": "To reach the value through the reference, write `*balance`.",
+      "checks": ["{ let mut b = 100; deposit(&mut b, 50); b } => 150", "{ let mut b = 100; deposit(&mut b, -30); b } => 100", "{ let mut b = 0; deposit(&mut b, 5); deposit(&mut b, 5); b } => 10"]
+    }
+  ],
+  "quiz": {
+    "title_uz": "Rust, 3-dars testi",
+    "title_en": "Rust, lesson 3 quiz",
+    "summary_uz": "Egalik, ko‘chish va havolalar bo‘yicha 5 ta savol.",
+    "summary_en": "5 questions about ownership, moves and references.",
+    "questions": [
+      {
+        "text_uz": "Oxirgi qatorda nima bo‘ladi?\n\n```rust\nlet a = String::from(\"non\");\nlet b = a;\nprintln!(\"{a}\");\n```",
+        "options_uz": ["non chiqadi", "Bo‘sh qator chiqadi", "*Kompilyatsiya bo‘lmaydi, qiymat b ga ko‘chgan", "Dastur ishlab turib to‘xtaydi"],
+        "explanation_uz": "String nusxalanmaydi, ko‘chadi. Shundan keyin a ni ishlatib bo‘lmaydi va buni kompilyator aytadi.",
+        "text_en": "What happens on the last line?\n\n```rust\nlet a = String::from(\"non\");\nlet b = a;\nprintln!(\"{a}\");\n```",
+        "options_en": ["It prints non", "It prints an empty line", "It doesn’t compile, the value moved to b", "The program stops while running"],
+        "explanation_en": "A String isn’t copied, it moves. After that a can’t be used, and the compiler tells you so."
+      },
+      {
+        "text_uz": "`let a = 5; let b = a;` dan keyin `a` ni ishlatsa bo‘ladimi?",
+        "options_uz": ["*Ha, sonlar nusxalanadi", "Yo‘q, qiymat ko‘chgan", "Faqat clone() bilan", "Faqat b o‘chgandan keyin"],
+        "explanation_uz": "i32 kabi kichik turlar ko‘chmaydi, nusxalanadi. Shuning uchun a ham, b ham ishlayveradi.",
+        "text_en": "After `let a = 5; let b = a;`, can you still use `a`?",
+        "options_en": ["Yes, numbers are copied", "No, the value moved", "Only with clone()", "Only after b is gone"],
+        "explanation_en": "Small types such as i32 are copied, not moved. Both a and b keep working."
+      },
+      {
+        "text_uz": "Funksiya matnni faqat o‘qiydi. Eng qulay parametr turi qaysi?",
+        "options_uz": ["String", "&mut String", "*&str", "&mut str"],
+        "explanation_uz": "&str egalikni olmaydi va unga String havolasi ham, tayyor matn ham to‘g‘ri keladi.",
+        "text_en": "A function only reads text. Which parameter type is the handiest?",
+        "options_en": ["String", "&mut String", "&str", "&mut str"],
+        "explanation_en": "&str doesn’t take ownership, and it accepts both a reference to a String and ready text."
+      },
+      {
+        "text_uz": "Bitta qiymatga bir vaqtda qaysi havolalar bo‘lishi mumkin?",
+        "options_uz": ["Ikkita &mut", "Bitta &mut va bitta &", "Faqat bitta &", "*Bir nechta & yoki bitta &mut"],
+        "explanation_uz": "Ko‘pchilik birga o‘qishi mumkin, lekin kimdir o‘zgartirayotganda boshqa hech kim qarab turmaydi.",
+        "text_en": "Which references to one value can exist at the same time?",
+        "options_en": ["Two &mut", "One &mut and one &", "Only one &", "Several & or a single &mut"],
+        "explanation_en": "Many can read together, but while someone changes the value, nobody else is looking at it."
+      },
+      {
+        "text_uz": "Qiymat xotiradan qachon o‘chadi?",
+        "options_uz": ["Axlat yig‘uvchi ishlaganda", "*Egasi o‘z blokidan chiqqanda", "free() chaqirilganda", "Faqat dastur tugaganda"],
+        "explanation_uz": "Rust’da axlat yig‘uvchi yo‘q. Ega ko‘rinmay qolgan joyda qiymat o‘zi bo‘shatiladi.",
+        "text_en": "When is a value removed from memory?",
+        "options_en": ["When the garbage collector runs", "When its owner leaves its block", "When you call free()", "Only when the program ends"],
+        "explanation_en": "Rust has no garbage collector. A value is freed at the place where its owner goes away."
+      }
+    ]
+  }
+}

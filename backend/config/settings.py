@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "courses",
     "opensource",
     "contribute",
+    "labs",
 ]
 
 MIDDLEWARE = [

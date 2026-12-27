@@ -16,6 +16,7 @@ from contribute.models import Task
 from contribute.serializers import TaskSerializer
 from courses.models import Course
 from courses.serializers import CourseSerializer, place
+from labs.serializers import LabSerializer
 from opensource.models import Program
 from opensource.serializers import ProgramSerializer
 from quizzes.models import Quiz
@@ -148,6 +149,7 @@ class PostView(ContentView):
                 **FullPostSerializer(post, context=self.context).data,
                 "draft": not visible,
                 "lesson": place(self.context, post=post),
+                "labs": LabSerializer(post.labs, many=True, context=self.context).data,
             }
         )
 

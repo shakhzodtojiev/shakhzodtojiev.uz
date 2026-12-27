@@ -1,0 +1,13 @@
+use std::collections::HashMap;
+
+fn word_counts(text: &str) -> HashMap<String, usize> {
+    let mut counts = HashMap::new();
+    for word in text.split_whitespace() {
+        counts.insert(word.to_string(), 1);
+    }
+    counts
+}
+
+fn main() {
+    println!("{:?}", word_counts("olma nok olma"));
+}

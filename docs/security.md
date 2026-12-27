@@ -17,7 +17,7 @@
 
 ## Browser
 
-- A Content-Security-Policy with a new nonce for every page: only the site's own scripts run, frames and plugins are blocked.
+- A Content-Security-Policy with a new nonce for every page: only the site's own scripts run, frames and plugins are blocked. The one outside address a page can send anything to is the Rust Playground, where exercises run.
 - `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy` headers.
 - Session cookies can't be read by JavaScript.
 - Next.js accepts server actions only from the site's own origin, and Django's CSRF protection covers the admin panel.

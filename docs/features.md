@@ -46,6 +46,14 @@ A headline, a short introduction and a photo, then the latest articles, news, co
 - Lessons that aren't published are left out, and the numbers follow.
 - The section and its menu link appear once a course has a published lesson.
 
+## Rust exercises
+
+- An article can end with exercises. Each has a task, a field with code to start from, a hint and a solution to open.
+- **Tekshirish** (check) compares the answers of the visitor's code with the right ones and shows them side by side. **Ishga tushirish** (run) runs the program as it is. When the code doesn't compile, the compiler's own message shows, with the line numbers of the field.
+- Tab and Enter indent the code. Esc and then Tab leaves the field, so the keyboard never gets stuck.
+- What the visitor wrote and which exercises they solved stay in their browser. No account is needed.
+- The code runs on the Rust Playground, a public service of the Rust project. Exercises need JavaScript, and the page says so without it.
+
 ## Quizzes
 
 - Anyone can take a quiz, without an account. The result shows at once: the score, the right answers and the explanations.

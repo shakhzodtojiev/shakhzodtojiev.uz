@@ -31,6 +31,12 @@ jobs:
             echo "DJANGO_SECURE_COOKIES=0"
           } > .env
 
+      # Every solution of a Rust exercise passes its checks, and the code in the lessons compiles.
+      - name: Rust in the lessons
+        run: |
+          rustc --version
+          node --experimental-strip-types ops/check-lessons.mts
+
       # The same images as on the server. The site's build checks the types too.
       - name: Build
         run: docker compose build
@@ -52,10 +58,13 @@ jobs:
           for folder in content/open-source/*/; do bash ops/add-program.sh "$(basename "$folder")"; done
           for folder in content/articles/*/; do bash ops/add-article.sh "$(basename "$folder")"; done
           bash ops/add-tasks.sh
+          # A course's first lesson creates the course, so they go in order.
+          jq -r 'select(.course == "rust-from-zero") | "\(.position) \(input_filename)"' content/lessons/*/lesson.json | sort -n |
+            while read -r _ file; do bash ops/add-lesson.sh "$(basename "$(dirname "$file")")" < /dev/null; done
 
       - name: Pages open
         run: |
-          for page in / /en /articles /en/community /lessons /quizzes /open-source /open-source/_template /contribute /en/contribute /ranking /login /privacy /feed.xml /sitemap.xml; do
+          for page in / /en /articles /en/community /lessons /lessons/rust-from-zero /articles/write-your-first-rust-program /quizzes /open-source /open-source/_template /contribute /en/contribute /ranking /login /privacy /feed.xml /sitemap.xml; do
             curl -fsS -o /dev/null -w "%{http_code} $page\n" "http://127.0.0.1:3100$page"
           done
 

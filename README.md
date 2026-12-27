@@ -1,6 +1,6 @@
 # shakhzodtojiev.uz
 
-The personal site of Shakhzod Tojiev: articles, news, projects, lessons, quizzes with a ranking, guides to open source programs, open tasks for new contributors, a community section, member accounts and a contact form, in Uzbek and English. All content is managed in the admin panel.
+The personal site of Shakhzod Tojiev: articles, news, projects, lessons, Rust exercises that run in the browser, quizzes with a ranking, guides to open source programs, open tasks for new contributors, a community section, member accounts and a contact form, in Uzbek and English. All content is managed in the admin panel.
 
 Live at https://shakhzodtojiev.uz
 

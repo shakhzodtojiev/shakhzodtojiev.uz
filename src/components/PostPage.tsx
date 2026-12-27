@@ -8,6 +8,7 @@ import { Comments } from "./comments/Comments";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { JsonLd } from "./JsonLd";
+import { Labs } from "./Labs";
 import { LessonNav, LessonPlaceLine } from "./LessonNav";
 import { Markdown } from "./Markdown";
 import { PostList, PostMeta, postPath } from "./PostList";
@@ -92,6 +93,7 @@ export function postRoute(kind: Kind, lang: Lang) {
             {post.cover && <img className="cover" src={post.cover.url} width={post.cover.width} height={post.cover.height} alt="" />}
             <Markdown text={post.body} />
           </article>
+          {post.labs.length > 0 && <Labs labs={post.labs} lang={lang} />}
           {post.lesson && <LessonNav lesson={post.lesson} lang={lang} after="article" />}
           {post.topics.length > 0 && (
             <nav className="topics" aria-label={t.topics}>

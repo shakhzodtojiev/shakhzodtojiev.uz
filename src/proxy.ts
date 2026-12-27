@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { PLAYGROUND } from "@/lib/rust";
 
 /** Only our own scripts run on a page: every request gets a new nonce. */
 export function proxy(request: NextRequest) {
@@ -9,6 +10,8 @@ export function proxy(request: NextRequest) {
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
+    // Exercises send their code here when the visitor presses a button.
+    `connect-src 'self' ${PLAYGROUND}${dev ? " ws:" : ""}`,
     "object-src 'none'",
     "base-uri 'none'",
     // With JavaScript off, the sign-in form goes to these addresses.

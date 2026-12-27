@@ -4,6 +4,13 @@ Dates are when the change reached the repository.
 
 ## 2026-12-27
 
+**Rust course and exercises**
+- An article can have Rust exercises: the visitor writes code in the page, runs it and has it checked, with a hint and a solution to open. Their code and progress stay in their own browser.
+- The code runs on the Rust Playground, straight from the visitor's browser, and never on this server. The privacy page says so.
+- The course "Rust from zero" in `content/lessons`: six lessons with 18 exercises, a quiz after each and a final quiz, in both languages.
+- `ops/check-lessons.mts` checks every exercise and code sample with the Rust compiler, and GitHub runs it on every push.
+- The first lesson of a course can create the course, and the last one can bring its final quiz.
+
 **Contributing**
 - `/contribute` and `/en/contribute`: open tasks in other people's open source projects for someone who knows Uzbek, with a filter by kind. The list has 28.
 - A new `tasks` container asks GitHub four times a day whether they are still open, and collects new ones for the owner to look through.

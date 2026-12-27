@@ -3,6 +3,7 @@ import type { Lang } from "./copy";
 const uz = {
   lead: "Mavzuni noldan boshlab, tartib bilan o‘rganing. Bilganingizni dars oxiridagi testda tekshirasiz.",
   count: (n: number) => `${n} ta dars`,
+  labs: (n: number) => `${n} ta mashq`,
   place: (n: number, of: number) => `${n}-dars, jami ${of} ta`,
   lessons: "Darslar",
   quiz: "Dars testi",
@@ -21,6 +22,7 @@ const uz = {
 const en: typeof uz = {
   lead: "Learn a subject from the beginning, step by step. The quiz at the end of a lesson shows what you remember.",
   count: (n: number) => `${n} ${n === 1 ? "lesson" : "lessons"}`,
+  labs: (n: number) => `${n} ${n === 1 ? "exercise" : "exercises"}`,
   place: (n: number, of: number) => `Lesson ${n} of ${of}`,
   lessons: "Lessons",
   quiz: "Lesson quiz",

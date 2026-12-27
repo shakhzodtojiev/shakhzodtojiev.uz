@@ -59,7 +59,7 @@ export type EntryLink = { slug: string; title: string; lang: Lang };
 export type Course = Omit<CourseItem, "lessons"> & {
   draft: boolean;
   quiz: EntryLink | null;
-  lessons: (EntryLink & { summary: string; minutes: number; draft: boolean; quiz: EntryLink | null })[];
+  lessons: (EntryLink & { summary: string; minutes: number; draft: boolean; quiz: EntryLink | null; labs: number })[];
 };
 
 export type ProgramItem = {
@@ -137,7 +137,22 @@ export type QuizResult = {
   questions: { id: number; correct: number; explanation: string }[];
 };
 
-export type FullPost = Post & { body: string; updated_at: string; draft: boolean; lesson: LessonPlace | null };
+/** A Rust exercise under an article */
+export type Lab = {
+  id: number;
+  title: string;
+  /** What to do, in Markdown */
+  text: string;
+  code: string;
+  /** An expression and its right answer: ["double(4)", "8"]. Empty when the printed text is compared instead. */
+  checks: [string, string][];
+  output: string;
+  hint: string;
+  solution: string;
+  lang: Lang;
+};
+
+export type FullPost = Post & { body: string; updated_at: string; draft: boolean; lesson: LessonPlace | null; labs: Lab[] };
 export type PostPage = { items: Post[]; topics: Topic[]; page: number; pages: number };
 
 export type Site = {

@@ -36,6 +36,8 @@ There are two Docker networks. `web` joins the site, Django and `tasks`. `data` 
 - **The site outlives a slow or stopped backend where it can.** An article opens even if its comments fail to load, and a form reports a failure instead of crashing the page. The page content itself comes from Django and is cached for 60 seconds.
 - **An older version keeps working with a newer database.** Columns added later have database defaults and almost all cascades run inside PostgreSQL, so most rollbacks need only the previous code.
 
+- **Visitors' code never runs here.** Rust exercises are sent from the visitor's browser to the [Rust Playground](https://play.rust-lang.org), the way the Rust book does it. This is the only outside address a page can talk to. It is allowed on every page, because moving between pages keeps the first page's policy.
+
 ## What a request goes through
 
 **Opening an article**
@@ -76,6 +78,8 @@ src/
   lib/accountCopy.ts     Texts and error messages for accounts
   lib/commentCopy.ts     Texts and error messages for comments
   lib/courseCopy.ts      Texts for courses and lessons
+  lib/labCopy.ts         Texts for exercises
+  lib/rust.ts            Sends an exercise to the Rust Playground and reads the answer
   lib/quizCopy.ts        Texts for quizzes
   lib/programCopy.ts     Texts for open source programs
   lib/contributeCopy.ts  Texts for the Contribute page
@@ -89,6 +93,7 @@ backend/
   comments/              Comments and their moderation
   quizzes/               Quizzes, their questions, members' results and the ranking
   courses/               Courses: articles in order as lessons, with their quizzes
+  labs/                  Rust exercises under an article
   opensource/            Open source programs with installation steps
   contribute/            Open tasks in other projects, and the command that asks GitHub about them
   locale/uz/             Uzbek translations missing from Django
@@ -102,6 +107,7 @@ ops/
   deploy.sh              Sends the latest commit to the server, run on a computer
   server.sh              Builds, starts and publishes the site, run on the server
   add-lesson.sh          Publishes a lesson from content/lessons, run on the server
+  check-lessons.mts      Checks the Rust code in content/lessons, run on a computer or on GitHub
   add-article.sh         Publishes an article from content/articles, run on the server
   add-tasks.sh           Publishes the open tasks in content/tasks, run on the server
   add-program.sh         Publishes a program from content/open-source, run on the server

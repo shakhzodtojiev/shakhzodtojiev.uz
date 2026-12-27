@@ -19,6 +19,7 @@ The first page of the panel shows how many new comments and unread messages are 
 | Hamjamiyat | Community | Open topics for discussion |
 | Kurslar | Courses | Put articles in order as lessons |
 | Testlar | Quizzes | Write quizzes for visitors |
+| Mashqlar | Exercises | Add Rust exercises to an article |
 | Test natijalari | Quiz results | See members' results, delete one |
 | Topshiriqlar | Open tasks | Choose which tasks show on the Contribute page |
 | Dasturlar | Open source programs | Introduce programs, with installation steps and a quiz |
@@ -88,6 +89,19 @@ A lesson is an ordinary article, with its own address and comments. A course onl
 - **One article or quiz** belongs to one lesson only.
 - **Deleting a course** keeps its articles and quizzes.
 
+### Adding a Rust exercise
+
+An exercise belongs to an article and shows under its text. The visitor writes Rust in the page, runs it and has it checked.
+
+1. Open **Mashqlar** and add a new entry. Pick the article, and write the title and the task.
+2. **Boshlang'ich kod** (starting code) is what the visitor begins with. **Yechim** (solution) opens when they ask for it.
+3. Fill in one of these two:
+   - **Tekshiruvlar** (checks), one per line: an expression, `=>` and the right answer, such as `double(4) => 8` or `greet("Ali") => "Salom, Ali!"`. Both sides are compared the way `{:?}` prints them, so a type in the answer has to derive `Debug`. An empty answer needs its type: `None::<i32>`.
+   - **Kutilgan natija** (expected output): exactly what the program has to print.
+4. Try the exercise on the site yourself, first with the starting code and then with the solution.
+
+The code runs on the [Rust Playground](https://play.rust-lang.org), a public service of the Rust project, never on the site's own server. If the Playground is down, exercises can't be checked, and the page says so.
+
 ### Adding a lesson from the repository
 
 A lesson can also be written as files. Each folder in `content/lessons` is one lesson, and the folder's name becomes its address:
@@ -95,15 +109,22 @@ A lesson can also be written as files. Each folder in `content/lessons` is one l
 | File | What it holds |
 | --- | --- |
 | `uz.md`, `en.md` | The text in Uzbek and English |
-| `lesson.json` | The course, the place in it, topics, titles, summaries and the quiz. `*` marks the right answer in `options_uz`. The last lesson can name the course's final quiz in `final_quiz` |
+| `lesson.json` | The course, the place in it, topics, titles, summaries and the quiz. `*` marks the right answer in `options_uz`. The last lesson can name the course's final quiz in `final_quiz`, or hold the whole quiz there. The first lesson of a new course describes the course in `new_course` |
+| `<name>.rs`, `<name>.solution.rs` | The starting code and the solution of an exercise listed under `labs` in `lesson.json` |
 
-On the server, in the folder with the code, this publishes the lesson and its quiz:
+On the server, in the folder with the code, this publishes the lesson, its exercises and its quiz:
 
 ```bash
 bash ops/add-lesson.sh build-your-own-docker-image
 ```
 
-It adds everything or nothing, and it stops if the course already has a lesson in that place. After that the lesson is edited in the admin panel. A later change to the files doesn't reach the site.
+Before that, on a computer with Rust and Node.js, this checks that every solution passes, that no exercise is solved from the start, and that the code in the text compiles:
+
+```bash
+node --experimental-strip-types ops/check-lessons.mts
+```
+
+The publishing script adds everything or nothing, and it stops if the course already has a lesson in that place. After that the lesson is edited in the admin panel. A later change to the files doesn't reach the site.
 
 ## Adding an open source program
 

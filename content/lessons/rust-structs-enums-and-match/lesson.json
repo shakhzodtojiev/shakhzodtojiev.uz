@@ -1,0 +1,94 @@
+{
+  "course": "rust-from-zero",
+  "position": 4,
+  "topics": ["backend"],
+  "title_uz": "Rust, 4-dars: struct, enum va match",
+  "title_en": "Rust, lesson 4: struct, enum and match",
+  "summary_uz": "O‘z turlaringizni yaratasiz va match bilan hamma holatni ko‘rib chiqasiz.",
+  "summary_en": "Make types of your own, and look at every case with match.",
+  "labs": [
+    {
+      "file": "rectangle",
+      "title_uz": "To‘rtburchakning ikki funksiyasi",
+      "title_en": "Two functions for a rectangle",
+      "text_uz": "`area` yuzani qaytarsin, `is_square` esa tomonlari teng bo‘lganda `true` bersin.",
+      "text_en": "Make `area` return the area, and `is_square` give `true` when the sides are equal.",
+      "hint_uz": "Maydonlarga `self.width` va `self.height` orqali yetasiz. Taqqoslash `==` ning o‘zi `bool` beradi, `if` kerak emas.",
+      "hint_en": "You reach the fields through `self.width` and `self.height`. Comparing with `==` already gives a `bool`, so you don’t need `if`.",
+      "checks": [
+        "Rectangle { width: 3, height: 4 }.area() => 12",
+        "Rectangle { width: 5, height: 5 }.area() => 25",
+        "Rectangle { width: 3, height: 4 }.is_square() => false",
+        "Rectangle { width: 5, height: 5 }.is_square() => true"
+      ]
+    },
+    {
+      "file": "traffic-light",
+      "title_uz": "Svetofor",
+      "title_en": "The traffic light",
+      "text_uz": "`next` keyingi rangni qaytarsin: qizildan yashil, yashildan sariq, sariqdan qizil. Avval kodni ishga tushirib, kompilyator nimani so‘rayotganini o‘qing.",
+      "text_en": "Make `next` return the following color: green after red, yellow after green, red after yellow. Run the code first and read what the compiler asks for.",
+      "hint_uz": "`match` ga yana ikki qator kerak: `Light::Green` va `Light::Yellow` uchun.",
+      "hint_en": "`match` needs two more lines, for `Light::Green` and `Light::Yellow`.",
+      "checks": ["next(Light::Red) => Light::Green", "next(Light::Green) => Light::Yellow", "next(Light::Yellow) => Light::Red"]
+    },
+    {
+      "file": "payment",
+      "title_uz": "Jami to‘lov",
+      "title_en": "The total payment",
+      "text_uz": "`total` qancha to‘lanishini hisoblasin: naqdda summaning o‘zi, kartada summa va komissiya birga, bepulda nol.",
+      "text_en": "Make `total` work out how much is paid: the amount itself for cash, the amount plus the fee for a card, and zero for free.",
+      "hint_uz": "Variant ichidagi qiymatni nom berib olasiz: `Payment::Cash(amount) => ...` va `Payment::Card { amount, fee } => ...`",
+      "hint_en": "Name the values inside a variant to use them: `Payment::Cash(amount) => ...` and `Payment::Card { amount, fee } => ...`",
+      "checks": ["total(Payment::Cash(500)) => 500", "total(Payment::Card { amount: 500, fee: 10 }) => 510", "total(Payment::Free) => 0"]
+    }
+  ],
+  "quiz": {
+    "title_uz": "Rust, 4-dars testi",
+    "title_en": "Rust, lesson 4 quiz",
+    "summary_uz": "struct, enum va match bo‘yicha 5 ta savol.",
+    "summary_en": "5 questions about struct, enum and match.",
+    "questions": [
+      {
+        "text_uz": "Telefon qulflangan yoki ochiq bo‘ladi, bir vaqtda ikkalasi bo‘lmaydi. Buning uchun qaysi biri mos?",
+        "options_uz": ["struct", "*enum", "impl", "String"],
+        "explanation_uz": "enum bir nechta variantdan aynan bittasini saqlaydi. struct esa hamma maydonni birga saqlaydi.",
+        "text_en": "A phone is locked or unlocked, never both at once. Which one fits?",
+        "options_en": ["struct", "enum", "impl", "String"],
+        "explanation_en": "An enum holds exactly one of several variants. A struct holds all of its fields together."
+      },
+      {
+        "text_uz": "`impl` ichidagi funksiya qiymatni o‘zgartirishi kerak. Birinchi parametri qanday yoziladi?",
+        "options_uz": ["self", "&self", "*&mut self", "Hech narsa yozilmaydi"],
+        "explanation_uz": "&self faqat o‘qiydi, &mut self o‘zgartirishga ruxsat beradi. Oddiy self esa qiymatni o‘ziniki qilib oladi.",
+        "text_en": "A function inside `impl` has to change the value. How do you write its first parameter?",
+        "options_en": ["self", "&self", "&mut self", "You write nothing"],
+        "explanation_en": "&self only reads, and &mut self allows changes. Plain self takes the value for itself."
+      },
+      {
+        "text_uz": "enumga yangi variant qo‘shdingiz, lekin `_` qatori yo‘q `match` ni o‘zgartirmadingiz. Nima bo‘ladi?",
+        "options_uz": ["*Kompilyator qaysi variant qolib ketganini aytadi", "Yangi variant uchun hech narsa bajarilmaydi", "Birinchi variant bajariladi", "Dastur ishlab turib to‘xtaydi"],
+        "explanation_uz": "match hamma holatni ko‘rib chiqishi shart. _ yozilgan bo‘lsa, yangi variant ham o‘sha qatorga tushadi.",
+        "text_en": "You added a variant to an enum but didn’t change the `match`, which has no `_`. What happens?",
+        "options_en": ["The compiler says which variant is missing", "Nothing runs for the new variant", "The first variant runs", "The program stops while running"],
+        "explanation_en": "match has to look at every case. With a _ line, the new variant would fall into that line."
+      },
+      {
+        "text_uz": "`match` da `_` nimani bildiradi?",
+        "options_uz": ["Xatoni", "Bo‘sh matnni", "Nolni", "*Qolgan hamma holatni"],
+        "explanation_uz": "_ yuqoridagilarga mos kelmagan har qanday qiymatni qabul qiladi, shuning uchun u oxirida turadi.",
+        "text_en": "What does `_` mean in a `match`?",
+        "options_en": ["An error", "Empty text", "Zero", "Every other case"],
+        "explanation_en": "_ accepts any value that didn’t fit the lines above, so it goes last."
+      },
+      {
+        "text_uz": "O‘z structingizni `{:?}` bilan chiqarish uchun nima qo‘shasiz?",
+        "options_uz": ["use Debug;", "*#[derive(Debug)]", "impl print", "let debug = true;"],
+        "explanation_uz": "derive tayyor kodni kompilyatorga yozdiradi. Debug qiymatni dasturchi o‘qiydigan ko‘rinishda chiqaradi.",
+        "text_en": "What do you add to print your own struct with `{:?}`?",
+        "options_en": ["use Debug;", "#[derive(Debug)]", "impl print", "let debug = true;"],
+        "explanation_en": "derive has the compiler write the code for you. Debug prints a value in a form meant for programmers."
+      }
+    ]
+  }
+}

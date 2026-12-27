@@ -19,6 +19,7 @@ erDiagram
   COURSE }o--o{ TOPIC : "is about"
   COURSE }o--o| QUIZ : "ends with"
   LESSON |o--|| POST : "is written in"
+  POST ||--o{ LAB : "is practised in"
   LESSON |o--o| QUIZ : "is checked by"
   PROJECT }o--o{ TOPIC : "is about"
 ```
@@ -118,6 +119,21 @@ Every picture field also stores its width and height, so pages don't jump while 
 
 These relations are kept by Django, not by PostgreSQL cascades. After a rollback to a version without courses, an article or quiz used in a lesson can be edited but not deleted.
 
+## `labs`
+
+**Lab**: a Rust exercise under an article.
+
+| Field | Notes |
+| --- | --- |
+| `post` | The article. Its exercises go away with it, inside PostgreSQL |
+| `position` | Order under the article |
+| `title_*`, `text_*`, `hint_*` | The task in Markdown, and an optional hint |
+| `code`, `solution` | What the visitor starts from, and what opens when they ask |
+| `checks` | One per line: `double(4) => 8` |
+| `output` | What the program has to print. Exactly one of `checks` and `output` is filled in |
+
+What visitors write is never stored here.
+
 ## `opensource`
 
 **Program**: a title, summary, topics, address and publishing time, the same fields as a post, and an optional picture.
@@ -168,7 +184,7 @@ A comment shows on the site when it has text, isn't hidden and its author isn't 
 | A comment without replies | The row is removed |
 | A comment with replies | Its text and author are erased, an empty place stays so the replies keep their context |
 | An account | Its profile, avatar file, sessions, sign-in methods, quiz results and comments go. Other people's replies stay |
-| An article | Its comments go with it, and it leaves its course |
+| An article | Its comments and exercises go with it, and it leaves its course |
 | A quiz | Its questions and results go with it. The lesson, course or program that used it stays, without a quiz |
 | A course | Its lessons are removed from it. The articles and quizzes stay |
 | A replaced or removed avatar | The old file is deleted from disk |

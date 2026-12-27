@@ -78,6 +78,7 @@ export function courseRoute(lang: Lang) {
                 {lesson.summary && <p>{lesson.summary}</p>}
                 <p className="meta" lang={lang}>
                   <span>{t.minutes(lesson.minutes)}</span>
+                  {lesson.labs > 0 && <span>{c.labs(lesson.labs)}</span>}
                   {lesson.draft && <span>{c.draft}</span>}
                   {lesson.quiz && <Link href={quizPath(lesson.quiz, lang)}>{c.quiz}</Link>}
                 </p>

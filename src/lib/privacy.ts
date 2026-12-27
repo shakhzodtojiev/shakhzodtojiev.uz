@@ -35,6 +35,12 @@ Hisobingizga kirgan qurilmalar nomi va oxirgi faollik vaqti saqlanadi. Ularni so
 
 Natijalaringizni faqat siz va admin sifatida men ko‘raman. Reytingda qatnashishni o‘zingiz yoqsangiz, ismingiz, ballaringiz va natijalaringiz hammaga ko‘rinadi. Sozlamalarda buni o‘chirasiz yoki hamma natijalaringizni yo‘q qilasiz.
 
+## Rust mashqini bajarsangiz
+
+“Tekshirish” yoki “Ishga tushirish” tugmasini bosganingizda yozgan kodingiz brauzeringizdan to‘g‘ridan to‘g‘ri [Rust Playground](https://play.rust-lang.org) ga yuboriladi va o‘sha yerda ishlaydi. Bu Rust loyihasining ochiq xizmati. U har qanday sayt kabi IP manzilingizni ko‘radi. Tugmani bosmasangiz, u yerga hech narsa ketmaydi.
+
+Kodingiz va mashq yechilgani haqidagi belgi faqat brauzeringizda turadi, bu saytga yuborilmaydi. Kodga parol yoki shaxsiy ma’lumot yozmang.
+
 ## Sahifa yozib yuborsangiz
 
 Dastur haqida yozgan sahifangiz saytda ismingiz va GitHub nomingiz bilan chiqadi. Uni GitHub orqali yuborganingiz uchun GitHub’da ham hammaga ko‘rinadi.
@@ -86,6 +92,12 @@ The names of your signed-in devices and when they were last active are kept. You
 - **Signed in:** your first and best result in each quiz, the number of tries and the time are kept. Which answers you picked is not.
 
 Only you, and I as the admin, can see your results. If you choose to join the ranking, everyone sees your name, points and results. In settings you can turn that off or delete all your results.
+
+## When you do a Rust exercise
+
+When you press Check or Run, your browser sends the code you wrote straight to the [Rust Playground](https://play.rust-lang.org), and it runs there. This is a public service of the Rust project. Like any site, it sees your IP address. If you don’t press a button, nothing goes there.
+
+Your code and the mark that you solved an exercise stay in your browser only and aren’t sent to this site. Don’t put passwords or personal data in the code.
 
 ## When you send a page
 

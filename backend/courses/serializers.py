@@ -1,3 +1,4 @@
+from django.db.models import Count
 from rest_framework import serializers
 
 from portfolio.models import Post
@@ -53,6 +54,8 @@ def open_quizzes(course):
 def full_course(course, context, draft=False):
     """A draft shows every lesson, so the owner sees the whole order before anything is out."""
     lessons = (course.lessons if draft else course.lessons.visible()).select_related("post")
+    # Counting drops the usual order, so it is asked for again.
+    lessons = lessons.annotate(labs=Count("post__labs")).order_by("position", "id")
     lessons, quizzes = list(lessons), open_quizzes(course)
     shown = set(Post.objects.visible().filter(lesson__course=course).values_list("pk", flat=True))
     course.lesson_count = len(lessons)
@@ -63,6 +66,7 @@ def full_course(course, context, draft=False):
                 **LessonSerializer(lesson.post, context=context).data,
                 "draft": lesson.post_id not in shown,
                 "quiz": link(quizzes.get(lesson.quiz_id), context),
+                "labs": lesson.labs,
             }
             for lesson in lessons
         ],

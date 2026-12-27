@@ -1,0 +1,89 @@
+{
+  "course": "rust-from-zero",
+  "position": 2,
+  "topics": ["backend"],
+  "title_uz": "Rust, 2-dars: funksiya, shart va sikl",
+  "title_en": "Rust, lesson 2: functions, conditions and loops",
+  "summary_uz": "Kodni funksiyalarga ajratamiz, shartga qarab yo‘l tanlaymiz va ishni sikl bilan takrorlaymiz.",
+  "summary_en": "Split code into functions, choose a path with conditions, and repeat work with loops.",
+  "labs": [
+    {
+      "file": "area",
+      "title_uz": "To‘rtburchak yuzasi",
+      "title_en": "The area of a rectangle",
+      "text_uz": "`area` funksiyasi eni va bo‘yini oladi. U yuzani, ya’ni ikkalasining ko‘paytmasini qaytarsin.",
+      "text_en": "The `area` function takes a width and a height. Make it return the area, which is the two multiplied.",
+      "hint_uz": "`0` o‘rniga `width` va `height` bilan ifoda yozing. Oxiriga nuqtali vergul qo‘ymang.",
+      "hint_en": "Replace `0` with an expression that uses `width` and `height`. Don’t put a semicolon at the end.",
+      "checks": ["area(3, 4) => 12", "area(10, 1) => 10", "area(0, 5) => 0"]
+    },
+    {
+      "file": "grade",
+      "title_uz": "Balldan baho",
+      "title_en": "From points to a grade",
+      "text_uz": "`grade` ballni bahoga aylantirsin:\n\n- 86 va undan yuqori: 5\n- 71 dan 85 gacha: 4\n- 56 dan 70 gacha: 3\n- undan past: 2",
+      "text_en": "Make `grade` turn points into a grade:\n\n- 86 and above: 5\n- 71 to 85: 4\n- 56 to 70: 3\n- below that: 2",
+      "hint_uz": "`else` dan oldin ikkita `else if` qo‘shing. Tekshiruv yuqoridan pastga boradi, shuning uchun `score >= 71` ning o‘zi yetadi.",
+      "hint_en": "Add two `else if` branches before `else`. They are tried from top to bottom, so `score >= 71` is enough.",
+      "checks": ["grade(100) => 5", "grade(86) => 5", "grade(85) => 4", "grade(71) => 4", "grade(56) => 3", "grade(55) => 2"]
+    },
+    {
+      "file": "even-sum",
+      "title_uz": "Juft sonlar yig‘indisi",
+      "title_en": "The sum of even numbers",
+      "text_uz": "`even_sum(n)` 1 dan `n` gacha bo‘lgan **juft** sonlarni qo‘shsin, `n` ham hisobga kiradi. Masalan, `even_sum(6)` bu 2 + 4 + 6. Kodda ikkita kamchilik bor.",
+      "text_en": "Make `even_sum(n)` add up the **even** numbers from 1 to `n`, with `n` included. For example, `even_sum(6)` is 2 + 4 + 6. Two things are wrong in the code.",
+      "hint_uz": "Son juft bo‘lsa, `i % 2 == 0`: `%` bo‘lishdan qolgan qoldiqni beradi. Oraliq belgisiga ham qarang.",
+      "hint_en": "A number is even when `i % 2 == 0`: `%` gives what is left after dividing. Look at the range too.",
+      "checks": ["even_sum(6) => 12", "even_sum(7) => 12", "even_sum(10) => 30", "even_sum(1) => 0"]
+    }
+  ],
+  "quiz": {
+    "title_uz": "Rust, 2-dars testi",
+    "title_en": "Rust, lesson 2 quiz",
+    "summary_uz": "Funksiyalar, shartlar va sikllar bo‘yicha 5 ta savol.",
+    "summary_en": "5 questions about functions, conditions and loops.",
+    "questions": [
+      {
+        "text_uz": "Funksiya nimani qaytaradi?\n\n```rust\nfn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n```",
+        "options_uz": ["Hech narsa, chunki return yo‘q", "Faqat a ni", "*a + b yig‘indisini", "Kompilyatsiya bo‘lmaydi"],
+        "explanation_uz": "Nuqtali vergulsiz yozilgan oxirgi ifoda funksiyaning javobi bo‘ladi.",
+        "text_en": "What does this function return?\n\n```rust\nfn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n```",
+        "options_en": ["Nothing, because there is no return", "Only a", "The sum a + b", "It doesn’t compile"],
+        "explanation_en": "The last expression, written without a semicolon, is the function’s answer."
+      },
+      {
+        "text_uz": "`for i in 1..4` sikli necha marta aylanadi?",
+        "options_uz": ["*3", "4", "5", "Cheksiz"],
+        "explanation_uz": "1..4 da 4 yo‘q, shuning uchun i faqat 1, 2 va 3 bo‘ladi. 4 ham kerak bo‘lsa, 1..=4 yoziladi.",
+        "text_en": "How many times does `for i in 1..4` go round?",
+        "options_en": ["3", "4", "5", "Forever"],
+        "explanation_en": "1..4 leaves 4 out, so i is only 1, 2 and 3. Write 1..=4 to include it."
+      },
+      {
+        "text_uz": "Kompilyator `expected i32, found ()` dedi. Eng ko‘p uchraydigan sabab qaysi?",
+        "options_uz": ["Rust o‘rnatilmagan", "Funksiya nomi xato", "Son juda katta", "*Oxirgi ifodaga nuqtali vergul qo‘yilgan"],
+        "explanation_uz": "Nuqtali vergul ifodaning qiymatini tashlab yuboradi, funksiya esa (), ya’ni hech narsa qaytaradi.",
+        "text_en": "The compiler says `expected i32, found ()`. What is the most common reason?",
+        "options_en": ["Rust isn’t installed", "The function’s name is wrong", "The number is too big", "The last expression ends with a semicolon"],
+        "explanation_en": "The semicolon throws the value away, and the function returns (), which means nothing."
+      },
+      {
+        "text_uz": "`let count = 3;` dan keyin qaysi shart to‘g‘ri yozilgan?",
+        "options_uz": ["if count {", "*if count > 0 {", "if count = 3 {", "if (count) {"],
+        "explanation_uz": "Shart bool bo‘lishi kerak. Rust sonni rost yoki yolg‘onga o‘zi aylantirmaydi, tenglikni esa == tekshiradi.",
+        "text_en": "After `let count = 3;`, which condition is written correctly?",
+        "options_en": ["if count {", "if count > 0 {", "if count = 3 {", "if (count) {"],
+        "explanation_en": "A condition has to be a bool. Rust doesn’t turn a number into true or false, and == is what tests equality."
+      },
+      {
+        "text_uz": "Siklda yig‘indi hisoblayapsiz. `let mut total = 0;` qayerda turishi kerak?",
+        "options_uz": ["Siklning ichida, boshida", "Siklning ichida, oxirida", "*Sikldan oldin", "main dan tashqarida"],
+        "explanation_uz": "Sikl ichida tursa, har aylanishda noldan boshlanadi va yig‘indi to‘planmaydi.",
+        "text_en": "You are adding up a total in a loop. Where does `let mut total = 0;` go?",
+        "options_en": ["Inside the loop, at the start", "Inside the loop, at the end", "Before the loop", "Outside main"],
+        "explanation_en": "Inside the loop it would start from zero every time round, and nothing would add up."
+      }
+    ]
+  }
+}
